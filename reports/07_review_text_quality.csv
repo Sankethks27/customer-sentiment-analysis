@@ -1,0 +1,5 @@
+metric,count,percentage_of_all_rows
+missing_review_text,845,3.5978881035510515
+whitespace_only_review_text,0,0.0
+nonblank_review_text,22641,96.40211189644894
+missing_title,3810,16.222430384058587

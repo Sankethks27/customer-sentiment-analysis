@@ -1,0 +1,3 @@
+measure,count,min,mean,median,p95,max
+characters,22641,9,308.6879113113378,301.0,500.0,508
+whitespace_words,22641,2,60.19667859193498,59.0,101.0,115

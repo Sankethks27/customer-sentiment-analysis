@@ -1,0 +1,12 @@
+column,dtype,rows,missing_count,missing_pct,nonmissing_count,unique_nonmissing
+Unnamed: 0,int64,23486,0,0.0,23486,23486
+Clothing ID,int64,23486,0,0.0,23486,1206
+Age,int64,23486,0,0.0,23486,77
+Title,str,23486,3810,16.222430384058587,19676,13993
+Review Text,str,23486,845,3.5978881035510515,22641,22634
+Rating,int64,23486,0,0.0,23486,5
+Recommended IND,int64,23486,0,0.0,23486,2
+Positive Feedback Count,int64,23486,0,0.0,23486,82
+Division Name,str,23486,14,0.059609980413863575,23472,3
+Department Name,str,23486,14,0.059609980413863575,23472,6
+Class Name,str,23486,14,0.059609980413863575,23472,20

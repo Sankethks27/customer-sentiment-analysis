@@ -1,0 +1,2 @@
+dataset,source_url,source_license,file,bytes,sha256,rows,raw_columns,documented_fields
+Women's E-Commerce Clothing Reviews,https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews,CC0 (source data card),data/raw/womens_clothing_reviews.csv,8483448,bd93cc515747ad1f87b8bc863c9e40da758509e6db6506a96d06976e61e36ee0,23486,11,10

@@ -1,0 +1,42 @@
+check,status
+All required local packages installed,Passed
+Original Kaggle CSV exists,Passed
+Expected original row count,Passed
+All 10 documented data fields present,Passed
+Only expected optional exported index,Passed
+Exported source index unique and nonmissing,Passed
+Exactly one approved model input,Passed
+Column audit reconciles to input,Passed
+All ratings are valid integers 1–5,Passed
+Rating counts reconcile,Passed
+Every rating mapped to a sentiment,Passed
+All three sentiment classes present,Passed
+Sentiment counts reconcile,Passed
+"Missing, blank and usable text partition all rows",Passed
+All three classes have usable review bodies,Passed
+Duplicate group audit reconciles to eligible texts,Passed
+Conflicting groups are duplicate groups,Passed
+Length stats cover nonblank rows,Passed
+Each category distribution reconciles,Passed
+Planned split sums to one,Passed
+Report created: 01_environment_report.csv,Passed
+Report created: 02_dataset_inventory.csv,Passed
+Report created: 03_data_dictionary.csv,Passed
+Report created: 04_column_profile.csv,Passed
+Report created: 05_rating_distribution.csv,Passed
+Report created: 06_sentiment_distribution.csv,Passed
+Report created: 07_review_text_quality.csv,Passed
+Report created: 08_duplicate_review_audit.csv,Passed
+Report created: 09_text_length_summary.csv,Passed
+Report created: 10_category_distribution.csv,Passed
+Report created: 11_rating_quality.csv,Passed
+Report created: 12_data_quality_summary.csv,Passed
+Report created: 13_target_definition.csv,Passed
+Report created: 14_modeling_feature_policy.csv,Passed
+Raw CSV unchanged since load,Passed
+Chart created: 01_missing_values.png,Passed
+Chart created: 02_rating_distribution.png,Passed
+Chart created: 03_sentiment_distribution.png,Passed
+Chart created: 04_review_word_count.png,Passed
+Chart created: 05_department_distribution.png,Passed
+Reports contain no row-level review body fields,Passed

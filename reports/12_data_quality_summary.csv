@@ -1,0 +1,6 @@
+issue,count,planned_action
+Missing or blank review body,845,Exclude from text model dataset on Day 2
+Repeated normalized review body,7,Normalize deterministically and deduplicate before splitting
+Conflicting sentiment groups,0,Audit and exclude conflicting same-text sentiment groups on Day 2
+Missing or invalid rating,0,Reject invalid labels
+Non-text columns as predictors,10,Exclude all except review body

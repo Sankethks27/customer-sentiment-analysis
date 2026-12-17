@@ -1,0 +1,6 @@
+check,count
+Missing rating,0
+Nonstandard or invalid rating,0
+Missing or nonpositive age,0
+Missing or invalid recommendation flag,0
+Missing or invalid feedback count,0

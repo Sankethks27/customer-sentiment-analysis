@@ -1,0 +1,8 @@
+metric,count
+duplicate_full_business_rows_excluding_index,21
+unique_nonblank_normalized_texts,22634
+duplicate_normalized_text_groups,6
+rows_in_duplicate_text_groups,13
+extra_duplicate_text_rows,7
+conflicting_sentiment_text_groups,0
+rows_in_conflicting_sentiment_groups,0

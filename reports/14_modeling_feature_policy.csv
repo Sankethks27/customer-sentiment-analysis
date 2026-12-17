@@ -1,0 +1,12 @@
+field,use,reason
+Unnamed: 0,Excluded predictor,"Identifier, not text"
+Clothing ID,Excluded predictor,Exclude from model
+Age,Excluded predictor,Exclude from model; demographic attribute
+Title,Excluded predictor,Exclude from model; use review body consistently
+Review Text,Text predictor,Only model input after text cleaning
+Rating,Label source,Label source only; never a predictor
+Recommended IND,Excluded predictor,Exclude; potential target leakage
+Positive Feedback Count,Excluded predictor,Exclude; might not be available at inference
+Division Name,Excluded predictor,EDA metadata only
+Department Name,Excluded predictor,EDA metadata only
+Class Name,Excluded predictor,EDA metadata only

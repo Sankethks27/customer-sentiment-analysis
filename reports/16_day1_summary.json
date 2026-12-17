@@ -1,0 +1,128 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.1.0",
+    "day": 1,
+    "stage": "Project Setup and Data Understanding",
+    "status": "Completed",
+    "generated_at": "2026-12-17T07:08:14.097856+00:00",
+    "python_version": "3.14.3",
+    "package_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "dataset": {
+        "source_url": "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
+        "license": "CC0 (source data card)",
+        "raw_file": "data/raw/womens_clothing_reviews.csv",
+        "sha256": "bd93cc515747ad1f87b8bc863c9e40da758509e6db6506a96d06976e61e36ee0",
+        "rows": 23486,
+        "raw_columns": 11,
+        "documented_columns": [
+            "Clothing ID",
+            "Age",
+            "Title",
+            "Review Text",
+            "Rating",
+            "Recommended IND",
+            "Positive Feedback Count",
+            "Division Name",
+            "Department Name",
+            "Class Name"
+        ],
+        "optional_exported_index": [
+            "Unnamed: 0"
+        ],
+        "csv_read_options": {
+            "encoding": "utf-8-sig",
+            "keep_default_na": false,
+            "na_values": [
+                ""
+            ]
+        }
+    },
+    "quality": {
+        "missing_review_text": 845,
+        "blank_review_text": 0,
+        "nonblank_review_text": 22641,
+        "missing_title": 3810,
+        "duplicate_text_extra_rows": 7,
+        "conflicting_text_groups": 0
+    },
+    "label_distribution": {
+        "all_reviews": {
+            "negative": 2407,
+            "neutral": 2871,
+            "positive": 18208
+        },
+        "nonblank_reviews": {
+            "negative": 2370,
+            "neutral": 2823,
+            "positive": 17448
+        }
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "validation": {
+        "total_checks": 41,
+        "passed_checks": 41,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 16,
+        "charts_generated": 5,
+        "documentation_files": [
+            "README.md",
+            "CHANGELOG.md",
+            "docs/data_dictionary.md",
+            "docs/project_plan.md"
+        ]
+    },
+    "split_created": false,
+    "model_trained": false,
+    "next_stage": "Day 2 \u2013 Text Cleaning and Preprocessing"
+}

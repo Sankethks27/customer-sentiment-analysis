@@ -39,3 +39,9 @@
 - Added Linear SVC and SGD experiments with and without class weighting.
 - Reproduced baseline metrics, compared 41 experiments and prepared leakage-safe tuning shortlist.
 <!-- /project5-day6 -->
+
+<!-- project5-day7 -->
+## Day 7 – Hyperparameter Tuning (v0.7.0)
+- Performed training-only stratified pipeline grid search and external validation comparison.
+- Locked evaluation candidate and prepared Day 8 independent test handoff.
+<!-- /project5-day7 -->

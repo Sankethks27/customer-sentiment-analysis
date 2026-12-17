@@ -1,0 +1,516 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.7.0",
+    "day": 7,
+    "stage": "Hyperparameter Tuning",
+    "status": "Completed",
+    "generated_at": "2026-12-17T09:03:57.027966+00:00",
+    "scope": {
+        "cv_fit_partition": "train",
+        "fit_partition": "train",
+        "evaluation_partitions": [
+            "train",
+            "validation"
+        ],
+        "training_rows": 15843,
+        "validation_rows": 3395,
+        "test_loaded": false,
+        "test_reserved_until_day8": true,
+        "source_files": {
+            "train": {
+                "file": "data/processed/train.parquet",
+                "sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86"
+            },
+            "validation": {
+                "file": "data/processed/validation.parquet",
+                "sha256": "440033fb34f0ac6949fe86bab018fc851fe450fe897240e94150d68f2d787763"
+            }
+        }
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "label_mapping": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 2
+    },
+    "search": {
+        "method": "explicit ParameterGrid + StratifiedKFold + Pipeline",
+        "folds": 3,
+        "random_state": 42,
+        "candidate_count": 5,
+        "configurations": 30,
+        "cv_fits": 90,
+        "eligible_configurations": 30,
+        "refitted_candidates": 5,
+        "candidate_comparison_count": 6,
+        "selection_metric": "validation_macro_f1",
+        "cv_selection_metric": "mean_fold_macro_f1",
+        "cv_std_ddof": 0
+    },
+    "previous_day6": {
+        "candidate": "day6_reference",
+        "source_experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+        "family": "SGDClassifier",
+        "feature_count": 20000,
+        "cv_mean_macro_f1": null,
+        "cv_std_macro_f1": null,
+        "full_fit_converged": true,
+        "parameters": {},
+        "train_metrics": {
+            "accuracy": 0.9462854257400745,
+            "balanced_accuracy": 0.9217904766862154,
+            "macro_precision": 0.8863219860481424,
+            "macro_recall": 0.9217904766862154,
+            "macro_f1": 0.9031977325136094,
+            "weighted_f1": 0.9471221237546759
+        },
+        "validation_metrics": {
+            "accuracy": 0.8241531664212076,
+            "balanced_accuracy": 0.6357443551146986,
+            "macro_precision": 0.6285297793056103,
+            "macro_recall": 0.6357443551146986,
+            "macro_f1": 0.6320444048995558,
+            "weighted_f1": 0.8255210492152473
+        },
+        "macro_f1_gain_vs_day6": 0.0,
+        "fit_seconds": 0.3630552000249736
+    },
+    "selected_model": {
+        "candidate": "day6_reference",
+        "source_experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+        "family": "SGDClassifier",
+        "feature_count": 20000,
+        "cv_mean_macro_f1": null,
+        "cv_std_macro_f1": null,
+        "full_fit_converged": true,
+        "parameters": {},
+        "train_metrics": {
+            "accuracy": 0.9462854257400745,
+            "balanced_accuracy": 0.9217904766862154,
+            "macro_precision": 0.8863219860481424,
+            "macro_recall": 0.9217904766862154,
+            "macro_f1": 0.9031977325136094,
+            "weighted_f1": 0.9471221237546759
+        },
+        "validation_metrics": {
+            "accuracy": 0.8241531664212076,
+            "balanced_accuracy": 0.6357443551146986,
+            "macro_precision": 0.6285297793056103,
+            "macro_recall": 0.6357443551146986,
+            "macro_f1": 0.6320444048995558,
+            "weighted_f1": 0.8255210492152473
+        },
+        "macro_f1_gain_vs_day6": 0.0,
+        "fit_seconds": 0.3630552000249736,
+        "pipeline": "models/tuned/selected_day7_pipeline.joblib",
+        "pipeline_sha256": "bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b",
+        "metadata": "models/tuned/selected_day7_metadata.json",
+        "model_family": "SGDClassifier",
+        "vectorizer_type": "TfidfVectorizer",
+        "ngram_range": [
+            1,
+            2
+        ],
+        "normalizer": "src/text_preprocessing.py",
+        "normalizer_sha256": "0bdd5feef905cfa0b7c5744069e5717e062e5ea66c6e5f59fb016eb142a016bd",
+        "beats_day6_macro_f1": false,
+        "validation_confusion_matrix": [
+            [
+                199,
+                118,
+                39
+            ],
+            [
+                109,
+                179,
+                135
+            ],
+            [
+                63,
+                133,
+                2420
+            ]
+        ],
+        "validation_per_class": [
+            {
+                "sentiment": "negative",
+                "encoded_label": 0,
+                "precision": 0.5363881401617251,
+                "recall": 0.5589887640449438,
+                "f1": 0.547455295735901,
+                "support": 356
+            },
+            {
+                "sentiment": "neutral",
+                "encoded_label": 1,
+                "precision": 0.41627906976744183,
+                "recall": 0.4231678486997636,
+                "f1": 0.4196951934349355,
+                "support": 423
+            },
+            {
+                "sentiment": "positive",
+                "encoded_label": 2,
+                "precision": 0.9329221279876638,
+                "recall": 0.9250764525993884,
+                "f1": 0.9289827255278311,
+                "support": 2616
+            }
+        ]
+    },
+    "validation_leaderboard": [
+        {
+            "candidate": "day6_reference",
+            "source_experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+            "family": "SGDClassifier",
+            "feature_count": 20000,
+            "cv_mean_macro_f1": null,
+            "cv_std_macro_f1": null,
+            "full_fit_converged": true,
+            "parameters": {},
+            "train_metrics": {
+                "accuracy": 0.9462854257400745,
+                "balanced_accuracy": 0.9217904766862154,
+                "macro_precision": 0.8863219860481424,
+                "macro_recall": 0.9217904766862154,
+                "macro_f1": 0.9031977325136094,
+                "weighted_f1": 0.9471221237546759
+            },
+            "validation_metrics": {
+                "accuracy": 0.8241531664212076,
+                "balanced_accuracy": 0.6357443551146986,
+                "macro_precision": 0.6285297793056103,
+                "macro_recall": 0.6357443551146986,
+                "macro_f1": 0.6320444048995558,
+                "weighted_f1": 0.8255210492152473
+            },
+            "macro_f1_gain_vs_day6": 0.0,
+            "fit_seconds": 0.3630552000249736
+        },
+        {
+            "candidate": "candidate_01",
+            "source_experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+            "family": "SGDClassifier",
+            "feature_count": 20000,
+            "cv_mean_macro_f1": 0.6206226750865398,
+            "cv_std_macro_f1": 0.005232300068923702,
+            "full_fit_converged": true,
+            "parameters": {
+                "classifier__alpha": 0.0001,
+                "vectorizer__ngram_range": [
+                    1,
+                    2
+                ]
+            },
+            "train_metrics": {
+                "accuracy": 0.9462854257400745,
+                "balanced_accuracy": 0.9217904766862154,
+                "macro_precision": 0.8863219860481424,
+                "macro_recall": 0.9217904766862154,
+                "macro_f1": 0.9031977325136094,
+                "weighted_f1": 0.9471221237546759
+            },
+            "validation_metrics": {
+                "accuracy": 0.8241531664212076,
+                "balanced_accuracy": 0.6357443551146986,
+                "macro_precision": 0.6285297793056103,
+                "macro_recall": 0.6357443551146986,
+                "macro_f1": 0.6320444048995558,
+                "weighted_f1": 0.8255210492152473
+            },
+            "macro_f1_gain_vs_day6": 0.0,
+            "fit_seconds": 1.8701965999789536
+        },
+        {
+            "candidate": "candidate_03",
+            "source_experiment": "sgd_log_loss_balanced__bow_unigram_bigram",
+            "family": "SGDClassifier",
+            "feature_count": 20000,
+            "cv_mean_macro_f1": 0.6131268801112558,
+            "cv_std_macro_f1": 0.007745338438436556,
+            "full_fit_converged": true,
+            "parameters": {
+                "classifier__alpha": 0.001,
+                "vectorizer__ngram_range": [
+                    1,
+                    2
+                ]
+            },
+            "train_metrics": {
+                "accuracy": 0.9346714637379284,
+                "balanced_accuracy": 0.8913466552908885,
+                "macro_precision": 0.8647873522755432,
+                "macro_recall": 0.8913466552908885,
+                "macro_f1": 0.8774927388675905,
+                "weighted_f1": 0.9354498622303998
+            },
+            "validation_metrics": {
+                "accuracy": 0.8256259204712812,
+                "balanced_accuracy": 0.6306517290143128,
+                "macro_precision": 0.6319086789423964,
+                "macro_recall": 0.6306517290143128,
+                "macro_f1": 0.631195375461359,
+                "weighted_f1": 0.8246744867574104
+            },
+            "macro_f1_gain_vs_day6": -0.0008490294381968688,
+            "fit_seconds": 2.0862821999471635
+        },
+        {
+            "candidate": "candidate_02",
+            "source_experiment": "multinomial_nb__bow_unigram_bigram",
+            "family": "MultinomialNB",
+            "feature_count": 20000,
+            "cv_mean_macro_f1": 0.635593163513438,
+            "cv_std_macro_f1": 0.003910307526479486,
+            "full_fit_converged": true,
+            "parameters": {
+                "classifier__alpha": 1.0,
+                "vectorizer__ngram_range": [
+                    1,
+                    2
+                ]
+            },
+            "train_metrics": {
+                "accuracy": 0.8876475415009784,
+                "balanced_accuracy": 0.8674859831955556,
+                "macro_precision": 0.7826510650975526,
+                "macro_recall": 0.8674859831955556,
+                "macro_f1": 0.8168608758267603,
+                "weighted_f1": 0.8945885218819616
+            },
+            "validation_metrics": {
+                "accuracy": 0.8008836524300442,
+                "balanced_accuracy": 0.649216924904121,
+                "macro_precision": 0.6175649815551362,
+                "macro_recall": 0.649216924904121,
+                "macro_f1": 0.6268162530417433,
+                "weighted_f1": 0.8149573758351806
+            },
+            "macro_f1_gain_vs_day6": -0.005228151857812557,
+            "fit_seconds": 2.132161699992139
+        },
+        {
+            "candidate": "candidate_05",
+            "source_experiment": "logistic_regression_balanced__tfidf_unigram_bigram",
+            "family": "LogisticRegression",
+            "feature_count": 20000,
+            "cv_mean_macro_f1": 0.6279243733141131,
+            "cv_std_macro_f1": 0.008097647737837048,
+            "full_fit_converged": true,
+            "parameters": {
+                "classifier__C": 0.5,
+                "vectorizer__ngram_range": [
+                    1,
+                    2
+                ]
+            },
+            "train_metrics": {
+                "accuracy": 0.9026068295146121,
+                "balanced_accuracy": 0.9164227420146419,
+                "macro_precision": 0.8056791909810336,
+                "macro_recall": 0.9164227420146419,
+                "macro_f1": 0.8500754674691207,
+                "weighted_f1": 0.9086252504295738
+            },
+            "validation_metrics": {
+                "accuracy": 0.7920471281296023,
+                "balanced_accuracy": 0.65481814853562,
+                "macro_precision": 0.6051595840195353,
+                "macro_recall": 0.65481814853562,
+                "macro_f1": 0.6231916926241108,
+                "weighted_f1": 0.808652687118152
+            },
+            "macro_f1_gain_vs_day6": -0.00885271227544504,
+            "fit_seconds": 2.1268309999722987
+        },
+        {
+            "candidate": "candidate_04",
+            "source_experiment": "complement_nb__tfidf_unigram_bigram",
+            "family": "ComplementNB",
+            "feature_count": 20000,
+            "cv_mean_macro_f1": 0.6227442937881289,
+            "cv_std_macro_f1": 0.005866706031243315,
+            "full_fit_converged": true,
+            "parameters": {
+                "classifier__alpha": 0.1,
+                "vectorizer__ngram_range": [
+                    1,
+                    2
+                ]
+            },
+            "train_metrics": {
+                "accuracy": 0.9008394874708073,
+                "balanced_accuracy": 0.8855926304701871,
+                "macro_precision": 0.7919484588502651,
+                "macro_recall": 0.8855926304701871,
+                "macro_f1": 0.8315641024187904,
+                "weighted_f1": 0.9057934724660545
+            },
+            "validation_metrics": {
+                "accuracy": 0.8008836524300442,
+                "balanced_accuracy": 0.6485834549970843,
+                "macro_precision": 0.6019634264048365,
+                "macro_recall": 0.6485834549970843,
+                "macro_f1": 0.6209312555401635,
+                "weighted_f1": 0.8137573207733294
+            },
+            "macro_f1_gain_vs_day6": -0.011113149359392338,
+            "fit_seconds": 1.6481253000092693
+        }
+    ],
+    "validation": {
+        "total_checks": 497,
+        "passed_checks": 497,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 20,
+        "charts_generated": 8,
+        "local_files": [
+            {
+                "file": "models/tuned/candidate_02_tuned_pipeline.joblib",
+                "kind": "tuned_candidate_pipeline",
+                "candidate": "candidate_02",
+                "size_bytes": 339324,
+                "sha256": "dbdd5a8d067f79ff4ee048c98518b55c4af95066acf709c8a4f0b3df416da009"
+            },
+            {
+                "file": "models/tuned/candidate_05_tuned_pipeline.joblib",
+                "kind": "tuned_candidate_pipeline",
+                "candidate": "candidate_05",
+                "size_bytes": 436725,
+                "sha256": "81101f5889798cc257eb7e75cc258279173bb5f3f4613915486c080374252edc"
+            },
+            {
+                "file": "models/tuned/candidate_04_tuned_pipeline.joblib",
+                "kind": "tuned_candidate_pipeline",
+                "candidate": "candidate_04",
+                "size_bytes": 970475,
+                "sha256": "539f0c269e58ccfc15148adad17765e018f2bc8ca82d5bf6308ac5e3041fde77"
+            },
+            {
+                "file": "models/tuned/candidate_01_tuned_pipeline.joblib",
+                "kind": "tuned_candidate_pipeline",
+                "candidate": "candidate_01",
+                "size_bytes": 881429,
+                "sha256": "c228c6cdbac7bf60e6b94fe24d6f31c1eae5b27ac0d9311b458e4f07ab42d2ac"
+            },
+            {
+                "file": "models/tuned/candidate_03_tuned_pipeline.joblib",
+                "kind": "tuned_candidate_pipeline",
+                "candidate": "candidate_03",
+                "size_bytes": 1561511,
+                "sha256": "b5ff4c275ee7c7cbe5e7c92283afe67dd6058444f830e959afcb44110547e5ec"
+            },
+            {
+                "file": "models/tuned/selected_day7_pipeline.joblib",
+                "kind": "selected_train_only_pipeline",
+                "candidate": "day6_reference",
+                "size_bytes": 881477,
+                "sha256": "bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b"
+            },
+            {
+                "file": "models/tuned/selected_day7_metadata.json",
+                "kind": "selected_candidate_metadata",
+                "candidate": "day6_reference",
+                "size_bytes": 1729,
+                "sha256": "f140e543842f3024410f475a1296eb9a7960e3ea0072e8a6f116840c11f89aa0"
+            }
+        ],
+        "documentation": "docs/day7_hyperparameter_tuning.md",
+        "evaluation_handoff": "reports/130_day8_evaluation_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0"
+    },
+    "python_version": "3.14.3",
+    "model_trained": true,
+    "final_model_selected": true,
+    "selection_locked": true,
+    "test_evaluated": false,
+    "deployment_model_trained": false,
+    "next_stage": "Day 8 \u2013 Final Model Evaluation and Explainability"
+}

@@ -1,0 +1,11 @@
+item,value,purpose
+selected_candidate,day6_reference,Locked model for independent Day 8 evaluation
+source_experiment,sgd_hinge_balanced__tfidf_unigram_bigram,Candidate origin
+pipeline,models/tuned/selected_day7_pipeline.joblib,Load this training-only pipeline before any test evaluation
+pipeline_sha256,bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b,Verify locked file
+metadata,models/tuned/selected_day7_metadata.json,Verified selected model metadata
+normalizer,src/text_preprocessing.py,Normalize raw user inputs upstream
+validation_macro_f1,0.6320444048995558,Selection metric; not test estimate
+gain_vs_day6,0.0,Absolute validation macro-F1 change
+test_policy,Evaluate locked candidate once; never tune or select from test results,Preserve valid independent assessment
+deployment_note,"If refitting on train+validation, clone and fit a new artifact after test evaluation; distinguish from evaluated model",Avoid conflating test and deployment metrics

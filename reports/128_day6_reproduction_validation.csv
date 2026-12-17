@@ -1,0 +1,3 @@
+experiment,partition,max_absolute_metric_difference,status
+sgd_hinge_balanced__tfidf_unigram_bigram,train,0.0,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram,validation,0.0,Passed

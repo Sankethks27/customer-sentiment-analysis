@@ -1,0 +1,498 @@
+check,status
+Day 2 completed,Passed
+Day 2 validations passed,Passed
+Day 4 completed,Passed
+Day 4 validations passed,Passed
+Day 4 training only fit; validation transformed,Passed
+Test remains reserved,Passed
+Four vectorizers available; no earlier classifier,Passed
+Text-only schema and label mapping unchanged,Passed
+Primary metric macro-F1,Passed
+Python version matches Day 4,Passed
+numpy: original version,Passed
+pandas: original version,Passed
+scipy: original version,Passed
+scikit-learn: original version,Passed
+joblib: original version,Passed
+Day 5 completed with all checks passing,Passed
+Day 5 preserved feature schema and exact split,Passed
+Day 5 preserved test and no final model selected,Passed
+Day 5 original environment and representations,Passed
+17 prior experiments recorded,Passed
+Day 6 completed with all checks passing,Passed
+Day 6 preserved feature schema and split,Passed
+Day 6 preserved test and no final model selected,Passed
+Day 6 environment and representations unchanged,Passed
+Day 6 shortlist is bounded and unique,Passed
+Day 6 winner included in shortlist,Passed
+bow_unigram: expected vectorizer path,Passed
+bow_unigram/train: expected matrix path,Passed
+bow_unigram/validation: expected matrix path,Passed
+bow_unigram_bigram: expected vectorizer path,Passed
+bow_unigram_bigram/train: expected matrix path,Passed
+bow_unigram_bigram/validation: expected matrix path,Passed
+tfidf_unigram: expected vectorizer path,Passed
+tfidf_unigram/train: expected matrix path,Passed
+tfidf_unigram/validation: expected matrix path,Passed
+tfidf_unigram_bigram: expected vectorizer path,Passed
+tfidf_unigram_bigram/train: expected matrix path,Passed
+tfidf_unigram_bigram/validation: expected matrix path,Passed
+train: target and ID paths expected,Passed
+validation: target and ID paths expected,Passed
+Exact set of 17 artifact files,Passed
+Frozen artifact: models/vectorizers/bow_unigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_bow_unigram.npz,Passed
+Frozen artifact: data/features/X_validation_bow_unigram.npz,Passed
+Frozen artifact: models/vectorizers/bow_unigram_bigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_bow_unigram_bigram.npz,Passed
+Frozen artifact: data/features/X_validation_bow_unigram_bigram.npz,Passed
+Frozen artifact: models/vectorizers/tfidf_unigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_tfidf_unigram.npz,Passed
+Frozen artifact: data/features/X_validation_tfidf_unigram.npz,Passed
+Frozen artifact: models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_tfidf_unigram_bigram.npz,Passed
+Frozen artifact: data/features/X_validation_tfidf_unigram_bigram.npz,Passed
+Frozen artifact: data/features/y_train.npy,Passed
+Frozen artifact: data/features/review_ids_train.npy,Passed
+Frozen artifact: data/features/y_validation.npy,Passed
+Frozen artifact: data/features/review_ids_validation.npy,Passed
+Frozen artifact: data/features/label_mapping.json,Passed
+Persisted label mapping correct,Passed
+train: frozen source path and fingerprint,Passed
+validation: frozen source path and fingerprint,Passed
+Day 2 normalization module unchanged,Passed
+Exact 19 prior model artifacts,Passed
+Prior frozen model: models/baseline/dummy_majority.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/best_baseline_pipeline.joblib,Passed
+Prior frozen model: models/baseline/best_baseline_metadata.json,Passed
+Exact 26 Day 6 model files,Passed
+Day 6 frozen model: models/advanced/linear_svc__bow_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge__bow_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss__bow_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc_balanced__bow_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge_balanced__bow_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss_balanced__bow_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc__bow_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge__bow_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss__bow_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc_balanced__bow_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge_balanced__bow_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss_balanced__bow_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc__tfidf_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge__tfidf_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss__tfidf_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc_balanced__tfidf_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge_balanced__tfidf_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss_balanced__tfidf_unigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc__tfidf_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge__tfidf_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss__tfidf_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/linear_svc_balanced__tfidf_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_hinge_balanced__tfidf_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/sgd_log_loss_balanced__tfidf_unigram_bigram.joblib,Passed
+Day 6 frozen model: models/advanced/best_day6_pipeline.joblib,Passed
+Day 6 frozen model: models/advanced/best_day6_metadata.json,Passed
+"train: row count, schema and partition",Passed
+train: target dtype and labels,Passed
+train: review ID and target order,Passed
+train: unique IDs and hashes,Passed
+train: original class counts,Passed
+"validation: row count, schema and partition",Passed
+validation: target dtype and labels,Passed
+validation: review ID and target order,Passed
+validation: unique IDs and hashes,Passed
+validation: original class counts,Passed
+Train and validation have disjoint IDs and hashes,Passed
+Only train and validation opened,Passed
+train: normalized text nonempty and hash matches,Passed
+validation: normalized text nonempty and hash matches,Passed
+Expected Day 6 pipeline path,Passed
+Previous pipeline steps correct,Passed
+Previous model classes correct,Passed
+Day 6 train metrics reproduced,Passed
+Day 6 validation metrics reproduced,Passed
+Fold 1: disjoint roles and all training rows represented,Passed
+Fold 1: no validation partition IDs,Passed
+Fold 1/fold_train: all three classes,Passed
+Fold 1/fold_validation: all three classes,Passed
+Fold 2: disjoint roles and all training rows represented,Passed
+Fold 2: no validation partition IDs,Passed
+Fold 2/fold_train: all three classes,Passed
+Fold 2/fold_validation: all three classes,Passed
+Fold 3: disjoint roles and all training rows represented,Passed
+Fold 3: no validation partition IDs,Passed
+Fold 3/fold_train: all three classes,Passed
+Fold 3/fold_validation: all three classes,Passed
+Every training row exactly once in held-out folds,Passed
+candidate_01: verified candidate model and vectorizer,Passed
+candidate_01: cloned templates are unfitted,Passed
+candidate_02: verified candidate model and vectorizer,Passed
+candidate_02: cloned templates are unfitted,Passed
+candidate_03: verified candidate model and vectorizer,Passed
+candidate_03: cloned templates are unfitted,Passed
+candidate_04: verified candidate model and vectorizer,Passed
+candidate_04: cloned templates are unfitted,Passed
+candidate_05: verified candidate model and vectorizer,Passed
+candidate_05: cloned templates are unfitted,Passed
+Six grid configurations per shortlist candidate,Passed
+candidate_01_cfg_01/fold 1: unfitted pipeline,Passed
+candidate_01_cfg_01/fold 1: valid held-out predictions,Passed
+candidate_01_cfg_01/fold 1: bounded metrics,Passed
+candidate_01_cfg_01/fold 2: unfitted pipeline,Passed
+candidate_01_cfg_01/fold 2: valid held-out predictions,Passed
+candidate_01_cfg_01/fold 2: bounded metrics,Passed
+candidate_01_cfg_01/fold 3: unfitted pipeline,Passed
+candidate_01_cfg_01/fold 3: valid held-out predictions,Passed
+candidate_01_cfg_01/fold 3: bounded metrics,Passed
+candidate_01_cfg_02/fold 1: unfitted pipeline,Passed
+candidate_01_cfg_02/fold 1: valid held-out predictions,Passed
+candidate_01_cfg_02/fold 1: bounded metrics,Passed
+candidate_01_cfg_02/fold 2: unfitted pipeline,Passed
+candidate_01_cfg_02/fold 2: valid held-out predictions,Passed
+candidate_01_cfg_02/fold 2: bounded metrics,Passed
+candidate_01_cfg_02/fold 3: unfitted pipeline,Passed
+candidate_01_cfg_02/fold 3: valid held-out predictions,Passed
+candidate_01_cfg_02/fold 3: bounded metrics,Passed
+candidate_01_cfg_03/fold 1: unfitted pipeline,Passed
+candidate_01_cfg_03/fold 1: valid held-out predictions,Passed
+candidate_01_cfg_03/fold 1: bounded metrics,Passed
+candidate_01_cfg_03/fold 2: unfitted pipeline,Passed
+candidate_01_cfg_03/fold 2: valid held-out predictions,Passed
+candidate_01_cfg_03/fold 2: bounded metrics,Passed
+candidate_01_cfg_03/fold 3: unfitted pipeline,Passed
+candidate_01_cfg_03/fold 3: valid held-out predictions,Passed
+candidate_01_cfg_03/fold 3: bounded metrics,Passed
+candidate_01_cfg_04/fold 1: unfitted pipeline,Passed
+candidate_01_cfg_04/fold 1: valid held-out predictions,Passed
+candidate_01_cfg_04/fold 1: bounded metrics,Passed
+candidate_01_cfg_04/fold 2: unfitted pipeline,Passed
+candidate_01_cfg_04/fold 2: valid held-out predictions,Passed
+candidate_01_cfg_04/fold 2: bounded metrics,Passed
+candidate_01_cfg_04/fold 3: unfitted pipeline,Passed
+candidate_01_cfg_04/fold 3: valid held-out predictions,Passed
+candidate_01_cfg_04/fold 3: bounded metrics,Passed
+candidate_01_cfg_05/fold 1: unfitted pipeline,Passed
+candidate_01_cfg_05/fold 1: valid held-out predictions,Passed
+candidate_01_cfg_05/fold 1: bounded metrics,Passed
+candidate_01_cfg_05/fold 2: unfitted pipeline,Passed
+candidate_01_cfg_05/fold 2: valid held-out predictions,Passed
+candidate_01_cfg_05/fold 2: bounded metrics,Passed
+candidate_01_cfg_05/fold 3: unfitted pipeline,Passed
+candidate_01_cfg_05/fold 3: valid held-out predictions,Passed
+candidate_01_cfg_05/fold 3: bounded metrics,Passed
+candidate_01_cfg_06/fold 1: unfitted pipeline,Passed
+candidate_01_cfg_06/fold 1: valid held-out predictions,Passed
+candidate_01_cfg_06/fold 1: bounded metrics,Passed
+candidate_01_cfg_06/fold 2: unfitted pipeline,Passed
+candidate_01_cfg_06/fold 2: valid held-out predictions,Passed
+candidate_01_cfg_06/fold 2: bounded metrics,Passed
+candidate_01_cfg_06/fold 3: unfitted pipeline,Passed
+candidate_01_cfg_06/fold 3: valid held-out predictions,Passed
+candidate_01_cfg_06/fold 3: bounded metrics,Passed
+candidate_02_cfg_01/fold 1: unfitted pipeline,Passed
+candidate_02_cfg_01/fold 1: valid held-out predictions,Passed
+candidate_02_cfg_01/fold 1: bounded metrics,Passed
+candidate_02_cfg_01/fold 2: unfitted pipeline,Passed
+candidate_02_cfg_01/fold 2: valid held-out predictions,Passed
+candidate_02_cfg_01/fold 2: bounded metrics,Passed
+candidate_02_cfg_01/fold 3: unfitted pipeline,Passed
+candidate_02_cfg_01/fold 3: valid held-out predictions,Passed
+candidate_02_cfg_01/fold 3: bounded metrics,Passed
+candidate_02_cfg_02/fold 1: unfitted pipeline,Passed
+candidate_02_cfg_02/fold 1: valid held-out predictions,Passed
+candidate_02_cfg_02/fold 1: bounded metrics,Passed
+candidate_02_cfg_02/fold 2: unfitted pipeline,Passed
+candidate_02_cfg_02/fold 2: valid held-out predictions,Passed
+candidate_02_cfg_02/fold 2: bounded metrics,Passed
+candidate_02_cfg_02/fold 3: unfitted pipeline,Passed
+candidate_02_cfg_02/fold 3: valid held-out predictions,Passed
+candidate_02_cfg_02/fold 3: bounded metrics,Passed
+candidate_02_cfg_03/fold 1: unfitted pipeline,Passed
+candidate_02_cfg_03/fold 1: valid held-out predictions,Passed
+candidate_02_cfg_03/fold 1: bounded metrics,Passed
+candidate_02_cfg_03/fold 2: unfitted pipeline,Passed
+candidate_02_cfg_03/fold 2: valid held-out predictions,Passed
+candidate_02_cfg_03/fold 2: bounded metrics,Passed
+candidate_02_cfg_03/fold 3: unfitted pipeline,Passed
+candidate_02_cfg_03/fold 3: valid held-out predictions,Passed
+candidate_02_cfg_03/fold 3: bounded metrics,Passed
+candidate_02_cfg_04/fold 1: unfitted pipeline,Passed
+candidate_02_cfg_04/fold 1: valid held-out predictions,Passed
+candidate_02_cfg_04/fold 1: bounded metrics,Passed
+candidate_02_cfg_04/fold 2: unfitted pipeline,Passed
+candidate_02_cfg_04/fold 2: valid held-out predictions,Passed
+candidate_02_cfg_04/fold 2: bounded metrics,Passed
+candidate_02_cfg_04/fold 3: unfitted pipeline,Passed
+candidate_02_cfg_04/fold 3: valid held-out predictions,Passed
+candidate_02_cfg_04/fold 3: bounded metrics,Passed
+candidate_02_cfg_05/fold 1: unfitted pipeline,Passed
+candidate_02_cfg_05/fold 1: valid held-out predictions,Passed
+candidate_02_cfg_05/fold 1: bounded metrics,Passed
+candidate_02_cfg_05/fold 2: unfitted pipeline,Passed
+candidate_02_cfg_05/fold 2: valid held-out predictions,Passed
+candidate_02_cfg_05/fold 2: bounded metrics,Passed
+candidate_02_cfg_05/fold 3: unfitted pipeline,Passed
+candidate_02_cfg_05/fold 3: valid held-out predictions,Passed
+candidate_02_cfg_05/fold 3: bounded metrics,Passed
+candidate_02_cfg_06/fold 1: unfitted pipeline,Passed
+candidate_02_cfg_06/fold 1: valid held-out predictions,Passed
+candidate_02_cfg_06/fold 1: bounded metrics,Passed
+candidate_02_cfg_06/fold 2: unfitted pipeline,Passed
+candidate_02_cfg_06/fold 2: valid held-out predictions,Passed
+candidate_02_cfg_06/fold 2: bounded metrics,Passed
+candidate_02_cfg_06/fold 3: unfitted pipeline,Passed
+candidate_02_cfg_06/fold 3: valid held-out predictions,Passed
+candidate_02_cfg_06/fold 3: bounded metrics,Passed
+candidate_03_cfg_01/fold 1: unfitted pipeline,Passed
+candidate_03_cfg_01/fold 1: valid held-out predictions,Passed
+candidate_03_cfg_01/fold 1: bounded metrics,Passed
+candidate_03_cfg_01/fold 2: unfitted pipeline,Passed
+candidate_03_cfg_01/fold 2: valid held-out predictions,Passed
+candidate_03_cfg_01/fold 2: bounded metrics,Passed
+candidate_03_cfg_01/fold 3: unfitted pipeline,Passed
+candidate_03_cfg_01/fold 3: valid held-out predictions,Passed
+candidate_03_cfg_01/fold 3: bounded metrics,Passed
+candidate_03_cfg_02/fold 1: unfitted pipeline,Passed
+candidate_03_cfg_02/fold 1: valid held-out predictions,Passed
+candidate_03_cfg_02/fold 1: bounded metrics,Passed
+candidate_03_cfg_02/fold 2: unfitted pipeline,Passed
+candidate_03_cfg_02/fold 2: valid held-out predictions,Passed
+candidate_03_cfg_02/fold 2: bounded metrics,Passed
+candidate_03_cfg_02/fold 3: unfitted pipeline,Passed
+candidate_03_cfg_02/fold 3: valid held-out predictions,Passed
+candidate_03_cfg_02/fold 3: bounded metrics,Passed
+candidate_03_cfg_03/fold 1: unfitted pipeline,Passed
+candidate_03_cfg_03/fold 1: valid held-out predictions,Passed
+candidate_03_cfg_03/fold 1: bounded metrics,Passed
+candidate_03_cfg_03/fold 2: unfitted pipeline,Passed
+candidate_03_cfg_03/fold 2: valid held-out predictions,Passed
+candidate_03_cfg_03/fold 2: bounded metrics,Passed
+candidate_03_cfg_03/fold 3: unfitted pipeline,Passed
+candidate_03_cfg_03/fold 3: valid held-out predictions,Passed
+candidate_03_cfg_03/fold 3: bounded metrics,Passed
+candidate_03_cfg_04/fold 1: unfitted pipeline,Passed
+candidate_03_cfg_04/fold 1: valid held-out predictions,Passed
+candidate_03_cfg_04/fold 1: bounded metrics,Passed
+candidate_03_cfg_04/fold 2: unfitted pipeline,Passed
+candidate_03_cfg_04/fold 2: valid held-out predictions,Passed
+candidate_03_cfg_04/fold 2: bounded metrics,Passed
+candidate_03_cfg_04/fold 3: unfitted pipeline,Passed
+candidate_03_cfg_04/fold 3: valid held-out predictions,Passed
+candidate_03_cfg_04/fold 3: bounded metrics,Passed
+candidate_03_cfg_05/fold 1: unfitted pipeline,Passed
+candidate_03_cfg_05/fold 1: valid held-out predictions,Passed
+candidate_03_cfg_05/fold 1: bounded metrics,Passed
+candidate_03_cfg_05/fold 2: unfitted pipeline,Passed
+candidate_03_cfg_05/fold 2: valid held-out predictions,Passed
+candidate_03_cfg_05/fold 2: bounded metrics,Passed
+candidate_03_cfg_05/fold 3: unfitted pipeline,Passed
+candidate_03_cfg_05/fold 3: valid held-out predictions,Passed
+candidate_03_cfg_05/fold 3: bounded metrics,Passed
+candidate_03_cfg_06/fold 1: unfitted pipeline,Passed
+candidate_03_cfg_06/fold 1: valid held-out predictions,Passed
+candidate_03_cfg_06/fold 1: bounded metrics,Passed
+candidate_03_cfg_06/fold 2: unfitted pipeline,Passed
+candidate_03_cfg_06/fold 2: valid held-out predictions,Passed
+candidate_03_cfg_06/fold 2: bounded metrics,Passed
+candidate_03_cfg_06/fold 3: unfitted pipeline,Passed
+candidate_03_cfg_06/fold 3: valid held-out predictions,Passed
+candidate_03_cfg_06/fold 3: bounded metrics,Passed
+candidate_04_cfg_01/fold 1: unfitted pipeline,Passed
+candidate_04_cfg_01/fold 1: valid held-out predictions,Passed
+candidate_04_cfg_01/fold 1: bounded metrics,Passed
+candidate_04_cfg_01/fold 2: unfitted pipeline,Passed
+candidate_04_cfg_01/fold 2: valid held-out predictions,Passed
+candidate_04_cfg_01/fold 2: bounded metrics,Passed
+candidate_04_cfg_01/fold 3: unfitted pipeline,Passed
+candidate_04_cfg_01/fold 3: valid held-out predictions,Passed
+candidate_04_cfg_01/fold 3: bounded metrics,Passed
+candidate_04_cfg_02/fold 1: unfitted pipeline,Passed
+candidate_04_cfg_02/fold 1: valid held-out predictions,Passed
+candidate_04_cfg_02/fold 1: bounded metrics,Passed
+candidate_04_cfg_02/fold 2: unfitted pipeline,Passed
+candidate_04_cfg_02/fold 2: valid held-out predictions,Passed
+candidate_04_cfg_02/fold 2: bounded metrics,Passed
+candidate_04_cfg_02/fold 3: unfitted pipeline,Passed
+candidate_04_cfg_02/fold 3: valid held-out predictions,Passed
+candidate_04_cfg_02/fold 3: bounded metrics,Passed
+candidate_04_cfg_03/fold 1: unfitted pipeline,Passed
+candidate_04_cfg_03/fold 1: valid held-out predictions,Passed
+candidate_04_cfg_03/fold 1: bounded metrics,Passed
+candidate_04_cfg_03/fold 2: unfitted pipeline,Passed
+candidate_04_cfg_03/fold 2: valid held-out predictions,Passed
+candidate_04_cfg_03/fold 2: bounded metrics,Passed
+candidate_04_cfg_03/fold 3: unfitted pipeline,Passed
+candidate_04_cfg_03/fold 3: valid held-out predictions,Passed
+candidate_04_cfg_03/fold 3: bounded metrics,Passed
+candidate_04_cfg_04/fold 1: unfitted pipeline,Passed
+candidate_04_cfg_04/fold 1: valid held-out predictions,Passed
+candidate_04_cfg_04/fold 1: bounded metrics,Passed
+candidate_04_cfg_04/fold 2: unfitted pipeline,Passed
+candidate_04_cfg_04/fold 2: valid held-out predictions,Passed
+candidate_04_cfg_04/fold 2: bounded metrics,Passed
+candidate_04_cfg_04/fold 3: unfitted pipeline,Passed
+candidate_04_cfg_04/fold 3: valid held-out predictions,Passed
+candidate_04_cfg_04/fold 3: bounded metrics,Passed
+candidate_04_cfg_05/fold 1: unfitted pipeline,Passed
+candidate_04_cfg_05/fold 1: valid held-out predictions,Passed
+candidate_04_cfg_05/fold 1: bounded metrics,Passed
+candidate_04_cfg_05/fold 2: unfitted pipeline,Passed
+candidate_04_cfg_05/fold 2: valid held-out predictions,Passed
+candidate_04_cfg_05/fold 2: bounded metrics,Passed
+candidate_04_cfg_05/fold 3: unfitted pipeline,Passed
+candidate_04_cfg_05/fold 3: valid held-out predictions,Passed
+candidate_04_cfg_05/fold 3: bounded metrics,Passed
+candidate_04_cfg_06/fold 1: unfitted pipeline,Passed
+candidate_04_cfg_06/fold 1: valid held-out predictions,Passed
+candidate_04_cfg_06/fold 1: bounded metrics,Passed
+candidate_04_cfg_06/fold 2: unfitted pipeline,Passed
+candidate_04_cfg_06/fold 2: valid held-out predictions,Passed
+candidate_04_cfg_06/fold 2: bounded metrics,Passed
+candidate_04_cfg_06/fold 3: unfitted pipeline,Passed
+candidate_04_cfg_06/fold 3: valid held-out predictions,Passed
+candidate_04_cfg_06/fold 3: bounded metrics,Passed
+candidate_05_cfg_01/fold 1: unfitted pipeline,Passed
+candidate_05_cfg_01/fold 1: valid held-out predictions,Passed
+candidate_05_cfg_01/fold 1: bounded metrics,Passed
+candidate_05_cfg_01/fold 2: unfitted pipeline,Passed
+candidate_05_cfg_01/fold 2: valid held-out predictions,Passed
+candidate_05_cfg_01/fold 2: bounded metrics,Passed
+candidate_05_cfg_01/fold 3: unfitted pipeline,Passed
+candidate_05_cfg_01/fold 3: valid held-out predictions,Passed
+candidate_05_cfg_01/fold 3: bounded metrics,Passed
+candidate_05_cfg_02/fold 1: unfitted pipeline,Passed
+candidate_05_cfg_02/fold 1: valid held-out predictions,Passed
+candidate_05_cfg_02/fold 1: bounded metrics,Passed
+candidate_05_cfg_02/fold 2: unfitted pipeline,Passed
+candidate_05_cfg_02/fold 2: valid held-out predictions,Passed
+candidate_05_cfg_02/fold 2: bounded metrics,Passed
+candidate_05_cfg_02/fold 3: unfitted pipeline,Passed
+candidate_05_cfg_02/fold 3: valid held-out predictions,Passed
+candidate_05_cfg_02/fold 3: bounded metrics,Passed
+candidate_05_cfg_03/fold 1: unfitted pipeline,Passed
+candidate_05_cfg_03/fold 1: valid held-out predictions,Passed
+candidate_05_cfg_03/fold 1: bounded metrics,Passed
+candidate_05_cfg_03/fold 2: unfitted pipeline,Passed
+candidate_05_cfg_03/fold 2: valid held-out predictions,Passed
+candidate_05_cfg_03/fold 2: bounded metrics,Passed
+candidate_05_cfg_03/fold 3: unfitted pipeline,Passed
+candidate_05_cfg_03/fold 3: valid held-out predictions,Passed
+candidate_05_cfg_03/fold 3: bounded metrics,Passed
+candidate_05_cfg_04/fold 1: unfitted pipeline,Passed
+candidate_05_cfg_04/fold 1: valid held-out predictions,Passed
+candidate_05_cfg_04/fold 1: bounded metrics,Passed
+candidate_05_cfg_04/fold 2: unfitted pipeline,Passed
+candidate_05_cfg_04/fold 2: valid held-out predictions,Passed
+candidate_05_cfg_04/fold 2: bounded metrics,Passed
+candidate_05_cfg_04/fold 3: unfitted pipeline,Passed
+candidate_05_cfg_04/fold 3: valid held-out predictions,Passed
+candidate_05_cfg_04/fold 3: bounded metrics,Passed
+candidate_05_cfg_05/fold 1: unfitted pipeline,Passed
+candidate_05_cfg_05/fold 1: valid held-out predictions,Passed
+candidate_05_cfg_05/fold 1: bounded metrics,Passed
+candidate_05_cfg_05/fold 2: unfitted pipeline,Passed
+candidate_05_cfg_05/fold 2: valid held-out predictions,Passed
+candidate_05_cfg_05/fold 2: bounded metrics,Passed
+candidate_05_cfg_05/fold 3: unfitted pipeline,Passed
+candidate_05_cfg_05/fold 3: valid held-out predictions,Passed
+candidate_05_cfg_05/fold 3: bounded metrics,Passed
+candidate_05_cfg_06/fold 1: unfitted pipeline,Passed
+candidate_05_cfg_06/fold 1: valid held-out predictions,Passed
+candidate_05_cfg_06/fold 1: bounded metrics,Passed
+candidate_05_cfg_06/fold 2: unfitted pipeline,Passed
+candidate_05_cfg_06/fold 2: valid held-out predictions,Passed
+candidate_05_cfg_06/fold 2: bounded metrics,Passed
+candidate_05_cfg_06/fold 3: unfitted pipeline,Passed
+candidate_05_cfg_06/fold 3: valid held-out predictions,Passed
+candidate_05_cfg_06/fold 3: bounded metrics,Passed
+Temporary CV cache removed,Passed
+Complete grid and fold results,Passed
+Every configuration evaluated on three folds,Passed
+At most one CV winner per shortlist candidate,Passed
+candidate_02: best eligible CV configuration,Passed
+candidate_05: best eligible CV configuration,Passed
+candidate_04: best eligible CV configuration,Passed
+candidate_01: best eligible CV configuration,Passed
+candidate_03: best eligible CV configuration,Passed
+candidate_02: full-training refit starts unfitted,Passed
+candidate_02: model classes and aligned predictions,Passed
+candidate_05: full-training refit starts unfitted,Passed
+candidate_05: model classes and aligned predictions,Passed
+candidate_04: full-training refit starts unfitted,Passed
+candidate_04: model classes and aligned predictions,Passed
+candidate_01: full-training refit starts unfitted,Passed
+candidate_01: model classes and aligned predictions,Passed
+candidate_03: full-training refit starts unfitted,Passed
+candidate_03: model classes and aligned predictions,Passed
+Validation compares one previous pipeline plus all CV winners,Passed
+Previous Day 6 always eligible,Passed
+Locked candidate achieves best eligible validation macro-F1,Passed
+day6_reference: class support and F1 reconcile,Passed
+day6_reference: confusion matrix totals correct,Passed
+candidate_02: class support and F1 reconcile,Passed
+candidate_02: confusion matrix totals correct,Passed
+candidate_05: class support and F1 reconcile,Passed
+candidate_05: confusion matrix totals correct,Passed
+candidate_04: class support and F1 reconcile,Passed
+candidate_04: confusion matrix totals correct,Passed
+candidate_01: class support and F1 reconcile,Passed
+candidate_01: confusion matrix totals correct,Passed
+candidate_03: class support and F1 reconcile,Passed
+candidate_03: confusion matrix totals correct,Passed
+Local artifacts include every refit and two selected files,Passed
+Files nonempty,Passed
+candidate_02: serialized predictions exactly reproduce,Passed
+candidate_05: serialized predictions exactly reproduce,Passed
+candidate_04: serialized predictions exactly reproduce,Passed
+candidate_01: serialized predictions exactly reproduce,Passed
+candidate_03: serialized predictions exactly reproduce,Passed
+Locked serialized pipeline reproduces all validation predictions,Passed
+Locked metadata round trip,Passed
+All new artifact fingerprints match,Passed
+Eight distinct charts generated,Passed
+Chart files nonempty,Passed
+Report saved: 115_day7_input_inventory.csv,Passed
+Report saved: 116_cv_fold_distribution.csv,Passed
+Report saved: 117_hyperparameter_grid.csv,Passed
+Report saved: 118_cv_search_results.csv,Passed
+Report saved: 119_cv_fold_results.csv,Passed
+Report saved: 120_cv_candidate_winners.csv,Passed
+Report saved: 121_tuned_validation_leaderboard.csv,Passed
+Report saved: 122_tuned_per_class_metrics.csv,Passed
+Report saved: 123_tuned_confusion_matrices.csv,Passed
+Report saved: 124_selected_candidate_per_class.csv,Passed
+Report saved: 125_selected_candidate_confusion_matrix.csv,Passed
+Report saved: 126_selected_candidate_parameters.csv,Passed
+Report saved: 127_class_metric_change_vs_day6.csv,Passed
+Report saved: 128_day6_reproduction_validation.csv,Passed
+Report saved: 129_tuned_artifact_inventory.csv,Passed
+Report saved: 130_day8_evaluation_handoff.csv,Passed
+Report saved: 131_day7_chart_manifest.csv,Passed
+Report saved: 132_tuning_convergence_audit.csv,Passed
+"Aggregate reports contain no row-level raw text, IDs or hashes",Passed
+Original Day 4 feature artifacts unchanged,Passed
+Original Day 5 model artifacts unchanged,Passed
+Original Day 6 model artifacts unchanged,Passed
+Source partitions unchanged,Passed
+Text normalization module unchanged,Passed
+New model file hashes match,Passed
+Chart file hashes match,Passed
+Only training and validation modeling scope,Passed
+Selected pipeline under ignored tuned models,Passed
+Selected metadata requires train-only locked evaluation,Passed

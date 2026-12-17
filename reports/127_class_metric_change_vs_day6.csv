@@ -1,0 +1,4 @@
+sentiment,gain_precision,gain_recall,gain_f1
+negative,0.0,0.0,0.0
+neutral,0.0,0.0,0.0
+positive,0.0,0.0,0.0

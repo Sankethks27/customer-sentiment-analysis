@@ -67,3 +67,11 @@ Raw review text and trained artifacts remain local.
 - Test set remains reserved; prepared Day 7 CV shortlist.
 - [Advanced modeling results](docs/day6_advanced_models.md)
 <!-- /project5-day6 -->
+
+<!-- project5-day7 -->
+## Day 7 – Hyperparameter Tuning
+- Compared 30 grid configurations via 3 training-only stratified folds; vectorizers fitted within fold pipelines.
+- Locked candidate: `day6_reference` (sgd_hinge_balanced__tfidf_unigram_bigram); validation macro-F1 0.6320; gain versus Day 6 +0.0000.
+- Independent test remains untouched.
+- [Hyperparameter tuning results](docs/day7_hyperparameter_tuning.md)
+<!-- /project5-day7 -->

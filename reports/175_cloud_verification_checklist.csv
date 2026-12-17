@@ -1,0 +1,8 @@
+requirement,status
+Open actual HTTPS Streamlit URL,Manual pending
+All six pages render,Manual pending
+Run an invented review prediction and explanation,Manual pending
+Verify empty and unrecognized input handling,Manual pending
+Verify About model fingerprint equals metadata,Manual pending
+Verify intended public/restricted access,Manual pending
+Record actual URL with deployment verification script,Manual pending

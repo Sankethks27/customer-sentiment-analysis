@@ -1,0 +1,6 @@
+requirement,status
+Review complete local learned vocabulary and flagged terms,Manual pending
+Review any exported aggregate terms for identifying information,Manual pending
+Confirm dataset/model redistribution or host transfer permissions,Manual pending
+Choose approved visibility: public only if cleared; restricted otherwise,Manual pending
+"Exclude raw/processed data, test audit and unrelated models from deployment",Manual pending

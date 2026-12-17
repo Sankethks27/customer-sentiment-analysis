@@ -1,0 +1,4 @@
+example,invented_review,predicted_sentiment,active_features,score_type
+1,"I love this beautiful dress, it fits perfectly!",positive,15,uncalibrated_decision_score
+2,The dress is okay but a little large.,positive,15,uncalibrated_decision_score
+3,"Not comfortable, poor fabric and disappointing quality.",negative,9,uncalibrated_decision_score

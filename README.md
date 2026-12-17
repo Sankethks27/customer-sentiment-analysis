@@ -83,3 +83,10 @@ Raw review text and trained artifacts remain local.
 - Deployment artifact is byte-identical to evaluated train-only model; no post-test refit. Decision scores are not probabilities.
 - [Final evaluation](docs/day8_final_evaluation.md) | [Model card](docs/model_card.md)
 <!-- /project5-day8 -->
+
+<!-- project5-day9 -->
+## Day 9 – Streamlit Application
+- Six-page application built and tested locally with the exact evaluated model.
+- Supports sentiment prediction, signed decision scores, and additive feature explanations.
+- Cloud deployment requires manual authorized release and live verification. See [deployment instructions](docs/day9_application_deployment.md).
+<!-- /project5-day9 -->

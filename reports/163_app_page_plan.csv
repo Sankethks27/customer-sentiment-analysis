@@ -1,0 +1,7 @@
+page,purpose
+Overview,Model overview and independent test metrics
+Predict sentiment,Interactive raw-review inference and supporting features
+Explainability,Invented examples and additive score explanations
+Dataset insights,Aggregate dataset and class distribution
+Model performance,Partition metrics and test confusion matrix
+About,"Model identity, fingerprint and limitations"

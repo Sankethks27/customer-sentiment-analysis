@@ -51,3 +51,9 @@
 - Evaluated locked model on independent test and analyzed aggregate errors and linear coefficients.
 - Copied exact evaluated deployment artifact, added inference helper, model card and metadata.
 <!-- /project5-day8 -->
+
+<!-- project5-day9 -->
+## Day 9 – Streamlit Application (v0.9.0)
+- Added six app pages, local Streamlit UI tests, exact dependency pins and approval/recording scripts.
+- Cloud completion remains subject to live verification.
+<!-- /project5-day9 -->

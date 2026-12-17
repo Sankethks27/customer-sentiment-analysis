@@ -1,0 +1,94 @@
+check,status
+Day 2 completed and validation passed,Passed
+Day 8 completed and validation passed,Passed
+Day 8 exact evaluated artifact and no refit,Passed
+Metadata agrees with final model and test scores,Passed
+Model was trained on training partition only,Passed
+Correct text-only schema and label mapping,Passed
+Original Python version unchanged,Passed
+Original numpy version unchanged,Passed
+Original pandas version unchanged,Passed
+Original scipy version unchanged,Passed
+Original scikit-learn version unchanged,Passed
+Original joblib version unchanged,Passed
+Expected final pipeline path,Passed
+Exact evaluated model file available,Passed
+Local and public Day 8 metadata identical,Passed
+Inference and normalizer unchanged,Passed
+Decision scores are not calibrated probabilities,Passed
+Loaded inference code from project,Passed
+Expected trained model features and classes,Passed
+Full learned vocabulary screening exported only in ignored data directory,Passed
+Created: app/assets/dashboard.json,Passed
+Dashboard independent test data agrees exactly with Day 8,Passed
+Dashboard contains aggregate records only,Passed
+All model-critical dependencies pinned to original versions,Passed
+Created: app/app.py,Passed
+Six app page names present,Passed
+Created: app/requirements.txt,Passed
+Root requirements already available,Passed
+Root requirements records installed Streamlit version,Passed
+Created: .streamlit/config.toml,Passed
+Prediction example 1: valid class,Passed
+Prediction example 1: uncalibrated signed decision scores,Passed
+Prediction example 1: reconstructed score equals model score,Passed
+Prediction example 2: valid class,Passed
+Prediction example 2: uncalibrated signed decision scores,Passed
+Prediction example 2: reconstructed score equals model score,Passed
+Prediction example 3: valid class,Passed
+Prediction example 3: uncalibrated signed decision scores,Passed
+Prediction example 3: reconstructed score equals model score,Passed
+Guardrail empty,Passed
+Guardrail whitespace,Passed
+Guardrail invalid_type,Passed
+Guardrail overlong,Passed
+Guardrail unrecognized,Passed
+Wrong model fingerprint rejected,Passed
+Streamlit page renders without exception: Overview,Passed
+Streamlit page title present: Overview,Passed
+Streamlit page renders without exception: Predict sentiment,Passed
+Streamlit page title present: Predict sentiment,Passed
+Streamlit page renders without exception: Explainability,Passed
+Streamlit page title present: Explainability,Passed
+Streamlit page renders without exception: Dataset insights,Passed
+Streamlit page title present: Dataset insights,Passed
+Streamlit page renders without exception: Model performance,Passed
+Streamlit page title present: Model performance,Passed
+Streamlit page renders without exception: About,Passed
+Streamlit page title present: About,Passed
+Streamlit interaction: valid_review,Passed
+Streamlit interaction: empty_review,Passed
+Streamlit interaction: out_of_vocabulary,Passed
+Streamlit invented explanation interaction,Passed
+Created: scripts/prepare_model_release.py,Passed
+Created: scripts/record_deployment.py,Passed
+Both scripts use exact Day 9 summary filename,Passed
+"Seven required release files, no datasets or full vocabulary audit",Passed
+Model file has exact evaluated SHA-256,Passed
+Project gitignore exists,Passed
+Local-only artifact ignored: data/deployment_audit/vocabulary_review.csv,Passed
+Local-only artifact ignored: data/evaluation/day8_test_predictions.npz,Passed
+Local-only artifact ignored: models/final/final_sentiment_pipeline.joblib,Passed
+Release metadata matches actual app model hash,Passed
+Report saved: 161_day9_input_inventory.csv,Passed
+Report saved: 162_app_environment_versions.csv,Passed
+Report saved: 163_app_page_plan.csv,Passed
+Report saved: 164_vocabulary_screening_summary.csv,Passed
+Report saved: 165_app_dashboard_manifest.csv,Passed
+Report saved: 166_local_prediction_tests.csv,Passed
+Report saved: 167_inference_guardrail_tests.csv,Passed
+Report saved: 168_score_reconstruction_validation.csv,Passed
+Report saved: 169_app_source_inventory.csv,Passed
+Report saved: 170_streamlit_page_tests.csv,Passed
+Report saved: 171_streamlit_interaction_tests.csv,Passed
+Report saved: 172_deployment_file_allowlist.csv,Passed
+Report saved: 173_deployment_preflight.csv,Passed
+Report saved: 174_manual_release_review_checklist.csv,Passed
+Report saved: 175_cloud_verification_checklist.csv,Passed
+Report saved: 177_day9_deployment_handoff.csv,Passed
+No full vocabulary or raw review export in Day 9 public report tables,Passed
+Exact Day 8 model remains unchanged,Passed
+Inference and normalization source remain unchanged,Passed
+Every release artifact fingerprint matches manifest,Passed
+Local UI page and interactive tests passed,Passed
+Cloud status not falsely recorded,Passed

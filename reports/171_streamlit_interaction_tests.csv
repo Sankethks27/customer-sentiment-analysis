@@ -1,0 +1,5 @@
+interaction,expected,passed
+valid_review,success,True
+empty_review,warning,True
+out_of_vocabulary,warning,True
+explain_example,success,True

@@ -1,0 +1,9 @@
+item,value
+entrypoint,app/app.py
+python_major_minor,3.14
+requirements,app/requirements.txt
+model_sha256,bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b
+approval_script,scripts/prepare_model_release.py
+record_script,scripts/record_deployment.py
+cloud_url,Pending manual deployment
+public_release_rule,Manual rights/privacy clearance; otherwise use authorized restricted deployment or keep local

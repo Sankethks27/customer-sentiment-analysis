@@ -33,3 +33,9 @@
 - Compared Naive Bayes and Logistic Regression across four text feature representations, with a majority benchmark.
 - Exported validation metrics, comparison charts, artifact inventory and provisional baseline models.
 <!-- /project5-day5 -->
+
+<!-- project5-day6 -->
+## Day 6 – Advanced Machine Learning Models (v0.6.0)
+- Added Linear SVC and SGD experiments with and without class weighting.
+- Reproduced baseline metrics, compared 41 experiments and prepared leakage-safe tuning shortlist.
+<!-- /project5-day6 -->

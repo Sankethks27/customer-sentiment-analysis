@@ -1,0 +1,1774 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.6.0",
+    "day": 6,
+    "stage": "Advanced Machine Learning Models",
+    "status": "Completed",
+    "generated_at": "2026-12-17T08:21:32.552980+00:00",
+    "scope": {
+        "fit_partition": "train",
+        "evaluation_partitions": [
+            "train",
+            "validation"
+        ],
+        "training_rows": 15843,
+        "validation_rows": 3395,
+        "test_loaded": false,
+        "test_reserved_until_day8": true,
+        "source_files": {
+            "train": {
+                "file": "data/processed/train.parquet",
+                "sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86"
+            },
+            "validation": {
+                "file": "data/processed/validation.parquet",
+                "sha256": "440033fb34f0ac6949fe86bab018fc851fe450fe897240e94150d68f2d787763"
+            }
+        }
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "label_mapping": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 2
+    },
+    "feature_summary": "reports/76_day4_summary.json",
+    "representations": {
+        "bow_unigram": {
+            "feature_count": 5652,
+            "ngram_range": [
+                1,
+                1
+            ],
+            "method": "count",
+            "train_shape": [
+                15843,
+                5652
+            ],
+            "validation_shape": [
+                3395,
+                5652
+            ],
+            "dtype": "int32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 99.12300190356984,
+                "validation": 98.8711796685342
+            },
+            "vectorizer": "models/vectorizers/bow_unigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_bow_unigram.npz",
+                "validation": "data/features/X_validation_bow_unigram.npz"
+            }
+        },
+        "bow_unigram_bigram": {
+            "feature_count": 20000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "method": "count",
+            "train_shape": [
+                15843,
+                20000
+            ],
+            "validation_shape": [
+                3395,
+                20000
+            ],
+            "dtype": "int32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 86.4477255289868,
+                "validation": 85.58509970226001
+            },
+            "vectorizer": "models/vectorizers/bow_unigram_bigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_bow_unigram_bigram.npz",
+                "validation": "data/features/X_validation_bow_unigram_bigram.npz"
+            }
+        },
+        "tfidf_unigram": {
+            "feature_count": 5652,
+            "ngram_range": [
+                1,
+                1
+            ],
+            "method": "tfidf",
+            "train_shape": [
+                15843,
+                5652
+            ],
+            "validation_shape": [
+                3395,
+                5652
+            ],
+            "dtype": "float32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 99.12300190356984,
+                "validation": 98.8711796685342
+            },
+            "vectorizer": "models/vectorizers/tfidf_unigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_tfidf_unigram.npz",
+                "validation": "data/features/X_validation_tfidf_unigram.npz"
+            }
+        },
+        "tfidf_unigram_bigram": {
+            "feature_count": 20000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "method": "tfidf",
+            "train_shape": [
+                15843,
+                20000
+            ],
+            "validation_shape": [
+                3395,
+                20000
+            ],
+            "dtype": "float32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 86.4477255289868,
+                "validation": 85.58509970226001
+            },
+            "vectorizer": "models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_tfidf_unigram_bigram.npz",
+                "validation": "data/features/X_validation_tfidf_unigram_bigram.npz"
+            }
+        }
+    },
+    "baseline_summary": "reports/94_day5_summary.json",
+    "new_experiment_count": 24,
+    "reproduced_baseline_count": 17,
+    "experiment_count": 41,
+    "eligible_learned_count": 39,
+    "selection_metric": "validation_macro_f1",
+    "selection_rule": "highest among converged learned candidates; balanced accuracy, accuracy, stable name tie-break",
+    "dummy_baseline": {
+        "experiment": "dummy_majority",
+        "model": "dummy_majority",
+        "stage": "baseline",
+        "representation": "bow_unigram",
+        "feature_count": 5652,
+        "converged": true,
+        "train_metrics": {
+            "accuracy": 0.7706242504576154,
+            "balanced_accuracy": 0.3333333333333333,
+            "macro_precision": 0.25687475015253847,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.29015162317600646,
+            "weighted_f1": 0.6707936313872113
+        },
+        "validation_metrics": {
+            "accuracy": 0.7705449189985273,
+            "balanced_accuracy": 0.3333333333333333,
+            "macro_precision": 0.25684830633284245,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.29013475295291963,
+            "weighted_f1": 0.6706855791382956
+        },
+        "train_validation_macro_f1_gap": 1.687022308682895e-05,
+        "fit_seconds": 0.0012587999808602035,
+        "fit_time_origin": "Day 5 historical"
+    },
+    "best_day5_baseline": {
+        "experiment": "multinomial_nb__bow_unigram_bigram",
+        "model": "multinomial_nb",
+        "stage": "baseline",
+        "representation": "bow_unigram_bigram",
+        "feature_count": 20000,
+        "converged": true,
+        "train_metrics": {
+            "accuracy": 0.8876475415009784,
+            "balanced_accuracy": 0.8674859831955556,
+            "macro_precision": 0.7826510650975526,
+            "macro_recall": 0.8674859831955556,
+            "macro_f1": 0.8168608758267603,
+            "weighted_f1": 0.8945885218819616
+        },
+        "validation_metrics": {
+            "accuracy": 0.8008836524300442,
+            "balanced_accuracy": 0.649216924904121,
+            "macro_precision": 0.6175649815551362,
+            "macro_recall": 0.649216924904121,
+            "macro_f1": 0.6268162530417433,
+            "weighted_f1": 0.8149573758351806
+        },
+        "train_validation_macro_f1_gap": 0.190044622785017,
+        "fit_seconds": 0.006343499990180135,
+        "fit_time_origin": "Day 5 historical"
+    },
+    "best_advanced": {
+        "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+        "model": "sgd_hinge_balanced",
+        "stage": "advanced",
+        "representation": "tfidf_unigram_bigram",
+        "feature_count": 20000,
+        "converged": true,
+        "train_metrics": {
+            "accuracy": 0.9462854257400745,
+            "balanced_accuracy": 0.9217904766862154,
+            "macro_precision": 0.8863219860481424,
+            "macro_recall": 0.9217904766862154,
+            "macro_f1": 0.9031977325136094,
+            "weighted_f1": 0.9471221237546759
+        },
+        "validation_metrics": {
+            "accuracy": 0.8241531664212076,
+            "balanced_accuracy": 0.6357443551146986,
+            "macro_precision": 0.6285297793056103,
+            "macro_recall": 0.6357443551146986,
+            "macro_f1": 0.6320444048995558,
+            "weighted_f1": 0.8255210492152473
+        },
+        "train_validation_macro_f1_gap": 0.27115332761405353,
+        "fit_seconds": 0.3630552000249736,
+        "fit_time_origin": "Day 6 current"
+    },
+    "best_overall": {
+        "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+        "model": "sgd_hinge_balanced",
+        "stage": "advanced",
+        "representation": "tfidf_unigram_bigram",
+        "feature_count": 20000,
+        "converged": true,
+        "train_metrics": {
+            "accuracy": 0.9462854257400745,
+            "balanced_accuracy": 0.9217904766862154,
+            "macro_precision": 0.8863219860481424,
+            "macro_recall": 0.9217904766862154,
+            "macro_f1": 0.9031977325136094,
+            "weighted_f1": 0.9471221237546759
+        },
+        "validation_metrics": {
+            "accuracy": 0.8241531664212076,
+            "balanced_accuracy": 0.6357443551146986,
+            "macro_precision": 0.6285297793056103,
+            "macro_recall": 0.6357443551146986,
+            "macro_f1": 0.6320444048995558,
+            "weighted_f1": 0.8255210492152473
+        },
+        "train_validation_macro_f1_gap": 0.27115332761405353,
+        "fit_seconds": 0.3630552000249736,
+        "fit_time_origin": "Day 6 current",
+        "classifier": "models/advanced/sgd_hinge_balanced__tfidf_unigram_bigram.joblib",
+        "vectorizer": "models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib",
+        "pipeline": "models/advanced/best_day6_pipeline.joblib",
+        "metadata": "models/advanced/best_day6_metadata.json",
+        "gain_vs_day5_macro_f1": 0.005228151857812557,
+        "beats_day5_macro_f1": true,
+        "beats_dummy_macro_f1": true,
+        "validation_confusion_matrix": [
+            [
+                199,
+                118,
+                39
+            ],
+            [
+                109,
+                179,
+                135
+            ],
+            [
+                63,
+                133,
+                2420
+            ]
+        ],
+        "validation_per_class": [
+            {
+                "sentiment": "negative",
+                "encoded_label": 0,
+                "precision": 0.5363881401617251,
+                "recall": 0.5589887640449438,
+                "f1": 0.547455295735901,
+                "support": 356
+            },
+            {
+                "sentiment": "neutral",
+                "encoded_label": 1,
+                "precision": 0.41627906976744183,
+                "recall": 0.4231678486997636,
+                "f1": 0.4196951934349355,
+                "support": 423
+            },
+            {
+                "sentiment": "positive",
+                "encoded_label": 2,
+                "precision": 0.9329221279876638,
+                "recall": 0.9250764525993884,
+                "f1": 0.9289827255278311,
+                "support": 2616
+            }
+        ]
+    },
+    "leaderboard": [
+        {
+            "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+            "model": "sgd_hinge_balanced",
+            "stage": "advanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9462854257400745,
+                "balanced_accuracy": 0.9217904766862154,
+                "macro_precision": 0.8863219860481424,
+                "macro_recall": 0.9217904766862154,
+                "macro_f1": 0.9031977325136094,
+                "weighted_f1": 0.9471221237546759
+            },
+            "validation_metrics": {
+                "accuracy": 0.8241531664212076,
+                "balanced_accuracy": 0.6357443551146986,
+                "macro_precision": 0.6285297793056103,
+                "macro_recall": 0.6357443551146986,
+                "macro_f1": 0.6320444048995558,
+                "weighted_f1": 0.8255210492152473
+            },
+            "train_validation_macro_f1_gap": 0.27115332761405353,
+            "fit_seconds": 0.3630552000249736,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "multinomial_nb__bow_unigram_bigram",
+            "model": "multinomial_nb",
+            "stage": "baseline",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8876475415009784,
+                "balanced_accuracy": 0.8674859831955556,
+                "macro_precision": 0.7826510650975526,
+                "macro_recall": 0.8674859831955556,
+                "macro_f1": 0.8168608758267603,
+                "weighted_f1": 0.8945885218819616
+            },
+            "validation_metrics": {
+                "accuracy": 0.8008836524300442,
+                "balanced_accuracy": 0.649216924904121,
+                "macro_precision": 0.6175649815551362,
+                "macro_recall": 0.649216924904121,
+                "macro_f1": 0.6268162530417433,
+                "weighted_f1": 0.8149573758351806
+            },
+            "train_validation_macro_f1_gap": 0.190044622785017,
+            "fit_seconds": 0.006343499990180135,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "sgd_log_loss_balanced__bow_unigram_bigram",
+            "model": "sgd_log_loss_balanced",
+            "stage": "advanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9510193776431232,
+                "balanced_accuracy": 0.9215028054515962,
+                "macro_precision": 0.8933245264346062,
+                "macro_recall": 0.9215028054515962,
+                "macro_f1": 0.9066829131154065,
+                "weighted_f1": 0.9515913480142029
+            },
+            "validation_metrics": {
+                "accuracy": 0.8244477172312223,
+                "balanced_accuracy": 0.6245606214464985,
+                "macro_precision": 0.6279693185178679,
+                "macro_recall": 0.6245606214464985,
+                "macro_f1": 0.6260823616032191,
+                "weighted_f1": 0.8227155946975515
+            },
+            "train_validation_macro_f1_gap": 0.28060055151218743,
+            "fit_seconds": 0.46571770001901314,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "complement_nb__tfidf_unigram_bigram",
+            "model": "complement_nb",
+            "stage": "baseline",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9005870100359781,
+                "balanced_accuracy": 0.8100653202100743,
+                "macro_precision": 0.8132798596145999,
+                "macro_recall": 0.8100653202100743,
+                "macro_f1": 0.810942368588722,
+                "weighted_f1": 0.8995807462856031
+            },
+            "validation_metrics": {
+                "accuracy": 0.830338733431517,
+                "balanced_accuracy": 0.615865257730979,
+                "macro_precision": 0.6375051112808442,
+                "macro_recall": 0.615865257730979,
+                "macro_f1": 0.6257832971654641,
+                "weighted_f1": 0.8248506602961493
+            },
+            "train_validation_macro_f1_gap": 0.18515907142325794,
+            "fit_seconds": 0.01268109999364242,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "logistic_regression_balanced__tfidf_unigram_bigram",
+            "model": "logistic_regression_balanced",
+            "stage": "baseline",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9268446632582213,
+                "balanced_accuracy": 0.952657676600674,
+                "macro_precision": 0.8458701371295034,
+                "macro_recall": 0.952657676600674,
+                "macro_f1": 0.8900644110774416,
+                "weighted_f1": 0.9305723306209531
+            },
+            "validation_metrics": {
+                "accuracy": 0.7988217967599411,
+                "balanced_accuracy": 0.6490800811075426,
+                "macro_precision": 0.6092567191894797,
+                "macro_recall": 0.6490800811075426,
+                "macro_f1": 0.6243910198701427,
+                "weighted_f1": 0.8125054046397271
+            },
+            "train_validation_macro_f1_gap": 0.26567339120729894,
+            "fit_seconds": 1.0863062999560498,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "sgd_log_loss_balanced__bow_unigram",
+            "model": "sgd_log_loss_balanced",
+            "stage": "advanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8998295777314902,
+                "balanced_accuracy": 0.8168000120519939,
+                "macro_precision": 0.7924313396821582,
+                "macro_recall": 0.8168000120519939,
+                "macro_f1": 0.8029345970420229,
+                "weighted_f1": 0.9005279044899219
+            },
+            "validation_metrics": {
+                "accuracy": 0.8150220913107511,
+                "balanced_accuracy": 0.6238670913586529,
+                "macro_precision": 0.6192470789411574,
+                "macro_recall": 0.6238670913586529,
+                "macro_f1": 0.6214849987635441,
+                "weighted_f1": 0.8154797463422061
+            },
+            "train_validation_macro_f1_gap": 0.18144959827847873,
+            "fit_seconds": 0.9515398999792524,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_hinge_balanced__bow_unigram_bigram",
+            "model": "sgd_hinge_balanced",
+            "stage": "advanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9719118853752445,
+                "balanced_accuracy": 0.9602256619694876,
+                "macro_precision": 0.9342815538193778,
+                "macro_recall": 0.9602256619694876,
+                "macro_f1": 0.9467001838041137,
+                "weighted_f1": 0.9722076028982027
+            },
+            "validation_metrics": {
+                "accuracy": 0.822680412371134,
+                "balanced_accuracy": 0.6154239600947772,
+                "macro_precision": 0.6282590967422068,
+                "macro_recall": 0.6154239600947772,
+                "macro_f1": 0.6214433506556638,
+                "weighted_f1": 0.8189408561307222
+            },
+            "train_validation_macro_f1_gap": 0.3252568331484499,
+            "fit_seconds": 0.7867874000221491,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_log_loss_balanced__tfidf_unigram_bigram",
+            "model": "sgd_log_loss_balanced",
+            "stage": "advanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9132108817774411,
+                "balanced_accuracy": 0.8276337596363693,
+                "macro_precision": 0.8423811752288515,
+                "macro_recall": 0.8276337596363693,
+                "macro_f1": 0.8343314710843607,
+                "weighted_f1": 0.9118498078931142
+            },
+            "validation_metrics": {
+                "accuracy": 0.8256259204712812,
+                "balanced_accuracy": 0.6059666799316913,
+                "macro_precision": 0.6320797825516385,
+                "macro_recall": 0.6059666799316913,
+                "macro_f1": 0.6178891429873795,
+                "weighted_f1": 0.8196499056236304
+            },
+            "train_validation_macro_f1_gap": 0.21644232809698116,
+            "fit_seconds": 0.35512799996649846,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "complement_nb__bow_unigram_bigram",
+            "model": "complement_nb",
+            "stage": "baseline",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8851858865113931,
+                "balanced_accuracy": 0.8506419571491092,
+                "macro_precision": 0.7683336768803587,
+                "macro_recall": 0.8506419571491092,
+                "macro_f1": 0.8033761806520036,
+                "weighted_f1": 0.8910520478373092
+            },
+            "validation_metrics": {
+                "accuracy": 0.8,
+                "balanced_accuracy": 0.6423905243535047,
+                "macro_precision": 0.6010029465234302,
+                "macro_recall": 0.6423905243535047,
+                "macro_f1": 0.6177816420629716,
+                "weighted_f1": 0.8126329474135697
+            },
+            "train_validation_macro_f1_gap": 0.18559453858903197,
+            "fit_seconds": 0.006238700007088482,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "logistic_regression_balanced__bow_unigram_bigram",
+            "model": "logistic_regression_balanced",
+            "stage": "baseline",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9988638515432683,
+                "balanced_accuracy": 0.9995085592595626,
+                "macro_precision": 0.9967532706334921,
+                "macro_recall": 0.9995085592595626,
+                "macro_f1": 0.99812669661484,
+                "weighted_f1": 0.9988648614355902
+            },
+            "validation_metrics": {
+                "accuracy": 0.8117820324005891,
+                "balanced_accuracy": 0.6192298260137284,
+                "macro_precision": 0.6105264042960113,
+                "macro_recall": 0.6192298260137284,
+                "macro_f1": 0.6147388404410921,
+                "weighted_f1": 0.8136647165242709
+            },
+            "train_validation_macro_f1_gap": 0.38338785617374793,
+            "fit_seconds": 4.014496900024824,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "sgd_hinge_balanced__bow_unigram",
+            "model": "sgd_hinge_balanced",
+            "stage": "advanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9062046329609291,
+                "balanced_accuracy": 0.8326180387471765,
+                "macro_precision": 0.8043930428851077,
+                "macro_recall": 0.8326180387471765,
+                "macro_f1": 0.8174375983036448,
+                "weighted_f1": 0.9074036057990044
+            },
+            "validation_metrics": {
+                "accuracy": 0.8126656848306333,
+                "balanced_accuracy": 0.6138687923360813,
+                "macro_precision": 0.6156242713133385,
+                "macro_recall": 0.6138687923360813,
+                "macro_f1": 0.6145228409908383,
+                "weighted_f1": 0.8136844553266777
+            },
+            "train_validation_macro_f1_gap": 0.2029147573128065,
+            "fit_seconds": 0.7722285999916494,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_log_loss_balanced__tfidf_unigram",
+            "model": "sgd_log_loss_balanced",
+            "stage": "advanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8747080729659786,
+                "balanced_accuracy": 0.7536829722816109,
+                "macro_precision": 0.7517230951475228,
+                "macro_recall": 0.7536829722816109,
+                "macro_f1": 0.7521871664155341,
+                "weighted_f1": 0.8738876381515137
+            },
+            "validation_metrics": {
+                "accuracy": 0.81620029455081,
+                "balanced_accuracy": 0.6098973573033059,
+                "macro_precision": 0.6184260218931467,
+                "macro_recall": 0.6098973573033059,
+                "macro_f1": 0.6140161642580485,
+                "weighted_f1": 0.8147240847616397
+            },
+            "train_validation_macro_f1_gap": 0.13817100215748557,
+            "fit_seconds": 0.21345590002601966,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "linear_svc_balanced__tfidf_unigram_bigram",
+            "model": "linear_svc_balanced",
+            "stage": "advanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9918576027267563,
+                "balanced_accuracy": 0.9957710645528305,
+                "macro_precision": 0.9777885145314867,
+                "macro_recall": 0.9957710645528305,
+                "macro_f1": 0.986593694341278,
+                "weighted_f1": 0.9919087083266651
+            },
+            "validation_metrics": {
+                "accuracy": 0.8176730486008836,
+                "balanced_accuracy": 0.6071505204186743,
+                "macro_precision": 0.6199632977961039,
+                "macro_recall": 0.6071505204186743,
+                "macro_f1": 0.6132698186644273,
+                "weighted_f1": 0.8149391264697763
+            },
+            "train_validation_macro_f1_gap": 0.37332387567685066,
+            "fit_seconds": 0.9241802000324242,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_hinge_balanced__tfidf_unigram",
+            "model": "sgd_hinge_balanced",
+            "stage": "advanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8930758063498074,
+                "balanced_accuracy": 0.8142452427390797,
+                "macro_precision": 0.7798474879918853,
+                "macro_recall": 0.8142452427390797,
+                "macro_f1": 0.7957956776486572,
+                "weighted_f1": 0.8950672381141739
+            },
+            "validation_metrics": {
+                "accuracy": 0.8079528718703977,
+                "balanced_accuracy": 0.6170474939054401,
+                "macro_precision": 0.6048322478907049,
+                "macro_recall": 0.6170474939054401,
+                "macro_f1": 0.6105721874824878,
+                "weighted_f1": 0.8118611220738384
+            },
+            "train_validation_macro_f1_gap": 0.18522349016616946,
+            "fit_seconds": 0.29392329999245703,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "complement_nb__bow_unigram",
+            "model": "complement_nb",
+            "stage": "baseline",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8466830776999306,
+                "balanced_accuracy": 0.769277806577248,
+                "macro_precision": 0.6979033660319193,
+                "macro_recall": 0.769277806577248,
+                "macro_f1": 0.7278004955216612,
+                "weighted_f1": 0.8550620262493094
+            },
+            "validation_metrics": {
+                "accuracy": 0.790279823269514,
+                "balanced_accuracy": 0.6317279282541692,
+                "macro_precision": 0.5879214669400324,
+                "macro_recall": 0.6317279282541692,
+                "macro_f1": 0.6054770094480424,
+                "weighted_f1": 0.8040816180203463
+            },
+            "train_validation_macro_f1_gap": 0.12232348607361876,
+            "fit_seconds": 0.0037853000103496015,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "logistic_regression__bow_unigram_bigram",
+            "model": "logistic_regression",
+            "stage": "baseline",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9995581644890488,
+                "balanced_accuracy": 0.9988191632928475,
+                "macro_precision": 0.9996353426334202,
+                "macro_recall": 0.9988191632928475,
+                "macro_f1": 0.9992261549276212,
+                "weighted_f1": 0.9995578285252626
+            },
+            "validation_metrics": {
+                "accuracy": 0.8200294550810014,
+                "balanced_accuracy": 0.5897268639654268,
+                "macro_precision": 0.6241498391523258,
+                "macro_recall": 0.5897268639654268,
+                "macro_f1": 0.6048858524164534,
+                "weighted_f1": 0.8117695924932788
+            },
+            "train_validation_macro_f1_gap": 0.3943403025111678,
+            "fit_seconds": 3.4106361999874935,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "sgd_hinge__bow_unigram_bigram",
+            "model": "sgd_hinge",
+            "stage": "advanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9664205011677082,
+                "balanced_accuracy": 0.9110384026373847,
+                "macro_precision": 0.967282528015022,
+                "macro_recall": 0.9110384026373847,
+                "macro_f1": 0.9369623449647185,
+                "weighted_f1": 0.9654939058352521
+            },
+            "validation_metrics": {
+                "accuracy": 0.8312223858615612,
+                "balanced_accuracy": 0.5741575998639868,
+                "macro_precision": 0.6524475632310281,
+                "macro_recall": 0.5741575998639868,
+                "macro_f1": 0.603273363861682,
+                "weighted_f1": 0.813439462103703
+            },
+            "train_validation_macro_f1_gap": 0.3336889811030366,
+            "fit_seconds": 0.7434299000306055,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "linear_svc__tfidf_unigram_bigram",
+            "model": "linear_svc",
+            "stage": "advanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9926781543899514,
+                "balanced_accuracy": 0.9818852060172149,
+                "macro_precision": 0.9926059066605738,
+                "macro_recall": 0.9818852060172149,
+                "macro_f1": 0.987151167022235,
+                "weighted_f1": 0.9926397663904238
+            },
+            "validation_metrics": {
+                "accuracy": 0.8276877761413843,
+                "balanced_accuracy": 0.5771180133915825,
+                "macro_precision": 0.6428632105237609,
+                "macro_recall": 0.5771180133915825,
+                "macro_f1": 0.6018441216263865,
+                "weighted_f1": 0.8110630565213922
+            },
+            "train_validation_macro_f1_gap": 0.3853070453958486,
+            "fit_seconds": 0.38577679998707026,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "logistic_regression_balanced__tfidf_unigram",
+            "model": "logistic_regression_balanced",
+            "stage": "baseline",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8679543015842959,
+                "balanced_accuracy": 0.8647862943859569,
+                "macro_precision": 0.7469910108808037,
+                "macro_recall": 0.8647862943859569,
+                "macro_f1": 0.7919409586134428,
+                "weighted_f1": 0.8776735846045731
+            },
+            "validation_metrics": {
+                "accuracy": 0.7734904270986745,
+                "balanced_accuracy": 0.6386341687374483,
+                "macro_precision": 0.5828190081135391,
+                "macro_recall": 0.6386341687374483,
+                "macro_f1": 0.6014036445696375,
+                "weighted_f1": 0.7947488573427888
+            },
+            "train_validation_macro_f1_gap": 0.19053731404380536,
+            "fit_seconds": 0.5284711999702267,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "linear_svc_balanced__tfidf_unigram",
+            "model": "linear_svc_balanced",
+            "stage": "advanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9368175219339772,
+                "balanced_accuracy": 0.9052312511686585,
+                "macro_precision": 0.86433224595398,
+                "macro_recall": 0.9052312511686585,
+                "macro_f1": 0.8836087607469588,
+                "weighted_f1": 0.9381542170927388
+            },
+            "validation_metrics": {
+                "accuracy": 0.8020618556701031,
+                "balanced_accuracy": 0.6031743536793467,
+                "macro_precision": 0.5984738544266487,
+                "macro_recall": 0.6031743536793467,
+                "macro_f1": 0.6004253858657211,
+                "weighted_f1": 0.804959113764958
+            },
+            "train_validation_macro_f1_gap": 0.2831833748812377,
+            "fit_seconds": 0.5236634000320919,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "multinomial_nb__bow_unigram",
+            "model": "multinomial_nb",
+            "stage": "baseline",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8589913526478571,
+                "balanced_accuracy": 0.7581356167216878,
+                "macro_precision": 0.7314952940869196,
+                "macro_recall": 0.7581356167216878,
+                "macro_f1": 0.7420823905142199,
+                "weighted_f1": 0.8640185923215841
+            },
+            "validation_metrics": {
+                "accuracy": 0.7985272459499264,
+                "balanced_accuracy": 0.606768237113979,
+                "macro_precision": 0.5989239668484951,
+                "macro_recall": 0.606768237113979,
+                "macro_f1": 0.5995517412311627,
+                "weighted_f1": 0.806636875357212
+            },
+            "train_validation_macro_f1_gap": 0.14253064928305714,
+            "fit_seconds": 0.005983999988529831,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "sgd_log_loss__bow_unigram_bigram",
+            "model": "sgd_log_loss",
+            "stage": "advanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9359338509120747,
+                "balanced_accuracy": 0.83401165255168,
+                "macro_precision": 0.9242658931865173,
+                "macro_recall": 0.83401165255168,
+                "macro_f1": 0.8726664030731155,
+                "weighted_f1": 0.932536768943876
+            },
+            "validation_metrics": {
+                "accuracy": 0.8273932253313696,
+                "balanced_accuracy": 0.5669197033053468,
+                "macro_precision": 0.6395234752470053,
+                "macro_recall": 0.5669197033053468,
+                "macro_f1": 0.5940276226118856,
+                "weighted_f1": 0.809509309538812
+            },
+            "train_validation_macro_f1_gap": 0.2786387804612299,
+            "fit_seconds": 0.4329992000130005,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "logistic_regression_balanced__bow_unigram",
+            "model": "logistic_regression_balanced",
+            "stage": "baseline",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": false,
+            "train_metrics": {
+                "accuracy": 0.9349239411727577,
+                "balanced_accuracy": 0.9551542325334803,
+                "macro_precision": 0.856264702890072,
+                "macro_recall": 0.9551542325334803,
+                "macro_f1": 0.8986174974260553,
+                "weighted_f1": 0.9376550462957571
+            },
+            "validation_metrics": {
+                "accuracy": 0.7832106038291605,
+                "balanced_accuracy": 0.6144060847228101,
+                "macro_precision": 0.5781325843746971,
+                "macro_recall": 0.6144060847228101,
+                "macro_f1": 0.592510247213981,
+                "weighted_f1": 0.7965512852330808
+            },
+            "train_validation_macro_f1_gap": 0.3061072502120743,
+            "fit_seconds": 3.8510626000352204,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "complement_nb__tfidf_unigram",
+            "model": "complement_nb",
+            "stage": "baseline",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.861579246354857,
+                "balanced_accuracy": 0.7410472588486455,
+                "macro_precision": 0.7275323639920265,
+                "macro_recall": 0.7410472588486455,
+                "macro_f1": 0.7322495495599792,
+                "weighted_f1": 0.8615744462216143
+            },
+            "validation_metrics": {
+                "accuracy": 0.8017673048600884,
+                "balanced_accuracy": 0.5992451993892403,
+                "macro_precision": 0.5868192184964339,
+                "macro_recall": 0.5992451993892403,
+                "macro_f1": 0.5923769211463729,
+                "weighted_f1": 0.8039016073968303
+            },
+            "train_validation_macro_f1_gap": 0.13987262841360637,
+            "fit_seconds": 0.004087399982381612,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "linear_svc__tfidf_unigram",
+            "model": "linear_svc",
+            "stage": "advanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9278545729975384,
+                "balanced_accuracy": 0.8190237111711096,
+                "macro_precision": 0.8961860778784789,
+                "macro_recall": 0.8190237111711096,
+                "macro_f1": 0.8518732347914136,
+                "weighted_f1": 0.9239446264132232
+            },
+            "validation_metrics": {
+                "accuracy": 0.8185567010309278,
+                "balanced_accuracy": 0.5699187624877453,
+                "macro_precision": 0.6252304940576915,
+                "macro_recall": 0.5699187624877453,
+                "macro_f1": 0.5923616121646909,
+                "weighted_f1": 0.8059450143071699
+            },
+            "train_validation_macro_f1_gap": 0.2595116226267228,
+            "fit_seconds": 0.4178747999831103,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "logistic_regression__bow_unigram",
+            "model": "logistic_regression",
+            "stage": "baseline",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9508931389257085,
+                "balanced_accuracy": 0.8826235694145445,
+                "macro_precision": 0.926960480638282,
+                "macro_recall": 0.8826235694145445,
+                "macro_f1": 0.9030325024152325,
+                "weighted_f1": 0.9495174471856855
+            },
+            "validation_metrics": {
+                "accuracy": 0.8111929307805597,
+                "balanced_accuracy": 0.5773028545634243,
+                "macro_precision": 0.6106015466186568,
+                "macro_recall": 0.5773028545634243,
+                "macro_f1": 0.591904318887761,
+                "weighted_f1": 0.8036858273253686
+            },
+            "train_validation_macro_f1_gap": 0.3111281835274715,
+            "fit_seconds": 3.199640200007707,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "linear_svc_balanced__bow_unigram_bigram",
+            "model": "linear_svc_balanced",
+            "stage": "advanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 1.0,
+                "balanced_accuracy": 1.0,
+                "macro_precision": 1.0,
+                "macro_recall": 1.0,
+                "macro_f1": 1.0,
+                "weighted_f1": 1.0
+            },
+            "validation_metrics": {
+                "accuracy": 0.8053019145802651,
+                "balanced_accuracy": 0.5824795344553123,
+                "macro_precision": 0.6027308224860515,
+                "macro_recall": 0.5824795344553123,
+                "macro_f1": 0.5918424400797981,
+                "weighted_f1": 0.8004956120081539
+            },
+            "train_validation_macro_f1_gap": 0.40815755992020186,
+            "fit_seconds": 1.960021200007759,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "linear_svc__bow_unigram_bigram",
+            "model": "linear_svc",
+            "stage": "advanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 1.0,
+                "balanced_accuracy": 1.0,
+                "macro_precision": 1.0,
+                "macro_recall": 1.0,
+                "macro_f1": 1.0,
+                "weighted_f1": 1.0
+            },
+            "validation_metrics": {
+                "accuracy": 0.8050073637702504,
+                "balanced_accuracy": 0.580734296278263,
+                "macro_precision": 0.6036049565669362,
+                "macro_recall": 0.580734296278263,
+                "macro_f1": 0.5912044714698115,
+                "weighted_f1": 0.7995596880594572
+            },
+            "train_validation_macro_f1_gap": 0.4087955285301885,
+            "fit_seconds": 1.7683516000397503,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_log_loss__bow_unigram",
+            "model": "sgd_log_loss",
+            "stage": "advanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8872057059900271,
+                "balanced_accuracy": 0.710737111015017,
+                "macro_precision": 0.8258026715007457,
+                "macro_recall": 0.710737111015017,
+                "macro_f1": 0.7551291871472338,
+                "weighted_f1": 0.8770610124138835
+            },
+            "validation_metrics": {
+                "accuracy": 0.8217967599410898,
+                "balanced_accuracy": 0.5617753635108174,
+                "macro_precision": 0.6329101629462044,
+                "macro_recall": 0.5617753635108174,
+                "macro_f1": 0.5886953462974712,
+                "weighted_f1": 0.8046999124057965
+            },
+            "train_validation_macro_f1_gap": 0.16643384084976254,
+            "fit_seconds": 0.7627410999848507,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_hinge__bow_unigram",
+            "model": "sgd_hinge",
+            "stage": "advanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9015969197752951,
+                "balanced_accuracy": 0.7476556782725469,
+                "macro_precision": 0.8577160608914368,
+                "macro_recall": 0.7476556782725469,
+                "macro_f1": 0.7900181329311186,
+                "weighted_f1": 0.8932797041291585
+            },
+            "validation_metrics": {
+                "accuracy": 0.8215022091310751,
+                "balanced_accuracy": 0.5620928650820284,
+                "macro_precision": 0.6298391868534491,
+                "macro_recall": 0.5620928650820284,
+                "macro_f1": 0.5877202825583479,
+                "weighted_f1": 0.8042720744542419
+            },
+            "train_validation_macro_f1_gap": 0.2022978503727707,
+            "fit_seconds": 1.1392186000011861,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "logistic_regression__tfidf_unigram",
+            "model": "logistic_regression",
+            "stage": "baseline",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8746449536072713,
+                "balanced_accuracy": 0.6734109330111248,
+                "macro_precision": 0.8087213512228392,
+                "macro_recall": 0.6734109330111248,
+                "macro_f1": 0.7228356979775322,
+                "weighted_f1": 0.8612871209998836
+            },
+            "validation_metrics": {
+                "accuracy": 0.8229749631811487,
+                "balanced_accuracy": 0.5433971004914557,
+                "macro_precision": 0.6420971419516832,
+                "macro_recall": 0.5433971004914557,
+                "macro_f1": 0.5766745271076746,
+                "weighted_f1": 0.8001821640319717
+            },
+            "train_validation_macro_f1_gap": 0.14616117086985758,
+            "fit_seconds": 0.42186930001480505,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "linear_svc__bow_unigram",
+            "model": "linear_svc",
+            "stage": "advanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9759515243325128,
+                "balanced_accuracy": 0.9421365249847868,
+                "macro_precision": 0.9676579858609372,
+                "macro_recall": 0.9421365249847868,
+                "macro_f1": 0.9543667675099949,
+                "weighted_f1": 0.9755949708151134
+            },
+            "validation_metrics": {
+                "accuracy": 0.7932253313696612,
+                "balanced_accuracy": 0.5629105973899339,
+                "macro_precision": 0.5782010299560012,
+                "macro_recall": 0.5629105973899339,
+                "macro_f1": 0.5699521522192185,
+                "weighted_f1": 0.7896427065836767
+            },
+            "train_validation_macro_f1_gap": 0.3844146152907765,
+            "fit_seconds": 3.6004015000071377,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "linear_svc_balanced__bow_unigram",
+            "model": "linear_svc_balanced",
+            "stage": "advanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9770876727892445,
+                "balanced_accuracy": 0.9679582229665741,
+                "macro_precision": 0.949964696790964,
+                "macro_recall": 0.9679582229665741,
+                "macro_f1": 0.9587247647661871,
+                "weighted_f1": 0.977314278935743
+            },
+            "validation_metrics": {
+                "accuracy": 0.7811487481590574,
+                "balanced_accuracy": 0.5720038813803001,
+                "macro_precision": 0.566451812570672,
+                "macro_recall": 0.5720038813803001,
+                "macro_f1": 0.568488258214798,
+                "weighted_f1": 0.7853203448081822
+            },
+            "train_validation_macro_f1_gap": 0.3902365065513891,
+            "fit_seconds": 5.6074485999997705,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "logistic_regression__tfidf_unigram_bigram",
+            "model": "logistic_regression",
+            "stage": "baseline",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9018493972101244,
+                "balanced_accuracy": 0.7360102054799876,
+                "macro_precision": 0.8904599624152333,
+                "macro_recall": 0.7360102054799876,
+                "macro_f1": 0.7942652070077819,
+                "weighted_f1": 0.8927349472190179
+            },
+            "validation_metrics": {
+                "accuracy": 0.8215022091310751,
+                "balanced_accuracy": 0.5322577494184063,
+                "macro_precision": 0.6471626200698394,
+                "macro_recall": 0.5322577494184063,
+                "macro_f1": 0.5682499676982263,
+                "weighted_f1": 0.7952896237867912
+            },
+            "train_validation_macro_f1_gap": 0.22601523930955558,
+            "fit_seconds": 0.6711685000336729,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "sgd_hinge__tfidf_unigram_bigram",
+            "model": "sgd_hinge",
+            "stage": "advanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9035536198952219,
+                "balanced_accuracy": 0.7394952365355926,
+                "macro_precision": 0.9070127234905075,
+                "macro_recall": 0.7394952365355926,
+                "macro_f1": 0.7935841888032601,
+                "weighted_f1": 0.8919766002188718
+            },
+            "validation_metrics": {
+                "accuracy": 0.8247422680412371,
+                "balanced_accuracy": 0.5267974514419277,
+                "macro_precision": 0.6669108510097507,
+                "macro_recall": 0.5267974514419277,
+                "macro_f1": 0.5538932367259847,
+                "weighted_f1": 0.7874912112080203
+            },
+            "train_validation_macro_f1_gap": 0.23969095207727542,
+            "fit_seconds": 0.26893729995936155,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_hinge__tfidf_unigram",
+            "model": "sgd_hinge",
+            "stage": "advanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8683330177365398,
+                "balanced_accuracy": 0.6480012559446485,
+                "macro_precision": 0.8274059364942697,
+                "macro_recall": 0.6480012559446485,
+                "macro_f1": 0.6915464962109193,
+                "weighted_f1": 0.8462817454437157
+            },
+            "validation_metrics": {
+                "accuracy": 0.8247422680412371,
+                "balanced_accuracy": 0.5299657148260165,
+                "macro_precision": 0.649031524031524,
+                "macro_recall": 0.5299657148260165,
+                "macro_f1": 0.5511164933420312,
+                "weighted_f1": 0.7877134237698878
+            },
+            "train_validation_macro_f1_gap": 0.14043000286888818,
+            "fit_seconds": 0.14456579997204244,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_log_loss__tfidf_unigram",
+            "model": "sgd_log_loss",
+            "stage": "advanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8418228870794673,
+                "balanced_accuracy": 0.5681370884255917,
+                "macro_precision": 0.7660588920209048,
+                "macro_recall": 0.5681370884255917,
+                "macro_f1": 0.6230264226695913,
+                "weighted_f1": 0.8143409443040378
+            },
+            "validation_metrics": {
+                "accuracy": 0.8141384388807069,
+                "balanced_accuracy": 0.49395230025517095,
+                "macro_precision": 0.6411396524334542,
+                "macro_recall": 0.49395230025517095,
+                "macro_f1": 0.5295639698705269,
+                "weighted_f1": 0.7770710146785685
+            },
+            "train_validation_macro_f1_gap": 0.0934624527990644,
+            "fit_seconds": 0.14508739998564124,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "sgd_log_loss__tfidf_unigram_bigram",
+            "model": "sgd_log_loss",
+            "stage": "advanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8442845420690526,
+                "balanced_accuracy": 0.5647935884175573,
+                "macro_precision": 0.8193946396974118,
+                "macro_recall": 0.5647935884175573,
+                "macro_f1": 0.6289189555472793,
+                "weighted_f1": 0.8148166255724576
+            },
+            "validation_metrics": {
+                "accuracy": 0.8079528718703977,
+                "balanced_accuracy": 0.4629108532676272,
+                "macro_precision": 0.6471789533132862,
+                "macro_recall": 0.4629108532676272,
+                "macro_f1": 0.4960700775773661,
+                "weighted_f1": 0.7614385410124597
+            },
+            "train_validation_macro_f1_gap": 0.13284887796991318,
+            "fit_seconds": 0.24444110004696995,
+            "fit_time_origin": "Day 6 current"
+        },
+        {
+            "experiment": "multinomial_nb__tfidf_unigram_bigram",
+            "model": "multinomial_nb",
+            "stage": "baseline",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.7925266679290538,
+                "balanced_accuracy": 0.399774262081038,
+                "macro_precision": 0.8406400362563415,
+                "macro_recall": 0.399774262081038,
+                "macro_f1": 0.41356693276959816,
+                "weighted_f1": 0.7204787304889169
+            },
+            "validation_metrics": {
+                "accuracy": 0.7758468335787924,
+                "balanced_accuracy": 0.3507669304318915,
+                "macro_precision": 0.5893862367637347,
+                "macro_recall": 0.3507669304318915,
+                "macro_f1": 0.32552735688117224,
+                "weighted_f1": 0.6860697491745757
+            },
+            "train_validation_macro_f1_gap": 0.08803957588842592,
+            "fit_seconds": 0.011292600014712662,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "multinomial_nb__tfidf_unigram",
+            "model": "multinomial_nb",
+            "stage": "baseline",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.7821119737423468,
+                "balanced_accuracy": 0.3694454013007979,
+                "macro_precision": 0.814646284418992,
+                "macro_recall": 0.3694454013007979,
+                "macro_f1": 0.3594351380335976,
+                "weighted_f1": 0.6977459803832308
+            },
+            "validation_metrics": {
+                "accuracy": 0.7755522827687776,
+                "balanced_accuracy": 0.3489543212827937,
+                "macro_precision": 0.685974549914837,
+                "macro_recall": 0.3489543212827937,
+                "macro_f1": 0.3211254505849456,
+                "weighted_f1": 0.6827475028248986
+            },
+            "train_validation_macro_f1_gap": 0.038309687448651986,
+            "fit_seconds": 0.006388199981302023,
+            "fit_time_origin": "Day 5 historical"
+        },
+        {
+            "experiment": "dummy_majority",
+            "model": "dummy_majority",
+            "stage": "baseline",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.7706242504576154,
+                "balanced_accuracy": 0.3333333333333333,
+                "macro_precision": 0.25687475015253847,
+                "macro_recall": 0.3333333333333333,
+                "macro_f1": 0.29015162317600646,
+                "weighted_f1": 0.6707936313872113
+            },
+            "validation_metrics": {
+                "accuracy": 0.7705449189985273,
+                "balanced_accuracy": 0.3333333333333333,
+                "macro_precision": 0.25684830633284245,
+                "macro_recall": 0.3333333333333333,
+                "macro_f1": 0.29013475295291963,
+                "weighted_f1": 0.6706855791382956
+            },
+            "train_validation_macro_f1_gap": 1.687022308682895e-05,
+            "fit_seconds": 0.0012587999808602035,
+            "fit_time_origin": "Day 5 historical"
+        }
+    ],
+    "day7_shortlist": [
+        {
+            "priority": 1,
+            "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+            "stage": "advanced",
+            "model": "sgd_hinge_balanced",
+            "representation": "tfidf_unigram_bigram",
+            "validation_macro_f1": 0.6320444048995558,
+            "validation_balanced_accuracy": 0.6357443551146986,
+            "reason": "Overall winner",
+            "cv_fit_scope": "fresh vectorizer and classifier inside each training fold"
+        },
+        {
+            "priority": 2,
+            "experiment": "multinomial_nb__bow_unigram_bigram",
+            "stage": "baseline",
+            "model": "multinomial_nb",
+            "representation": "bow_unigram_bigram",
+            "validation_macro_f1": 0.6268162530417433,
+            "validation_balanced_accuracy": 0.649216924904121,
+            "reason": "Day 5 benchmark",
+            "cv_fit_scope": "fresh vectorizer and classifier inside each training fold"
+        },
+        {
+            "priority": 3,
+            "experiment": "sgd_log_loss_balanced__bow_unigram_bigram",
+            "stage": "advanced",
+            "model": "sgd_log_loss_balanced",
+            "representation": "bow_unigram_bigram",
+            "validation_macro_f1": 0.6260823616032191,
+            "validation_balanced_accuracy": 0.6245606214464985,
+            "reason": "Additional distinct model family",
+            "cv_fit_scope": "fresh vectorizer and classifier inside each training fold"
+        },
+        {
+            "priority": 4,
+            "experiment": "complement_nb__tfidf_unigram_bigram",
+            "stage": "baseline",
+            "model": "complement_nb",
+            "representation": "tfidf_unigram_bigram",
+            "validation_macro_f1": 0.6257832971654641,
+            "validation_balanced_accuracy": 0.615865257730979,
+            "reason": "Additional distinct model family",
+            "cv_fit_scope": "fresh vectorizer and classifier inside each training fold"
+        },
+        {
+            "priority": 5,
+            "experiment": "logistic_regression_balanced__tfidf_unigram_bigram",
+            "stage": "baseline",
+            "model": "logistic_regression_balanced",
+            "representation": "tfidf_unigram_bigram",
+            "validation_macro_f1": 0.6243910198701427,
+            "validation_balanced_accuracy": 0.6490800811075426,
+            "reason": "Additional distinct model family",
+            "cv_fit_scope": "fresh vectorizer and classifier inside each training fold"
+        }
+    ],
+    "validation": {
+        "total_checks": 621,
+        "passed_checks": 621,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 20,
+        "charts_generated": 8,
+        "local_files": [
+            {
+                "file": "models/advanced/linear_svc__bow_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc__bow_unigram",
+                "size_bytes": 130728,
+                "sha256": "dfcad9fbb8234a91baa04774c9342760510597063ef73c8ef9bb14256f456960"
+            },
+            {
+                "file": "models/advanced/sgd_hinge__bow_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge__bow_unigram",
+                "size_bytes": 314119,
+                "sha256": "8bd8baa25af7adb23990ff154d06c6c0a987861d34143f667b63fe19a844c390"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss__bow_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss__bow_unigram",
+                "size_bytes": 390584,
+                "sha256": "12976e021faa0926ee57701e4404555d0865eb3c848cfb627376c6995e0a6085"
+            },
+            {
+                "file": "models/advanced/linear_svc_balanced__bow_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc_balanced__bow_unigram",
+                "size_bytes": 130797,
+                "sha256": "5435c867996e96566d5d4f64bbf6fb314c1e59ffa7d586da4cabf778a97a8cae"
+            },
+            {
+                "file": "models/advanced/sgd_hinge_balanced__bow_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge_balanced__bow_unigram",
+                "size_bytes": 366620,
+                "sha256": "4c821e48060bd5b8268468477a69e1efb340e1c97a42390e0e813ad707f66525"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss_balanced__bow_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss_balanced__bow_unigram",
+                "size_bytes": 390782,
+                "sha256": "9118ac5e087f0288e111bb00e69df20a1ed6085ba665a44dfcadf416650309ec"
+            },
+            {
+                "file": "models/advanced/linear_svc__bow_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc__bow_unigram_bigram",
+                "size_bytes": 446354,
+                "sha256": "c6eb9f5c81761757c5d812c9b72290cb67863f3a4a4528066e332820f6d33503"
+            },
+            {
+                "file": "models/advanced/sgd_hinge__bow_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge__bow_unigram_bigram",
+                "size_bytes": 1095021,
+                "sha256": "69f6a68e76288ef2fde4e38e7afda5a8933774c692e86839b4820927caa42a0f"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss__bow_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss__bow_unigram_bigram",
+                "size_bytes": 1378569,
+                "sha256": "4e248d5aeb664cde34ce4469d14c887533f21682b850cb55cc7bfb68375a9372"
+            },
+            {
+                "file": "models/advanced/linear_svc_balanced__bow_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc_balanced__bow_unigram_bigram",
+                "size_bytes": 446307,
+                "sha256": "515b084f21114e55ae8dc14a054dac82084d5d2810fd2a1faeb0ee2975020a50"
+            },
+            {
+                "file": "models/advanced/sgd_hinge_balanced__bow_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge_balanced__bow_unigram_bigram",
+                "size_bytes": 1221134,
+                "sha256": "95341bd9e968286bdd376c7d43bb11fe1e85baf89280b479a4eea46055bb66b4"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss_balanced__bow_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss_balanced__bow_unigram_bigram",
+                "size_bytes": 1380289,
+                "sha256": "303a480e35bee0d3e28a854bd4f8d6bbf82e60af4108eadf5096406a22f82995"
+            },
+            {
+                "file": "models/advanced/linear_svc__tfidf_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc__tfidf_unigram",
+                "size_bytes": 130506,
+                "sha256": "edffe34bc1356484a9012238e58f30653fbaa1d231da3ce4b7bb1b0dd29229fc"
+            },
+            {
+                "file": "models/advanced/sgd_hinge__tfidf_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge__tfidf_unigram",
+                "size_bytes": 183574,
+                "sha256": "cd10ca024e8a6a2b91613dda90867ebbd8d7f2c0b99a896c123be3b7714204c9"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss__tfidf_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss__tfidf_unigram",
+                "size_bytes": 190965,
+                "sha256": "cbcb074a2bd1203c5abb0cce4d6368787e7f1c7965d5b4e57b5672de46986a79"
+            },
+            {
+                "file": "models/advanced/linear_svc_balanced__tfidf_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc_balanced__tfidf_unigram",
+                "size_bytes": 130591,
+                "sha256": "0de928370e4f53f27f01a708302ed940f73e2a4915b60bbba6c74217a6191fe7"
+            },
+            {
+                "file": "models/advanced/sgd_hinge_balanced__tfidf_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge_balanced__tfidf_unigram",
+                "size_bytes": 188092,
+                "sha256": "6b46aae4d8f4796b6b940b543973c94fa398bf1bc5be859f34b388917409c2d6"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss_balanced__tfidf_unigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss_balanced__tfidf_unigram",
+                "size_bytes": 190827,
+                "sha256": "62e90f2878046850a45fb1fb28620bba5744881a4b2be64e405670201ea586d3"
+            },
+            {
+                "file": "models/advanced/linear_svc__tfidf_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc__tfidf_unigram_bigram",
+                "size_bytes": 458024,
+                "sha256": "50cd7af016c7089808e036c01fdf5f4b3fbce19bfc106be9a1f86ca08ee67aab"
+            },
+            {
+                "file": "models/advanced/sgd_hinge__tfidf_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge__tfidf_unigram_bigram",
+                "size_bytes": 664760,
+                "sha256": "28e4f6d84ea68c03c2442a2c810930fb57e4ca988e9773ea9c10ee93d0346cd2"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss__tfidf_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss__tfidf_unigram_bigram",
+                "size_bytes": 671068,
+                "sha256": "caa70e7ae07174cb6da71cd59b265cc81a4b5381ad57acecdb1a51a2948b6656"
+            },
+            {
+                "file": "models/advanced/linear_svc_balanced__tfidf_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "linear_svc_balanced__tfidf_unigram_bigram",
+                "size_bytes": 458313,
+                "sha256": "14910dec7ac5d6daf58b61c16cdf5ede24b6cc10566cabc6faf49f119c616bb6"
+            },
+            {
+                "file": "models/advanced/sgd_hinge_balanced__tfidf_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+                "size_bytes": 668628,
+                "sha256": "1a6330fafadcf090a7981882e127962bf142b6c2697fd194fc5ed0dd18843633"
+            },
+            {
+                "file": "models/advanced/sgd_log_loss_balanced__tfidf_unigram_bigram.joblib",
+                "kind": "advanced_classifier",
+                "experiment": "sgd_log_loss_balanced__tfidf_unigram_bigram",
+                "size_bytes": 670500,
+                "sha256": "1a6f2afa2ef18ac53f9ffa2348ef179cc8011afc6a4f5dd1acdc358bf8f8ccbc"
+            },
+            {
+                "file": "models/advanced/best_day6_pipeline.joblib",
+                "kind": "best_day6_normalized_text_pipeline",
+                "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+                "size_bytes": 881473,
+                "sha256": "618f5c0312198286cc440260a2f56572212f24a6998a79e3110b1df476ed2ca2"
+            },
+            {
+                "file": "models/advanced/best_day6_metadata.json",
+                "kind": "best_day6_metadata",
+                "experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+                "size_bytes": 1322,
+                "sha256": "65ab07eabfc3ee9b7f04c0a8f435b715ab35d80df83e582569951ec2846dd88a"
+            }
+        ],
+        "documentation": "docs/day6_advanced_models.md",
+        "modeling_handoff": "reports/111_day7_modeling_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0"
+    },
+    "python_version": "3.14.3",
+    "model_trained": true,
+    "final_model_selected": false,
+    "next_stage": "Day 7 \u2013 Hyperparameter Tuning"
+}

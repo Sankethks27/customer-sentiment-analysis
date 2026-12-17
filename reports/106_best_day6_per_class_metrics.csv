@@ -1,0 +1,4 @@
+experiment,stage,partition,sentiment,encoded_label,precision,recall,f1,support
+sgd_hinge_balanced__tfidf_unigram_bigram,advanced,validation,negative,0,0.5363881401617251,0.5589887640449438,0.547455295735901,356
+sgd_hinge_balanced__tfidf_unigram_bigram,advanced,validation,neutral,1,0.41627906976744183,0.4231678486997636,0.4196951934349355,423
+sgd_hinge_balanced__tfidf_unigram_bigram,advanced,validation,positive,2,0.9329221279876638,0.9250764525993884,0.9289827255278311,2616

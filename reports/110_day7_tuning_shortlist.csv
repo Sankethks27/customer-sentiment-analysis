@@ -1,0 +1,6 @@
+priority,experiment,stage,model,representation,validation_macro_f1,validation_balanced_accuracy,reason,cv_fit_scope
+1,sgd_hinge_balanced__tfidf_unigram_bigram,advanced,sgd_hinge_balanced,tfidf_unigram_bigram,0.6320444048995558,0.6357443551146986,Overall winner,fresh vectorizer and classifier inside each training fold
+2,multinomial_nb__bow_unigram_bigram,baseline,multinomial_nb,bow_unigram_bigram,0.6268162530417433,0.649216924904121,Day 5 benchmark,fresh vectorizer and classifier inside each training fold
+3,sgd_log_loss_balanced__bow_unigram_bigram,advanced,sgd_log_loss_balanced,bow_unigram_bigram,0.6260823616032191,0.6245606214464985,Additional distinct model family,fresh vectorizer and classifier inside each training fold
+4,complement_nb__tfidf_unigram_bigram,baseline,complement_nb,tfidf_unigram_bigram,0.6257832971654641,0.615865257730979,Additional distinct model family,fresh vectorizer and classifier inside each training fold
+5,logistic_regression_balanced__tfidf_unigram_bigram,baseline,logistic_regression_balanced,tfidf_unigram_bigram,0.6243910198701427,0.6490800811075426,Additional distinct model family,fresh vectorizer and classifier inside each training fold

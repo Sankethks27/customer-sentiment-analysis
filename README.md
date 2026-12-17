@@ -58,3 +58,12 @@ Raw review text and trained artifacts remain local.
 - Test set remains reserved.
 - [Baseline modeling results](docs/day5_baseline_models.md)
 <!-- /project5-day5 -->
+
+<!-- project5-day6 -->
+## Day 6 – Advanced Machine Learning Models
+- Trained 24 advanced candidates and reproduced 17 prior baseline experiments.
+- Best advanced: `sgd_hinge_balanced__tfidf_unigram_bigram` (validation macro-F1 0.6320).
+- Best overall: `sgd_hinge_balanced__tfidf_unigram_bigram` (validation macro-F1 0.6320; absolute gain vs Day 5 +0.0052).
+- Test set remains reserved; prepared Day 7 CV shortlist.
+- [Advanced modeling results](docs/day6_advanced_models.md)
+<!-- /project5-day6 -->

@@ -1,0 +1,622 @@
+check,status
+Day 2 completed,Passed
+Day 2 validations passed,Passed
+Day 4 completed,Passed
+Day 4 validations passed,Passed
+Day 4 training only fit; validation transformed,Passed
+Test remains reserved,Passed
+Four vectorizers available; no earlier classifier,Passed
+Text-only schema and label mapping unchanged,Passed
+Primary metric macro-F1,Passed
+Python version matches Day 4,Passed
+numpy: original version,Passed
+pandas: original version,Passed
+scipy: original version,Passed
+scikit-learn: original version,Passed
+joblib: original version,Passed
+Day 5 completed with all checks passing,Passed
+Day 5 preserved feature schema and exact split,Passed
+Day 5 preserved test and no final model selected,Passed
+Day 5 original environment and representations,Passed
+17 prior experiments recorded,Passed
+bow_unigram: expected vectorizer path,Passed
+bow_unigram/train: expected matrix path,Passed
+bow_unigram/validation: expected matrix path,Passed
+bow_unigram_bigram: expected vectorizer path,Passed
+bow_unigram_bigram/train: expected matrix path,Passed
+bow_unigram_bigram/validation: expected matrix path,Passed
+tfidf_unigram: expected vectorizer path,Passed
+tfidf_unigram/train: expected matrix path,Passed
+tfidf_unigram/validation: expected matrix path,Passed
+tfidf_unigram_bigram: expected vectorizer path,Passed
+tfidf_unigram_bigram/train: expected matrix path,Passed
+tfidf_unigram_bigram/validation: expected matrix path,Passed
+train: target and ID paths expected,Passed
+validation: target and ID paths expected,Passed
+Exact set of 17 artifact files,Passed
+Frozen artifact: models/vectorizers/bow_unigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_bow_unigram.npz,Passed
+Frozen artifact: data/features/X_validation_bow_unigram.npz,Passed
+Frozen artifact: models/vectorizers/bow_unigram_bigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_bow_unigram_bigram.npz,Passed
+Frozen artifact: data/features/X_validation_bow_unigram_bigram.npz,Passed
+Frozen artifact: models/vectorizers/tfidf_unigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_tfidf_unigram.npz,Passed
+Frozen artifact: data/features/X_validation_tfidf_unigram.npz,Passed
+Frozen artifact: models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib,Passed
+Frozen artifact: data/features/X_train_tfidf_unigram_bigram.npz,Passed
+Frozen artifact: data/features/X_validation_tfidf_unigram_bigram.npz,Passed
+Frozen artifact: data/features/y_train.npy,Passed
+Frozen artifact: data/features/review_ids_train.npy,Passed
+Frozen artifact: data/features/y_validation.npy,Passed
+Frozen artifact: data/features/review_ids_validation.npy,Passed
+Frozen artifact: data/features/label_mapping.json,Passed
+Persisted label mapping correct,Passed
+train: frozen source path and fingerprint,Passed
+validation: frozen source path and fingerprint,Passed
+Day 2 normalization module unchanged,Passed
+Exact 19 prior model artifacts,Passed
+Prior frozen model: models/baseline/dummy_majority.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__bow_unigram.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__bow_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__tfidf_unigram.joblib,Passed
+Prior frozen model: models/baseline/multinomial_nb__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/complement_nb__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/logistic_regression_balanced__tfidf_unigram_bigram.joblib,Passed
+Prior frozen model: models/baseline/best_baseline_pipeline.joblib,Passed
+Prior frozen model: models/baseline/best_baseline_metadata.json,Passed
+"train: row count, schema and partition",Passed
+train: target dtype and labels,Passed
+train: review ID and target order,Passed
+train: unique IDs and hashes,Passed
+train: original class counts,Passed
+"validation: row count, schema and partition",Passed
+validation: target dtype and labels,Passed
+validation: review ID and target order,Passed
+validation: unique IDs and hashes,Passed
+validation: original class counts,Passed
+Train and validation have disjoint IDs and hashes,Passed
+Only train and validation opened,Passed
+bow_unigram: vocabulary matches feature count,Passed
+bow_unigram/train: shape and dtype match Day 4,Passed
+"bow_unigram/train: sparse, finite and nonnegative",Passed
+bow_unigram/train: zero vector count matches,Passed
+bow_unigram/train: sample features match normalized reviews,Passed
+bow_unigram/validation: shape and dtype match Day 4,Passed
+"bow_unigram/validation: sparse, finite and nonnegative",Passed
+bow_unigram/validation: zero vector count matches,Passed
+bow_unigram/validation: sample features match normalized reviews,Passed
+bow_unigram_bigram: vocabulary matches feature count,Passed
+bow_unigram_bigram/train: shape and dtype match Day 4,Passed
+"bow_unigram_bigram/train: sparse, finite and nonnegative",Passed
+bow_unigram_bigram/train: zero vector count matches,Passed
+bow_unigram_bigram/train: sample features match normalized reviews,Passed
+bow_unigram_bigram/validation: shape and dtype match Day 4,Passed
+"bow_unigram_bigram/validation: sparse, finite and nonnegative",Passed
+bow_unigram_bigram/validation: zero vector count matches,Passed
+bow_unigram_bigram/validation: sample features match normalized reviews,Passed
+tfidf_unigram: vocabulary matches feature count,Passed
+tfidf_unigram/train: shape and dtype match Day 4,Passed
+"tfidf_unigram/train: sparse, finite and nonnegative",Passed
+tfidf_unigram/train: zero vector count matches,Passed
+tfidf_unigram/train: sample features match normalized reviews,Passed
+tfidf_unigram/validation: shape and dtype match Day 4,Passed
+"tfidf_unigram/validation: sparse, finite and nonnegative",Passed
+tfidf_unigram/validation: zero vector count matches,Passed
+tfidf_unigram/validation: sample features match normalized reviews,Passed
+tfidf_unigram_bigram: vocabulary matches feature count,Passed
+tfidf_unigram_bigram/train: shape and dtype match Day 4,Passed
+"tfidf_unigram_bigram/train: sparse, finite and nonnegative",Passed
+tfidf_unigram_bigram/train: zero vector count matches,Passed
+tfidf_unigram_bigram/train: sample features match normalized reviews,Passed
+tfidf_unigram_bigram/validation: shape and dtype match Day 4,Passed
+"tfidf_unigram_bigram/validation: sparse, finite and nonnegative",Passed
+tfidf_unigram_bigram/validation: zero vector count matches,Passed
+tfidf_unigram_bigram/validation: sample features match normalized reviews,Passed
+24 new and 17 previous experiments,Passed
+multinomial_nb__bow_unigram_bigram: classes and dimensionality correct,Passed
+multinomial_nb__bow_unigram_bigram/train: predictions valid and aligned,Passed
+multinomial_nb__bow_unigram_bigram/train: finite metrics bounded,Passed
+multinomial_nb__bow_unigram_bigram/train: prior metrics reproduced,Passed
+multinomial_nb__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+multinomial_nb__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+multinomial_nb__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+multinomial_nb__bow_unigram_bigram/validation: finite metrics bounded,Passed
+multinomial_nb__bow_unigram_bigram/validation: prior metrics reproduced,Passed
+multinomial_nb__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+multinomial_nb__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+complement_nb__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+complement_nb__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+complement_nb__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+complement_nb__tfidf_unigram_bigram/train: prior metrics reproduced,Passed
+complement_nb__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+complement_nb__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+complement_nb__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+complement_nb__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+complement_nb__tfidf_unigram_bigram/validation: prior metrics reproduced,Passed
+complement_nb__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+complement_nb__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+logistic_regression_balanced__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/train: prior metrics reproduced,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/validation: prior metrics reproduced,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+complement_nb__bow_unigram_bigram: classes and dimensionality correct,Passed
+complement_nb__bow_unigram_bigram/train: predictions valid and aligned,Passed
+complement_nb__bow_unigram_bigram/train: finite metrics bounded,Passed
+complement_nb__bow_unigram_bigram/train: prior metrics reproduced,Passed
+complement_nb__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+complement_nb__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+complement_nb__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+complement_nb__bow_unigram_bigram/validation: finite metrics bounded,Passed
+complement_nb__bow_unigram_bigram/validation: prior metrics reproduced,Passed
+complement_nb__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+complement_nb__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+logistic_regression_balanced__bow_unigram_bigram: classes and dimensionality correct,Passed
+logistic_regression_balanced__bow_unigram_bigram/train: predictions valid and aligned,Passed
+logistic_regression_balanced__bow_unigram_bigram/train: finite metrics bounded,Passed
+logistic_regression_balanced__bow_unigram_bigram/train: prior metrics reproduced,Passed
+logistic_regression_balanced__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+logistic_regression_balanced__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+logistic_regression_balanced__bow_unigram_bigram/validation: finite metrics bounded,Passed
+logistic_regression_balanced__bow_unigram_bigram/validation: prior metrics reproduced,Passed
+logistic_regression_balanced__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+complement_nb__bow_unigram: classes and dimensionality correct,Passed
+complement_nb__bow_unigram/train: predictions valid and aligned,Passed
+complement_nb__bow_unigram/train: finite metrics bounded,Passed
+complement_nb__bow_unigram/train: prior metrics reproduced,Passed
+complement_nb__bow_unigram/train: class support and macro-F1 reconcile,Passed
+complement_nb__bow_unigram/train: confusion matrix totals correct,Passed
+complement_nb__bow_unigram/validation: predictions valid and aligned,Passed
+complement_nb__bow_unigram/validation: finite metrics bounded,Passed
+complement_nb__bow_unigram/validation: prior metrics reproduced,Passed
+complement_nb__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+complement_nb__bow_unigram/validation: confusion matrix totals correct,Passed
+logistic_regression__bow_unigram_bigram: classes and dimensionality correct,Passed
+logistic_regression__bow_unigram_bigram/train: predictions valid and aligned,Passed
+logistic_regression__bow_unigram_bigram/train: finite metrics bounded,Passed
+logistic_regression__bow_unigram_bigram/train: prior metrics reproduced,Passed
+logistic_regression__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+logistic_regression__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+logistic_regression__bow_unigram_bigram/validation: finite metrics bounded,Passed
+logistic_regression__bow_unigram_bigram/validation: prior metrics reproduced,Passed
+logistic_regression__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+logistic_regression_balanced__tfidf_unigram: classes and dimensionality correct,Passed
+logistic_regression_balanced__tfidf_unigram/train: predictions valid and aligned,Passed
+logistic_regression_balanced__tfidf_unigram/train: finite metrics bounded,Passed
+logistic_regression_balanced__tfidf_unigram/train: prior metrics reproduced,Passed
+logistic_regression_balanced__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__tfidf_unigram/train: confusion matrix totals correct,Passed
+logistic_regression_balanced__tfidf_unigram/validation: predictions valid and aligned,Passed
+logistic_regression_balanced__tfidf_unigram/validation: finite metrics bounded,Passed
+logistic_regression_balanced__tfidf_unigram/validation: prior metrics reproduced,Passed
+logistic_regression_balanced__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__tfidf_unigram/validation: confusion matrix totals correct,Passed
+multinomial_nb__bow_unigram: classes and dimensionality correct,Passed
+multinomial_nb__bow_unigram/train: predictions valid and aligned,Passed
+multinomial_nb__bow_unigram/train: finite metrics bounded,Passed
+multinomial_nb__bow_unigram/train: prior metrics reproduced,Passed
+multinomial_nb__bow_unigram/train: class support and macro-F1 reconcile,Passed
+multinomial_nb__bow_unigram/train: confusion matrix totals correct,Passed
+multinomial_nb__bow_unigram/validation: predictions valid and aligned,Passed
+multinomial_nb__bow_unigram/validation: finite metrics bounded,Passed
+multinomial_nb__bow_unigram/validation: prior metrics reproduced,Passed
+multinomial_nb__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+multinomial_nb__bow_unigram/validation: confusion matrix totals correct,Passed
+logistic_regression_balanced__bow_unigram: classes and dimensionality correct,Passed
+logistic_regression_balanced__bow_unigram/train: predictions valid and aligned,Passed
+logistic_regression_balanced__bow_unigram/train: finite metrics bounded,Passed
+logistic_regression_balanced__bow_unigram/train: prior metrics reproduced,Passed
+logistic_regression_balanced__bow_unigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__bow_unigram/train: confusion matrix totals correct,Passed
+logistic_regression_balanced__bow_unigram/validation: predictions valid and aligned,Passed
+logistic_regression_balanced__bow_unigram/validation: finite metrics bounded,Passed
+logistic_regression_balanced__bow_unigram/validation: prior metrics reproduced,Passed
+logistic_regression_balanced__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression_balanced__bow_unigram/validation: confusion matrix totals correct,Passed
+complement_nb__tfidf_unigram: classes and dimensionality correct,Passed
+complement_nb__tfidf_unigram/train: predictions valid and aligned,Passed
+complement_nb__tfidf_unigram/train: finite metrics bounded,Passed
+complement_nb__tfidf_unigram/train: prior metrics reproduced,Passed
+complement_nb__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+complement_nb__tfidf_unigram/train: confusion matrix totals correct,Passed
+complement_nb__tfidf_unigram/validation: predictions valid and aligned,Passed
+complement_nb__tfidf_unigram/validation: finite metrics bounded,Passed
+complement_nb__tfidf_unigram/validation: prior metrics reproduced,Passed
+complement_nb__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+complement_nb__tfidf_unigram/validation: confusion matrix totals correct,Passed
+logistic_regression__bow_unigram: classes and dimensionality correct,Passed
+logistic_regression__bow_unigram/train: predictions valid and aligned,Passed
+logistic_regression__bow_unigram/train: finite metrics bounded,Passed
+logistic_regression__bow_unigram/train: prior metrics reproduced,Passed
+logistic_regression__bow_unigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression__bow_unigram/train: confusion matrix totals correct,Passed
+logistic_regression__bow_unigram/validation: predictions valid and aligned,Passed
+logistic_regression__bow_unigram/validation: finite metrics bounded,Passed
+logistic_regression__bow_unigram/validation: prior metrics reproduced,Passed
+logistic_regression__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression__bow_unigram/validation: confusion matrix totals correct,Passed
+logistic_regression__tfidf_unigram: classes and dimensionality correct,Passed
+logistic_regression__tfidf_unigram/train: predictions valid and aligned,Passed
+logistic_regression__tfidf_unigram/train: finite metrics bounded,Passed
+logistic_regression__tfidf_unigram/train: prior metrics reproduced,Passed
+logistic_regression__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression__tfidf_unigram/train: confusion matrix totals correct,Passed
+logistic_regression__tfidf_unigram/validation: predictions valid and aligned,Passed
+logistic_regression__tfidf_unigram/validation: finite metrics bounded,Passed
+logistic_regression__tfidf_unigram/validation: prior metrics reproduced,Passed
+logistic_regression__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression__tfidf_unigram/validation: confusion matrix totals correct,Passed
+logistic_regression__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+logistic_regression__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+logistic_regression__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+logistic_regression__tfidf_unigram_bigram/train: prior metrics reproduced,Passed
+logistic_regression__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+logistic_regression__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+logistic_regression__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+logistic_regression__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+logistic_regression__tfidf_unigram_bigram/validation: prior metrics reproduced,Passed
+logistic_regression__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+logistic_regression__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+multinomial_nb__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+multinomial_nb__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+multinomial_nb__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+multinomial_nb__tfidf_unigram_bigram/train: prior metrics reproduced,Passed
+multinomial_nb__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+multinomial_nb__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+multinomial_nb__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+multinomial_nb__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+multinomial_nb__tfidf_unigram_bigram/validation: prior metrics reproduced,Passed
+multinomial_nb__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+multinomial_nb__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+multinomial_nb__tfidf_unigram: classes and dimensionality correct,Passed
+multinomial_nb__tfidf_unigram/train: predictions valid and aligned,Passed
+multinomial_nb__tfidf_unigram/train: finite metrics bounded,Passed
+multinomial_nb__tfidf_unigram/train: prior metrics reproduced,Passed
+multinomial_nb__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+multinomial_nb__tfidf_unigram/train: confusion matrix totals correct,Passed
+multinomial_nb__tfidf_unigram/validation: predictions valid and aligned,Passed
+multinomial_nb__tfidf_unigram/validation: finite metrics bounded,Passed
+multinomial_nb__tfidf_unigram/validation: prior metrics reproduced,Passed
+multinomial_nb__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+multinomial_nb__tfidf_unigram/validation: confusion matrix totals correct,Passed
+dummy_majority: classes and dimensionality correct,Passed
+dummy_majority/train: predictions valid and aligned,Passed
+dummy_majority/train: finite metrics bounded,Passed
+dummy_majority/train: prior metrics reproduced,Passed
+dummy_majority/train: class support and macro-F1 reconcile,Passed
+dummy_majority/train: confusion matrix totals correct,Passed
+dummy_majority/validation: predictions valid and aligned,Passed
+dummy_majority/validation: finite metrics bounded,Passed
+dummy_majority/validation: prior metrics reproduced,Passed
+dummy_majority/validation: class support and macro-F1 reconcile,Passed
+dummy_majority/validation: confusion matrix totals correct,Passed
+linear_svc__bow_unigram: classes and dimensionality correct,Passed
+linear_svc__bow_unigram/train: predictions valid and aligned,Passed
+linear_svc__bow_unigram/train: finite metrics bounded,Passed
+linear_svc__bow_unigram/train: class support and macro-F1 reconcile,Passed
+linear_svc__bow_unigram/train: confusion matrix totals correct,Passed
+linear_svc__bow_unigram/validation: predictions valid and aligned,Passed
+linear_svc__bow_unigram/validation: finite metrics bounded,Passed
+linear_svc__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc__bow_unigram/validation: confusion matrix totals correct,Passed
+sgd_hinge__bow_unigram: classes and dimensionality correct,Passed
+sgd_hinge__bow_unigram/train: predictions valid and aligned,Passed
+sgd_hinge__bow_unigram/train: finite metrics bounded,Passed
+sgd_hinge__bow_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge__bow_unigram/train: confusion matrix totals correct,Passed
+sgd_hinge__bow_unigram/validation: predictions valid and aligned,Passed
+sgd_hinge__bow_unigram/validation: finite metrics bounded,Passed
+sgd_hinge__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge__bow_unigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss__bow_unigram: classes and dimensionality correct,Passed
+sgd_log_loss__bow_unigram/train: predictions valid and aligned,Passed
+sgd_log_loss__bow_unigram/train: finite metrics bounded,Passed
+sgd_log_loss__bow_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss__bow_unigram/train: confusion matrix totals correct,Passed
+sgd_log_loss__bow_unigram/validation: predictions valid and aligned,Passed
+sgd_log_loss__bow_unigram/validation: finite metrics bounded,Passed
+sgd_log_loss__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss__bow_unigram/validation: confusion matrix totals correct,Passed
+linear_svc_balanced__bow_unigram: classes and dimensionality correct,Passed
+linear_svc_balanced__bow_unigram/train: predictions valid and aligned,Passed
+linear_svc_balanced__bow_unigram/train: finite metrics bounded,Passed
+linear_svc_balanced__bow_unigram/train: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__bow_unigram/train: confusion matrix totals correct,Passed
+linear_svc_balanced__bow_unigram/validation: predictions valid and aligned,Passed
+linear_svc_balanced__bow_unigram/validation: finite metrics bounded,Passed
+linear_svc_balanced__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__bow_unigram/validation: confusion matrix totals correct,Passed
+sgd_hinge_balanced__bow_unigram: classes and dimensionality correct,Passed
+sgd_hinge_balanced__bow_unigram/train: predictions valid and aligned,Passed
+sgd_hinge_balanced__bow_unigram/train: finite metrics bounded,Passed
+sgd_hinge_balanced__bow_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__bow_unigram/train: confusion matrix totals correct,Passed
+sgd_hinge_balanced__bow_unigram/validation: predictions valid and aligned,Passed
+sgd_hinge_balanced__bow_unigram/validation: finite metrics bounded,Passed
+sgd_hinge_balanced__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__bow_unigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__bow_unigram: classes and dimensionality correct,Passed
+sgd_log_loss_balanced__bow_unigram/train: predictions valid and aligned,Passed
+sgd_log_loss_balanced__bow_unigram/train: finite metrics bounded,Passed
+sgd_log_loss_balanced__bow_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__bow_unigram/train: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__bow_unigram/validation: predictions valid and aligned,Passed
+sgd_log_loss_balanced__bow_unigram/validation: finite metrics bounded,Passed
+sgd_log_loss_balanced__bow_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__bow_unigram/validation: confusion matrix totals correct,Passed
+linear_svc__bow_unigram_bigram: classes and dimensionality correct,Passed
+linear_svc__bow_unigram_bigram/train: predictions valid and aligned,Passed
+linear_svc__bow_unigram_bigram/train: finite metrics bounded,Passed
+linear_svc__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+linear_svc__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+linear_svc__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+linear_svc__bow_unigram_bigram/validation: finite metrics bounded,Passed
+linear_svc__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_hinge__bow_unigram_bigram: classes and dimensionality correct,Passed
+sgd_hinge__bow_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_hinge__bow_unigram_bigram/train: finite metrics bounded,Passed
+sgd_hinge__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_hinge__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_hinge__bow_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_hinge__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss__bow_unigram_bigram: classes and dimensionality correct,Passed
+sgd_log_loss__bow_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_log_loss__bow_unigram_bigram/train: finite metrics bounded,Passed
+sgd_log_loss__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_log_loss__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_log_loss__bow_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_log_loss__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+linear_svc_balanced__bow_unigram_bigram: classes and dimensionality correct,Passed
+linear_svc_balanced__bow_unigram_bigram/train: predictions valid and aligned,Passed
+linear_svc_balanced__bow_unigram_bigram/train: finite metrics bounded,Passed
+linear_svc_balanced__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+linear_svc_balanced__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+linear_svc_balanced__bow_unigram_bigram/validation: finite metrics bounded,Passed
+linear_svc_balanced__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_hinge_balanced__bow_unigram_bigram: classes and dimensionality correct,Passed
+sgd_hinge_balanced__bow_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_hinge_balanced__bow_unigram_bigram/train: finite metrics bounded,Passed
+sgd_hinge_balanced__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_hinge_balanced__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_hinge_balanced__bow_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_hinge_balanced__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__bow_unigram_bigram: classes and dimensionality correct,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/train: finite metrics bounded,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__bow_unigram_bigram/validation: confusion matrix totals correct,Passed
+linear_svc__tfidf_unigram: classes and dimensionality correct,Passed
+linear_svc__tfidf_unigram/train: predictions valid and aligned,Passed
+linear_svc__tfidf_unigram/train: finite metrics bounded,Passed
+linear_svc__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+linear_svc__tfidf_unigram/train: confusion matrix totals correct,Passed
+linear_svc__tfidf_unigram/validation: predictions valid and aligned,Passed
+linear_svc__tfidf_unigram/validation: finite metrics bounded,Passed
+linear_svc__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc__tfidf_unigram/validation: confusion matrix totals correct,Passed
+sgd_hinge__tfidf_unigram: classes and dimensionality correct,Passed
+sgd_hinge__tfidf_unigram/train: predictions valid and aligned,Passed
+sgd_hinge__tfidf_unigram/train: finite metrics bounded,Passed
+sgd_hinge__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge__tfidf_unigram/train: confusion matrix totals correct,Passed
+sgd_hinge__tfidf_unigram/validation: predictions valid and aligned,Passed
+sgd_hinge__tfidf_unigram/validation: finite metrics bounded,Passed
+sgd_hinge__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge__tfidf_unigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss__tfidf_unigram: classes and dimensionality correct,Passed
+sgd_log_loss__tfidf_unigram/train: predictions valid and aligned,Passed
+sgd_log_loss__tfidf_unigram/train: finite metrics bounded,Passed
+sgd_log_loss__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss__tfidf_unigram/train: confusion matrix totals correct,Passed
+sgd_log_loss__tfidf_unigram/validation: predictions valid and aligned,Passed
+sgd_log_loss__tfidf_unigram/validation: finite metrics bounded,Passed
+sgd_log_loss__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss__tfidf_unigram/validation: confusion matrix totals correct,Passed
+linear_svc_balanced__tfidf_unigram: classes and dimensionality correct,Passed
+linear_svc_balanced__tfidf_unigram/train: predictions valid and aligned,Passed
+linear_svc_balanced__tfidf_unigram/train: finite metrics bounded,Passed
+linear_svc_balanced__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__tfidf_unigram/train: confusion matrix totals correct,Passed
+linear_svc_balanced__tfidf_unigram/validation: predictions valid and aligned,Passed
+linear_svc_balanced__tfidf_unigram/validation: finite metrics bounded,Passed
+linear_svc_balanced__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__tfidf_unigram/validation: confusion matrix totals correct,Passed
+sgd_hinge_balanced__tfidf_unigram: classes and dimensionality correct,Passed
+sgd_hinge_balanced__tfidf_unigram/train: predictions valid and aligned,Passed
+sgd_hinge_balanced__tfidf_unigram/train: finite metrics bounded,Passed
+sgd_hinge_balanced__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__tfidf_unigram/train: confusion matrix totals correct,Passed
+sgd_hinge_balanced__tfidf_unigram/validation: predictions valid and aligned,Passed
+sgd_hinge_balanced__tfidf_unigram/validation: finite metrics bounded,Passed
+sgd_hinge_balanced__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__tfidf_unigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__tfidf_unigram: classes and dimensionality correct,Passed
+sgd_log_loss_balanced__tfidf_unigram/train: predictions valid and aligned,Passed
+sgd_log_loss_balanced__tfidf_unigram/train: finite metrics bounded,Passed
+sgd_log_loss_balanced__tfidf_unigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__tfidf_unigram/train: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__tfidf_unigram/validation: predictions valid and aligned,Passed
+sgd_log_loss_balanced__tfidf_unigram/validation: finite metrics bounded,Passed
+sgd_log_loss_balanced__tfidf_unigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__tfidf_unigram/validation: confusion matrix totals correct,Passed
+linear_svc__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+linear_svc__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+linear_svc__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+linear_svc__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+linear_svc__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+linear_svc__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+linear_svc__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+linear_svc__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_hinge__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+sgd_hinge__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_hinge__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+sgd_hinge__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_hinge__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_hinge__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_hinge__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+sgd_log_loss__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_log_loss__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+sgd_log_loss__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_log_loss__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_log_loss__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_log_loss__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+linear_svc_balanced__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+linear_svc_balanced__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+linear_svc_balanced__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+linear_svc_balanced__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+linear_svc_balanced__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+linear_svc_balanced__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+linear_svc_balanced__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+linear_svc_balanced__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram: classes and dimensionality correct,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/train: predictions valid and aligned,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/train: finite metrics bounded,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/train: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/train: confusion matrix totals correct,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/validation: predictions valid and aligned,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/validation: finite metrics bounded,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/validation: class support and macro-F1 reconcile,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram/validation: confusion matrix totals correct,Passed
+All 41 experiments evaluated; 34 baseline partition metric sets reproduced,Passed
+Dummy still predicts majority training class,Passed
+At least one converged advanced candidate,Passed
+Overall winner highest eligible validation macro-F1,Passed
+Overall candidate never below Day 5 eligible winner,Passed
+Best confusion matrix accounts for validation rows,Passed
+Best per-class scores include all labels,Passed
+Representation summaries cover all eligible experiments,Passed
+Family summaries cover all eligible experiments,Passed
+26 new local artifacts created,Passed
+New artifact files nonempty,Passed
+linear_svc__bow_unigram: restored classes correct,Passed
+linear_svc__bow_unigram: restored predictions identical,Passed
+sgd_hinge__bow_unigram: restored classes correct,Passed
+sgd_hinge__bow_unigram: restored predictions identical,Passed
+sgd_log_loss__bow_unigram: restored classes correct,Passed
+sgd_log_loss__bow_unigram: restored predictions identical,Passed
+linear_svc_balanced__bow_unigram: restored classes correct,Passed
+linear_svc_balanced__bow_unigram: restored predictions identical,Passed
+sgd_hinge_balanced__bow_unigram: restored classes correct,Passed
+sgd_hinge_balanced__bow_unigram: restored predictions identical,Passed
+sgd_log_loss_balanced__bow_unigram: restored classes correct,Passed
+sgd_log_loss_balanced__bow_unigram: restored predictions identical,Passed
+linear_svc__bow_unigram_bigram: restored classes correct,Passed
+linear_svc__bow_unigram_bigram: restored predictions identical,Passed
+sgd_hinge__bow_unigram_bigram: restored classes correct,Passed
+sgd_hinge__bow_unigram_bigram: restored predictions identical,Passed
+sgd_log_loss__bow_unigram_bigram: restored classes correct,Passed
+sgd_log_loss__bow_unigram_bigram: restored predictions identical,Passed
+linear_svc_balanced__bow_unigram_bigram: restored classes correct,Passed
+linear_svc_balanced__bow_unigram_bigram: restored predictions identical,Passed
+sgd_hinge_balanced__bow_unigram_bigram: restored classes correct,Passed
+sgd_hinge_balanced__bow_unigram_bigram: restored predictions identical,Passed
+sgd_log_loss_balanced__bow_unigram_bigram: restored classes correct,Passed
+sgd_log_loss_balanced__bow_unigram_bigram: restored predictions identical,Passed
+linear_svc__tfidf_unigram: restored classes correct,Passed
+linear_svc__tfidf_unigram: restored predictions identical,Passed
+sgd_hinge__tfidf_unigram: restored classes correct,Passed
+sgd_hinge__tfidf_unigram: restored predictions identical,Passed
+sgd_log_loss__tfidf_unigram: restored classes correct,Passed
+sgd_log_loss__tfidf_unigram: restored predictions identical,Passed
+linear_svc_balanced__tfidf_unigram: restored classes correct,Passed
+linear_svc_balanced__tfidf_unigram: restored predictions identical,Passed
+sgd_hinge_balanced__tfidf_unigram: restored classes correct,Passed
+sgd_hinge_balanced__tfidf_unigram: restored predictions identical,Passed
+sgd_log_loss_balanced__tfidf_unigram: restored classes correct,Passed
+sgd_log_loss_balanced__tfidf_unigram: restored predictions identical,Passed
+linear_svc__tfidf_unigram_bigram: restored classes correct,Passed
+linear_svc__tfidf_unigram_bigram: restored predictions identical,Passed
+sgd_hinge__tfidf_unigram_bigram: restored classes correct,Passed
+sgd_hinge__tfidf_unigram_bigram: restored predictions identical,Passed
+sgd_log_loss__tfidf_unigram_bigram: restored classes correct,Passed
+sgd_log_loss__tfidf_unigram_bigram: restored predictions identical,Passed
+linear_svc_balanced__tfidf_unigram_bigram: restored classes correct,Passed
+linear_svc_balanced__tfidf_unigram_bigram: restored predictions identical,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram: restored classes correct,Passed
+sgd_hinge_balanced__tfidf_unigram_bigram: restored predictions identical,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram: restored classes correct,Passed
+sgd_log_loss_balanced__tfidf_unigram_bigram: restored predictions identical,Passed
+Restored overall pipeline reproduces all validation predictions,Passed
+Metadata round trip,Passed
+All new artifact hashes verified,Passed
+Eight distinct charts created,Passed
+Chart files nonempty,Passed
+"Shortlist includes winning, Day 5 and advanced candidates",Passed
+Report saved: 95_day6_input_inventory.csv,Passed
+Report saved: 96_advanced_label_distribution.csv,Passed
+Report saved: 97_advanced_experiment_configurations.csv,Passed
+Report saved: 98_advanced_model_metrics.csv,Passed
+Report saved: 99_combined_model_leaderboard.csv,Passed
+Report saved: 100_combined_per_class_metrics.csv,Passed
+Report saved: 101_combined_confusion_matrices.csv,Passed
+Report saved: 102_combined_prediction_distributions.csv,Passed
+Report saved: 103_combined_representation_comparison.csv,Passed
+Report saved: 104_combined_family_comparison.csv,Passed
+Report saved: 105_combined_generalization_gaps.csv,Passed
+Report saved: 106_best_day6_per_class_metrics.csv,Passed
+Report saved: 107_best_day6_confusion_matrix.csv,Passed
+Report saved: 108_baseline_reproduction_validation.csv,Passed
+Report saved: 109_advanced_artifact_inventory.csv,Passed
+Report saved: 110_day7_tuning_shortlist.csv,Passed
+Report saved: 111_day7_modeling_handoff.csv,Passed
+Report saved: 112_day6_chart_manifest.csv,Passed
+Aggregate report tables contain no row-level raw text or identifiers,Passed
+Original Day 4 artifacts unchanged,Passed
+All original Day 5 artifacts unchanged,Passed
+Frozen source files unchanged,Passed
+Original cleaner unchanged,Passed
+New artifact hashes match,Passed
+All chart hashes match,Passed
+No held-out test in modeling scope,Passed
+Combined report dimensions reconcile,Passed
+New artifacts under ignored model folder,Passed

@@ -1,0 +1,12 @@
+item,value,purpose
+best_overall_experiment,sgd_hinge_balanced__tfidf_unigram_bigram,Provisional candidate
+best_advanced_experiment,sgd_hinge_balanced__tfidf_unigram_bigram,Strongest advanced comparison
+best_day5_experiment,multinomial_nb__bow_unigram_bigram,Previous benchmark
+best_overall_validation_macro_f1,0.6320444048995558,Current comparison metric
+gain_vs_day5,0.005228151857812557,Absolute macro-F1 change
+classifier,models/advanced/sgd_hinge_balanced__tfidf_unigram_bigram.joblib,Local classifier
+pipeline,models/advanced/best_day6_pipeline.joblib,Local normalized-text pipeline
+metadata,models/advanced/best_day6_metadata.json,Local metadata
+shortlist,reports/110_day7_tuning_shortlist.csv,Families for training-only tuning
+tuning_rule,Use normalized train text; fresh vectorizer in each stratified training CV fold.,Prevent vocabulary/IDF leakage
+test_policy,Reserved until Day 8,Independent final evaluation

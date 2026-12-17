@@ -90,3 +90,9 @@ Raw review text and trained artifacts remain local.
 - Supports sentiment prediction, signed decision scores, and additive feature explanations.
 - Cloud deployment requires manual authorized release and live verification. See [deployment instructions](docs/day9_application_deployment.md).
 <!-- /project5-day9 -->
+
+<!-- project5-day9-cloud -->
+## Live application
+[Customer Sentiment Analysis](https://sanketh-customer-sentiment-analysis.streamlit.app/)
+Manually verified cloud deployment of the exact evaluated model.
+<!-- /project5-day9-cloud -->

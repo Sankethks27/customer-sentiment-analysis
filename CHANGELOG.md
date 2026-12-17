@@ -57,3 +57,7 @@
 - Added six app pages, local Streamlit UI tests, exact dependency pins and approval/recording scripts.
 - Cloud completion remains subject to live verification.
 <!-- /project5-day9 -->
+
+<!-- project5-day9-cloud -->
+- Cloud deployment manually verified; all six pages and predictions checked.
+<!-- /project5-day9-cloud -->

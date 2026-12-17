@@ -1,8 +1,13 @@
 {
-    "cloud_deployed": false,
-    "application_url": null,
-    "manual_cloud_verification": false,
-    "status": "Pending",
+    "cloud_deployed": true,
+    "application_url": "https://sanketh-customer-sentiment-analysis.streamlit.app/",
+    "verified_at": "2026-12-17T09:47:38.655795+00:00",
+    "manual_cloud_verification": true,
+    "release_route": "public",
     "model_sha256": "bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b",
-    "app_sha256": "27ed9bc3aa8a7e2f7d181c36400cb0ce2a3efc0d298dd3cecc242b078c2c0e7a"
+    "app_sha256": "27ed9bc3aa8a7e2f7d181c36400cb0ce2a3efc0d298dd3cecc242b078c2c0e7a",
+    "all_six_pages_verified": true,
+    "prediction_and_edge_cases_verified": true,
+    "visibility_verified": true,
+    "screenshot": "images/64_streamlit_cloud_deployment.png"
 }

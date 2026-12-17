@@ -1,0 +1,5 @@
+representation,partition,nonzero_rows,zero_rows,min_nonzero_l2,max_nonzero_l2
+tfidf_unigram,train,15843,0,0.9999998807907104,1.0000001192092896
+tfidf_unigram,validation,3395,0,0.9999998807907104,1.0
+tfidf_unigram_bigram,train,15843,0,0.9999998807907104,1.0000001192092896
+tfidf_unigram_bigram,validation,3395,0,0.9999998807907104,1.0

@@ -21,3 +21,9 @@
 - Analyzed training-only class distribution, text lengths, unigram/bigram frequencies, lexical cues and metadata.
 - Exported aggregate EDA reports and feature-engineering decisions; held-out data remain reserved.
 <!-- /project5-day3 -->
+
+<!-- project5-day4 -->
+## Day 4 – Text Feature Engineering (v0.4.0)
+- Added four sparse representations, fixed label encoding, vocabulary coverage and persistence checks.
+- Prepared training/validation artifacts; no test access or model training.
+<!-- /project5-day4 -->

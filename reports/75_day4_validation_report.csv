@@ -1,0 +1,159 @@
+check,status
+Day 2 completed,Passed
+Day 2 all checks passed,Passed
+Day 3 completed,Passed
+Day 3 all checks passed,Passed
+Day 3 was training only,Passed
+Prior days have not fitted models or vectorizers,Passed
+Original split reserved test until Day 8,Passed
+Text-only feature contract,Passed
+train: exactly one frozen file,Passed
+train: expected parquet path,Passed
+train: file available and hash matches Day 2,Passed
+validation: exactly one frozen file,Passed
+validation: expected parquet path,Passed
+validation: file available and hash matches Day 2,Passed
+Day 3 used frozen training artifact,Passed
+Cleaner unchanged,Passed
+train: expected row count,Passed
+train: schema unchanged,Passed
+train: unique IDs and hashes,Passed
+train: frozen file order increasing by review ID,Passed
+train: correct partition,Passed
+train: all texts nonblank,Passed
+train: text hashes reproduce,Passed
+train: valid sentiment labels,Passed
+train: class counts match frozen split,Passed
+validation: expected row count,Passed
+validation: schema unchanged,Passed
+validation: unique IDs and hashes,Passed
+validation: frozen file order increasing by review ID,Passed
+validation: correct partition,Passed
+validation: all texts nonblank,Passed
+validation: text hashes reproduce,Passed
+validation: valid sentiment labels,Passed
+validation: class counts match frozen split,Passed
+Train/validation IDs disjoint,Passed
+Train/validation text hashes disjoint,Passed
+No test files in read scope,Passed
+"train: text, ID and target lengths agree",Passed
+train: label encoding round trip,Passed
+"validation: text, ID and target lengths agree",Passed
+validation: label encoding round trip,Passed
+Four candidates configured,Passed
+Negation and contractions preserved by tokenizer,Passed
+bow_unigram: nonempty training vocabulary and aligned shape,Passed
+bow_unigram: vocabulary unique and contiguous,Passed
+bow_unigram_bigram: nonempty training vocabulary and aligned shape,Passed
+bow_unigram_bigram: vocabulary unique and contiguous,Passed
+tfidf_unigram: nonempty training vocabulary and aligned shape,Passed
+tfidf_unigram: vocabulary unique and contiguous,Passed
+tfidf_unigram: finite IDF weights >= 1,Passed
+tfidf_unigram_bigram: nonempty training vocabulary and aligned shape,Passed
+tfidf_unigram_bigram: vocabulary unique and contiguous,Passed
+tfidf_unigram_bigram: finite IDF weights >= 1,Passed
+bow_unigram: validation did not change fitted vectorizer,Passed
+bow_unigram: validation uses training columns,Passed
+bow_unigram_bigram: validation did not change fitted vectorizer,Passed
+bow_unigram_bigram: validation uses training columns,Passed
+tfidf_unigram: validation did not change fitted vectorizer,Passed
+tfidf_unigram: validation uses training columns,Passed
+tfidf_unigram_bigram: validation did not change fitted vectorizer,Passed
+tfidf_unigram_bigram: validation uses training columns,Passed
+bow_unigram/train: CSR sparse finite nonnegative,Passed
+bow_unigram/train: dtype and row alignment,Passed
+bow_unigram/train: integer counts,Passed
+bow_unigram/validation: CSR sparse finite nonnegative,Passed
+bow_unigram/validation: dtype and row alignment,Passed
+bow_unigram/validation: integer counts,Passed
+bow_unigram_bigram/train: CSR sparse finite nonnegative,Passed
+bow_unigram_bigram/train: dtype and row alignment,Passed
+bow_unigram_bigram/train: integer counts,Passed
+bow_unigram_bigram/validation: CSR sparse finite nonnegative,Passed
+bow_unigram_bigram/validation: dtype and row alignment,Passed
+bow_unigram_bigram/validation: integer counts,Passed
+tfidf_unigram/train: CSR sparse finite nonnegative,Passed
+tfidf_unigram/train: dtype and row alignment,Passed
+tfidf_unigram/train: TF-IDF L2 normalized except zero rows,Passed
+tfidf_unigram/validation: CSR sparse finite nonnegative,Passed
+tfidf_unigram/validation: dtype and row alignment,Passed
+tfidf_unigram/validation: TF-IDF L2 normalized except zero rows,Passed
+tfidf_unigram_bigram/train: CSR sparse finite nonnegative,Passed
+tfidf_unigram_bigram/train: dtype and row alignment,Passed
+tfidf_unigram_bigram/train: TF-IDF L2 normalized except zero rows,Passed
+tfidf_unigram_bigram/validation: CSR sparse finite nonnegative,Passed
+tfidf_unigram_bigram/validation: dtype and row alignment,Passed
+tfidf_unigram_bigram/validation: TF-IDF L2 normalized except zero rows,Passed
+bow_unigram: every learned feature meets minimum training support,Passed
+bow_unigram: vocabulary bounded by cap,Passed
+bow_unigram_bigram: every learned feature meets minimum training support,Passed
+bow_unigram_bigram: vocabulary bounded by cap,Passed
+tfidf_unigram: every learned feature meets minimum training support,Passed
+tfidf_unigram: vocabulary bounded by cap,Passed
+tfidf_unigram_bigram: every learned feature meets minimum training support,Passed
+tfidf_unigram_bigram: vocabulary bounded by cap,Passed
+bow_unigram/train: coverage counts bounded,Passed
+bow_unigram/validation: coverage counts bounded,Passed
+bow_unigram_bigram/train: coverage counts bounded,Passed
+bow_unigram_bigram/validation: coverage counts bounded,Passed
+tfidf_unigram/train: coverage counts bounded,Passed
+tfidf_unigram/validation: coverage counts bounded,Passed
+tfidf_unigram_bigram/train: coverage counts bounded,Passed
+tfidf_unigram_bigram/validation: coverage counts bounded,Passed
+Reported terms meet support threshold,Passed
+17 local artifacts saved,Passed
+Every artifact exists and is nonempty,Passed
+bow_unigram: serialized vocabulary identical,Passed
+bow_unigram/train: saved matrix exactly matches,Passed
+bow_unigram/train: vectorizer reproduces sample features,Passed
+bow_unigram/validation: saved matrix exactly matches,Passed
+bow_unigram/validation: vectorizer reproduces sample features,Passed
+bow_unigram_bigram: serialized vocabulary identical,Passed
+bow_unigram_bigram/train: saved matrix exactly matches,Passed
+bow_unigram_bigram/train: vectorizer reproduces sample features,Passed
+bow_unigram_bigram/validation: saved matrix exactly matches,Passed
+bow_unigram_bigram/validation: vectorizer reproduces sample features,Passed
+tfidf_unigram: serialized vocabulary identical,Passed
+tfidf_unigram: serialized IDF identical,Passed
+tfidf_unigram/train: saved matrix exactly matches,Passed
+tfidf_unigram/train: vectorizer reproduces sample features,Passed
+tfidf_unigram/validation: saved matrix exactly matches,Passed
+tfidf_unigram/validation: vectorizer reproduces sample features,Passed
+tfidf_unigram_bigram: serialized vocabulary identical,Passed
+tfidf_unigram_bigram: serialized IDF identical,Passed
+tfidf_unigram_bigram/train: saved matrix exactly matches,Passed
+tfidf_unigram_bigram/train: vectorizer reproduces sample features,Passed
+tfidf_unigram_bigram/validation: saved matrix exactly matches,Passed
+tfidf_unigram_bigram/validation: vectorizer reproduces sample features,Passed
+train: encoded targets reload identically,Passed
+train: review ID order reloads identically,Passed
+validation: encoded targets reload identically,Passed
+validation: review ID order reloads identically,Passed
+Label map reload matches,Passed
+All on-disk artifact hashes match,Passed
+Six charts generated,Passed
+All charts exist and nonempty,Passed
+Report saved: 59_day4_input_inventory.csv,Passed
+Report saved: 60_vectorizer_configurations.csv,Passed
+Report saved: 61_encoded_label_distribution.csv,Passed
+Report saved: 62_vocabulary_summary.csv,Passed
+Report saved: 63_sparse_matrix_summary.csv,Passed
+Report saved: 64_zero_vector_summary.csv,Passed
+Report saved: 65_zero_vectors_by_sentiment.csv,Passed
+Report saved: 66_ngram_coverage.csv,Passed
+Report saved: 67_top_bow_features.csv,Passed
+Report saved: 68_top_tfidf_features.csv,Passed
+Report saved: 69_tfidf_normalization.csv,Passed
+Report saved: 70_feature_artifact_inventory.csv,Passed
+Report saved: 71_serialization_validation.csv,Passed
+Report saved: 72_modeling_decisions.csv,Passed
+Report saved: 73_day5_feature_handoff.csv,Passed
+Report saved: 74_day4_chart_manifest.csv,Passed
+"Report tables contain no row-level review text, ID or hash columns",Passed
+train: source file unchanged,Passed
+validation: source file unchanged,Passed
+Day 2 cleaner unchanged,Passed
+All vectorizers unchanged since training fit,Passed
+Chart hashes unchanged,Passed
+Only train/validation matrices exist in current run,Passed
+All artifacts stored under ignored data/ or models/ paths,Passed

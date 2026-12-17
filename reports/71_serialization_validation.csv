@@ -1,0 +1,9 @@
+representation,partition,matrix_reload,vectorizer_sample_transform
+bow_unigram,train,Passed,Passed
+bow_unigram,validation,Passed,Passed
+bow_unigram_bigram,train,Passed,Passed
+bow_unigram_bigram,validation,Passed,Passed
+tfidf_unigram,train,Passed,Passed
+tfidf_unigram,validation,Passed,Passed
+tfidf_unigram_bigram,train,Passed,Passed
+tfidf_unigram_bigram,validation,Passed,Passed

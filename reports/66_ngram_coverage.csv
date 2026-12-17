@@ -1,0 +1,9 @@
+representation,partition,candidate_ngram_occurrences,retained_occurrences,not_retained_occurrences,retained_pct
+bow_unigram,train,958725,950317,8408,99.12300190356984
+bow_unigram,validation,204727,202416,2311,98.8711796685342
+bow_unigram_bigram,train,1901607,1643896,257711,86.4477255289868
+bow_unigram_bigram,validation,406059,347526,58533,85.58509970226001
+tfidf_unigram,train,958725,950317,8408,99.12300190356984
+tfidf_unigram,validation,204727,202416,2311,98.8711796685342
+tfidf_unigram_bigram,train,1901607,1643896,257711,86.4477255289868
+tfidf_unigram_bigram,validation,406059,347526,58533,85.58509970226001

@@ -1,0 +1,413 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.4.0",
+    "day": 4,
+    "stage": "Bag of Words and TF-IDF Feature Engineering",
+    "status": "Completed",
+    "generated_at": "2026-12-17T07:58:03.317409+00:00",
+    "scope": {
+        "fit_partition": "train",
+        "transformed_partitions": [
+            "train",
+            "validation"
+        ],
+        "training_rows": 15843,
+        "validation_rows": 3395,
+        "test_loaded": false,
+        "test_reserved_until_day8": true,
+        "source_files": {
+            "train": {
+                "file": "data/processed/train.parquet",
+                "sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86"
+            },
+            "validation": {
+                "file": "data/processed/validation.parquet",
+                "sha256": "440033fb34f0ac6949fe86bab018fc851fe450fe897240e94150d68f2d787763"
+            }
+        }
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "label_mapping": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 2
+    },
+    "feature_config": {
+        "token_pattern": "(?u)\\b\\w+(?:'\\w+)*\\b",
+        "min_df": 3,
+        "max_df": 0.98,
+        "max_features": 20000,
+        "stop_words": null,
+        "lowercase": false
+    },
+    "representations": {
+        "bow_unigram": {
+            "feature_count": 5652,
+            "ngram_range": [
+                1,
+                1
+            ],
+            "method": "count",
+            "train_shape": [
+                15843,
+                5652
+            ],
+            "validation_shape": [
+                3395,
+                5652
+            ],
+            "dtype": "int32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 99.12300190356984,
+                "validation": 98.8711796685342
+            },
+            "vectorizer": "models/vectorizers/bow_unigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_bow_unigram.npz",
+                "validation": "data/features/X_validation_bow_unigram.npz"
+            }
+        },
+        "bow_unigram_bigram": {
+            "feature_count": 20000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "method": "count",
+            "train_shape": [
+                15843,
+                20000
+            ],
+            "validation_shape": [
+                3395,
+                20000
+            ],
+            "dtype": "int32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 86.4477255289868,
+                "validation": 85.58509970226001
+            },
+            "vectorizer": "models/vectorizers/bow_unigram_bigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_bow_unigram_bigram.npz",
+                "validation": "data/features/X_validation_bow_unigram_bigram.npz"
+            }
+        },
+        "tfidf_unigram": {
+            "feature_count": 5652,
+            "ngram_range": [
+                1,
+                1
+            ],
+            "method": "tfidf",
+            "train_shape": [
+                15843,
+                5652
+            ],
+            "validation_shape": [
+                3395,
+                5652
+            ],
+            "dtype": "float32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 99.12300190356984,
+                "validation": 98.8711796685342
+            },
+            "vectorizer": "models/vectorizers/tfidf_unigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_tfidf_unigram.npz",
+                "validation": "data/features/X_validation_tfidf_unigram.npz"
+            }
+        },
+        "tfidf_unigram_bigram": {
+            "feature_count": 20000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "method": "tfidf",
+            "train_shape": [
+                15843,
+                20000
+            ],
+            "validation_shape": [
+                3395,
+                20000
+            ],
+            "dtype": "float32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 86.4477255289868,
+                "validation": 85.58509970226001
+            },
+            "vectorizer": "models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_tfidf_unigram_bigram.npz",
+                "validation": "data/features/X_validation_tfidf_unigram_bigram.npz"
+            }
+        }
+    },
+    "targets": {
+        "train": "data/features/y_train.npy",
+        "validation": "data/features/y_validation.npy"
+    },
+    "review_ids": {
+        "train": "data/features/review_ids_train.npy",
+        "validation": "data/features/review_ids_validation.npy"
+    },
+    "validation": {
+        "total_checks": 158,
+        "passed_checks": 158,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 18,
+        "charts_generated": 6,
+        "local_files": [
+            {
+                "file": "models/vectorizers/bow_unigram_vectorizer.joblib",
+                "kind": "vectorizer",
+                "representation": "bow_unigram",
+                "partition": null,
+                "size_bytes": 48271,
+                "sha256": "6a894d56402f0519e27f3a001ab5c47c729b6561d0ac35f5b18b4d344beb8913"
+            },
+            {
+                "file": "data/features/X_train_bow_unigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "bow_unigram",
+                "partition": "train",
+                "size_bytes": 1136341,
+                "sha256": "f45710fa94c92350908cfd18cb606a6cf8d34f44fc7e674221b3865a8142f5f9"
+            },
+            {
+                "file": "data/features/X_validation_bow_unigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "bow_unigram",
+                "partition": "validation",
+                "size_bytes": 243932,
+                "sha256": "bf9f7792783f90b3856c622b4243498e8f329f932c068df1e0c4ecc587d3038b"
+            },
+            {
+                "file": "models/vectorizers/bow_unigram_bigram_vectorizer.joblib",
+                "kind": "vectorizer",
+                "representation": "bow_unigram_bigram",
+                "partition": null,
+                "size_bytes": 182564,
+                "sha256": "4d140d29e852e6c2802e86051afa498aed09335e118f5dfbeb589cc8776bf045"
+            },
+            {
+                "file": "data/features/X_train_bow_unigram_bigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "bow_unigram_bigram",
+                "partition": "train",
+                "size_bytes": 2580462,
+                "sha256": "0f807757a326e21aaba84e20fcdd8935a1054307779914770c390915be743147"
+            },
+            {
+                "file": "data/features/X_validation_bow_unigram_bigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "bow_unigram_bigram",
+                "partition": "validation",
+                "size_bytes": 546128,
+                "sha256": "f6bda00bbcab863a4566f648a4495162db8f1e6def944d08325d5c80c433e248"
+            },
+            {
+                "file": "models/vectorizers/tfidf_unigram_vectorizer.joblib",
+                "kind": "vectorizer",
+                "representation": "tfidf_unigram",
+                "partition": null,
+                "size_bytes": 58438,
+                "sha256": "c8785a736595f383457dbf4cb40ecfd073b349d8afdbb30610b94baa0d2e4a61"
+            },
+            {
+                "file": "data/features/X_train_tfidf_unigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "tfidf_unigram",
+                "partition": "train",
+                "size_bytes": 3465881,
+                "sha256": "b949fe14f5a3670c26a96a36f847021f29492b65694994ee9eb2fba6b10613da"
+            },
+            {
+                "file": "data/features/X_validation_tfidf_unigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "tfidf_unigram",
+                "partition": "validation",
+                "size_bytes": 740782,
+                "sha256": "275c4bddcedf87c44136adfc9b0aca9ada146f96f01c0cedb02bf5893ee37de2"
+            },
+            {
+                "file": "models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib",
+                "kind": "vectorizer",
+                "representation": "tfidf_unigram_bigram",
+                "partition": null,
+                "size_bytes": 212066,
+                "sha256": "dd77ec18380b7e699d27a98b86cdcb53579b2446c1cc24c9ca45619493c9f7a7"
+            },
+            {
+                "file": "data/features/X_train_tfidf_unigram_bigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "tfidf_unigram_bigram",
+                "partition": "train",
+                "size_bytes": 7087168,
+                "sha256": "7ae59de128918da8714ef61e6f1ae0e5843298ec097afd4a565ea90366034836"
+            },
+            {
+                "file": "data/features/X_validation_tfidf_unigram_bigram.npz",
+                "kind": "sparse_matrix",
+                "representation": "tfidf_unigram_bigram",
+                "partition": "validation",
+                "size_bytes": 1500653,
+                "sha256": "8d5f156eac8e67496dadb4aafaeaf58ba146678d1e0940cc23c063b1fae07137"
+            },
+            {
+                "file": "data/features/y_train.npy",
+                "kind": "encoded_target",
+                "representation": null,
+                "partition": "train",
+                "size_bytes": 15971,
+                "sha256": "794651cc260e3611e1b639a7bfbad4935ca7163a239b86055d2fd159548cda3e"
+            },
+            {
+                "file": "data/features/review_ids_train.npy",
+                "kind": "review_ids",
+                "representation": null,
+                "partition": "train",
+                "size_bytes": 126872,
+                "sha256": "e9878f6d2921698e92db509c943266cfbc70c09718399e130ce52fd494303016"
+            },
+            {
+                "file": "data/features/y_validation.npy",
+                "kind": "encoded_target",
+                "representation": null,
+                "partition": "validation",
+                "size_bytes": 3523,
+                "sha256": "41ad40b49880347db77f5dd11c1d35fc4d882729a01731480c6a4a85318f9b77"
+            },
+            {
+                "file": "data/features/review_ids_validation.npy",
+                "kind": "review_ids",
+                "representation": null,
+                "partition": "validation",
+                "size_bytes": 27288,
+                "sha256": "2574ddd3297ddf75ce8ed1a6e881ba81ff1563ce21d750a229457254e0517ca1"
+            },
+            {
+                "file": "data/features/label_mapping.json",
+                "kind": "label_mapping",
+                "representation": null,
+                "partition": null,
+                "size_bytes": 300,
+                "sha256": "eff571d9b2917bfdfedbc97ea997ce33752cdaeb7edeec42d55341f3bb8522bf"
+            }
+        ],
+        "documentation": "docs/day4_feature_engineering.md",
+        "feature_handoff": "reports/73_day5_feature_handoff.csv",
+        "label_mapping": "data/features/label_mapping.json"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0"
+    },
+    "python_version": "3.14.3",
+    "vectorizer_fitted": true,
+    "model_trained": false,
+    "next_stage": "Day 5 \u2013 Baseline Classification Models"
+}

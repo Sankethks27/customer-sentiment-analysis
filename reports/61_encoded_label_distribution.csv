@@ -1,0 +1,7 @@
+partition,sentiment,encoded_label,count,percentage
+train,negative,0,1658,10.465189673672915
+train,neutral,1,1976,12.472385280565549
+train,positive,2,12209,77.06242504576153
+validation,negative,0,356,10.4860088365243
+validation,neutral,1,423,12.459499263622975
+validation,positive,2,2616,77.05449189985272

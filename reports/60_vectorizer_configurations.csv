@@ -1,0 +1,5 @@
+representation,method,ngram_range,min_df,max_df,max_features,stop_words,dtype,normalization,sublinear_tf,fit_partition
+bow_unigram,Bag of Words,"(1, 1)",3,0.98,20000,None,int32,none,False,train
+bow_unigram_bigram,Bag of Words,"(1, 2)",3,0.98,20000,None,int32,none,False,train
+tfidf_unigram,TF-IDF,"(1, 1)",3,0.98,20000,None,float32,l2,True,train
+tfidf_unigram_bigram,TF-IDF,"(1, 2)",3,0.98,20000,None,float32,l2,True,train

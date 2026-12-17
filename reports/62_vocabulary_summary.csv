@@ -1,0 +1,5 @@
+representation,features,unigrams,bigrams,min_training_document_frequency,median_training_document_frequency,max_training_document_frequency,features_with_20plus_training_documents
+bow_unigram,5652,5652,0,3,11.0,13805,2134
+bow_unigram_bigram,20000,3520,16480,4,16.0,13805,8380
+tfidf_unigram,5652,5652,0,3,11.0,13805,2134
+tfidf_unigram_bigram,20000,3520,16480,4,16.0,13805,8380

@@ -1,0 +1,9 @@
+topic,decision
+Candidate comparison,Keep all four feature representations; select only after model validation macro-F1.
+Class imbalance,Compare class weighting where supported; never resample validation.
+Tokenization,"Keep negation, contractions, short words and digits. Use normalized review_text only."
+Representation,Keep sparse matrices; avoid converting all features to dense arrays.
+Zero vectors,Keep all rows; audit zero features. Consider character n-grams later if useful.
+Leakage,Vectorizers learned only from train; validation transform only. Test reserved until Day 8.
+Cross-validation,Use raw cleaned text and a fresh vectorizer inside every fitted pipeline/fold.
+Sharing,Only aggregate reports/charts are committed; local data and vectorizers stay ignored.

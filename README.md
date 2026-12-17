@@ -40,3 +40,12 @@ Raw review text and trained artifacts remain local.
 - Exported 24 reports and 12 visualizations. No learned vocabulary or model fitted.
 - [Training-only EDA findings](docs/day3_eda_findings.md)
 <!-- /project5-day3 -->
+
+<!-- project5-day4 -->
+## Day 4 – Text Feature Engineering
+- Four sparse Bag of Words/TF-IDF candidates; vectorizers fitted on training only.
+- Transformed validation without fitting; test remains reserved.
+- Feature dimensions: bow_unigram: 5,652, bow_unigram_bigram: 20,000, tfidf_unigram: 5,652, tfidf_unigram_bigram: 20,000.
+- Generated 18 reports, 6 charts and local reusable artifacts.
+- [Feature engineering documentation](docs/day4_feature_engineering.md)
+<!-- /project5-day4 -->

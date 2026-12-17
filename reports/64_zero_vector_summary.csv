@@ -1,0 +1,9 @@
+representation,partition,rows,zero_vectors,zero_pct
+bow_unigram,train,15843,0,0.0
+bow_unigram,validation,3395,0,0.0
+bow_unigram_bigram,train,15843,0,0.0
+bow_unigram_bigram,validation,3395,0,0.0
+tfidf_unigram,train,15843,0,0.0
+tfidf_unigram,validation,3395,0,0.0
+tfidf_unigram_bigram,train,15843,0,0.0
+tfidf_unigram_bigram,validation,3395,0,0.0

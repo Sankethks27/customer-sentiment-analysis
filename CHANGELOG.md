@@ -15,3 +15,9 @@
 - Added fixed stratified train/validation/test partitions and artifact validation.
 - Prepared modeling data and maintained the independent test reserve.
 <!-- /project5-day2 -->
+
+<!-- project5-day3 -->
+## Day 3 – Exploratory Data Analysis (v0.3.0)
+- Analyzed training-only class distribution, text lengths, unigram/bigram frequencies, lexical cues and metadata.
+- Exported aggregate EDA reports and feature-engineering decisions; held-out data remain reserved.
+<!-- /project5-day3 -->

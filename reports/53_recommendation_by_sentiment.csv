@@ -1,0 +1,10 @@
+sentiment,recommendation,count,class_rows,percentage
+negative,not recommended,1583,1658,95.47647768395657
+negative,recommended,75,1658,4.523522316043426
+negative,(missing/invalid),0,1658,0.0
+neutral,not recommended,1163,1976,58.85627530364373
+neutral,recommended,813,1976,41.14372469635627
+neutral,(missing/invalid),0,1976,0.0
+positive,not recommended,140,12209,1.1466950610205586
+positive,recommended,12069,12209,98.85330493897945
+positive,(missing/invalid),0,12209,0.0

@@ -1,0 +1,142 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.3.0",
+    "day": 3,
+    "stage": "Exploratory Data Analysis",
+    "status": "Completed",
+    "generated_at": "2026-12-17T07:43:58.058975+00:00",
+    "scope": {
+        "partition": "train",
+        "training_rows": 15843,
+        "training_file": "data/processed/train.parquet",
+        "training_sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86",
+        "validation_loaded": false,
+        "test_loaded": false,
+        "test_reserved_until_day8": true
+    },
+    "class_distribution": {
+        "counts": {
+            "negative": 1658,
+            "neutral": 1976,
+            "positive": 12209
+        },
+        "majority_class": "positive",
+        "majority_pct": 77.06242504576153,
+        "minority_class": "negative",
+        "imbalance_ratio": 7.363691194209891
+    },
+    "text_analysis": {
+        "median_whitespace_words": 59.0,
+        "total_exploratory_tokens": 945955,
+        "distinct_exploratory_word_tokens": 11894,
+        "zero_letter_token_reviews": 0,
+        "min_reported_document_support": 20,
+        "top_words": [
+            "love",
+            "not",
+            "size",
+            "fit",
+            "dress"
+        ],
+        "top_bigrams": [
+            "i love",
+            "this dress",
+            "a little",
+            "i ordered",
+            "love the"
+        ]
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "validation": {
+        "total_checks": 71,
+        "passed_checks": 71,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 24,
+        "charts_generated": 12,
+        "documentation": "docs/day3_eda_findings.md"
+    },
+    "vectorizer_fitted": false,
+    "model_trained": false,
+    "next_stage": "Day 4 \u2013 Bag of Words and TF-IDF Feature Engineering"
+}

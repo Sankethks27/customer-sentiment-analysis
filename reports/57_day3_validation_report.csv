@@ -1,0 +1,72 @@
+check,status
+Day 2 completed,Passed
+Day 2 validation passed,Passed
+Day 2 preserved independent test,Passed
+Day 2 feature and target schema,Passed
+Exactly one training artifact,Passed
+Only expected train path permitted,Passed
+Train parquet available and unchanged,Passed
+Day 2 cleaner unchanged,Passed
+Training rows match frozen split,Passed
+Training schema unchanged,Passed
+All loaded rows belong to train,Passed
+Unique train IDs and normalized hashes,Passed
+Text hashes reproduce normalized bodies,Passed
+Nonblank review text,Passed
+All ratings map to expected target,Passed
+All three training classes present,Passed
+Class counts equal Day 2,Passed
+Class counts and shares reconcile,Passed
+All rating/label counts accounted for,Passed
+Stored text character counts reproduce,Passed
+Stored word counts reproduce,Passed
+Length analysis counts reconcile,Passed
+All nonblank reviews assigned a length bucket,Passed
+Length bucket total reconciles,Passed
+Tokenizer retains negation and contractions,Passed
+Negation retained in display list,Passed
+One exploratory token sequence per train row,Passed
+Class token totals reconcile,Passed
+Document frequencies cannot exceed document count,Passed
+overall words: minimum document support and bounded rates,Passed
+class words: minimum document support and bounded rates,Passed
+overall bigrams: minimum document support and bounded rates,Passed
+class bigrams: minimum document support and bounded rates,Passed
+Distinctive terms meet support threshold,Passed
+Distinctiveness is positive prevalence difference,Passed
+Cue counts valid for each class,Passed
+department: grouped totals reconcile,Passed
+division: grouped totals reconcile,Passed
+product_class: grouped totals reconcile,Passed
+age_band: grouped totals reconcile,Passed
+Recommendation counts reconcile,Passed
+Only review text may serve as predictor,Passed
+Exactly 12 distinct charts created,Passed
+All chart files exist and nonempty,Passed
+Report written: 35_day3_input_inventory.csv,Passed
+Report written: 36_training_sentiment_distribution.csv,Passed
+Report written: 37_rating_sentiment_crosstab.csv,Passed
+Report written: 38_text_length_overall.csv,Passed
+Report written: 39_text_length_by_sentiment.csv,Passed
+Report written: 40_review_length_buckets.csv,Passed
+Report written: 41_vocabulary_summary.csv,Passed
+Report written: 42_top_words_overall.csv,Passed
+Report written: 43_top_words_by_sentiment.csv,Passed
+Report written: 44_top_bigrams_overall.csv,Passed
+Report written: 45_top_bigrams_by_sentiment.csv,Passed
+Report written: 46_class_distinctive_words.csv,Passed
+Report written: 47_lexical_cues_by_sentiment.csv,Passed
+Report written: 48_department_distribution.csv,Passed
+Report written: 49_department_sentiment.csv,Passed
+Report written: 50_division_sentiment.csv,Passed
+Report written: 51_product_class_sentiment.csv,Passed
+Report written: 52_age_band_sentiment.csv,Passed
+Report written: 53_recommendation_by_sentiment.csv,Passed
+Report written: 54_training_metadata_quality.csv,Passed
+Report written: 55_feature_engineering_decisions.csv,Passed
+Report written: 56_day3_chart_manifest.csv,Passed
+No exported row-level review text or review IDs,Passed
+Frozen training file unchanged,Passed
+Cleaner unchanged,Passed
+All chart hashes match,Passed
+Train still only permitted partition,Passed

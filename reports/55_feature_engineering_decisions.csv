@@ -1,0 +1,7 @@
+topic,observation,next_action
+Class imbalance,Majority positive: 77.06%; ratio 7.36,Use macro-F1 as primary metric; accuracy and per-class metrics secondary; assess weighting only on training/validation.
+Text representation,"11,894 distinct exploratory training word tokens",Evaluate sparse Bag of Words and TF-IDF fitted on training only; do not treat EDA vocabulary as model vocabulary.
+Negation and phrases,"Contractions, negative cues and adjacent tokens retained",Compare word unigrams/bigrams; preserve stop words/negation in model feature extraction.
+Short / symbol-only reviews,0 training reviews lack letter-based tokens,Audit all-zero word vectors; consider character n-grams if supported.
+Leakage,Rating creates labels; recommendation and metadata excluded,Only review_text enters classification. Preserve original split; fit inside training CV folds.
+Limitations,Rating-proxy sentiment and historical women's apparel domain,Avoid causal claims and generalization without external evaluation.

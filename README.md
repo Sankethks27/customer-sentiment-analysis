@@ -31,3 +31,12 @@ Raw review text and trained artifacts remain local.
 
 [Text preprocessing guide](docs/text_preprocessing.md)
 <!-- /project5-day2 -->
+
+<!-- project5-day3 -->
+## Day 3 – Exploratory Data Analysis
+- Inspected 15,843 training reviews only; validation and held-out test contents were not loaded.
+- Identified positive as majority class (77.06%); median review length 59.0 words.
+- Analyzed word and bigram document prevalence, class-distinctive terms, lexical cues and aggregate product metadata.
+- Exported 24 reports and 12 visualizations. No learned vocabulary or model fitted.
+- [Training-only EDA findings](docs/day3_eda_findings.md)
+<!-- /project5-day3 -->

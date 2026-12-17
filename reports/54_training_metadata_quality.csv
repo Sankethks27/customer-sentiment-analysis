@@ -1,0 +1,16 @@
+column,missing_count,missing_pct,model_predictor
+review_id,0,0.0,False
+review_text,0,0.0,True
+sentiment,0,0.0,False
+text_sha256,0,0.0,False
+rating,0,0.0,False
+clothing_id,0,0.0,False
+age,0,0.0,False
+recommended_ind,0,0.0,False
+positive_feedback_count,0,0.0,False
+division_name,9,0.05680742283658398,False
+department_name,9,0.05680742283658398,False
+class_name,9,0.05680742283658398,False
+text_char_count,0,0.0,False
+text_word_count,0,0.0,False
+partition,0,0.0,False

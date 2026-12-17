@@ -1,0 +1,120 @@
+check,status
+Day 1 completed,Passed
+All Day 1 checks passed,Passed
+Label mapping matches Day 1,Passed
+Original raw dataset available,Passed
+Raw dataset unchanged since Day 1,Passed
+Raw rows and columns match Day 1,Passed
+Original documented columns preserved,Passed
+All rating labels valid,Passed
+Day 1 label counts reproduced,Passed
+Day 1 missing/blank counts reproduced,Passed
+Cleaner test: missing input,Passed
+Cleaner test: whitespace only,Passed
+Cleaner test: punctuation only,Passed
+Cleaner test: HTML tags and case,Passed
+Cleaner test: nested HTML entities,Passed
+Cleaner test: contractions and negation,Passed
+Cleaner test: spacing and line breaks,Passed
+Cleaner test: email and URL,Passed
+Cleaner test: Unicode normalization,Passed
+Cleaner test: emoji review,Passed
+Cleaner test: numbers and sentiment punctuation,Passed
+Raw missing and blank cases become empty,Passed
+Normalized eligible text is nonblank,Passed
+Normalization idempotent for all rows,Passed
+Initial text audit reconciles,Passed
+Stable unique source review IDs,Passed
+No observed hash collision,Passed
+All conflicting groups excluded,Passed
+Each retained text hash unique,Passed
+Cleaned review IDs and text hashes unique,Passed
+All cleaned text nonblank,Passed
+Label still exactly maps from rating,Passed
+Three classes retained,Passed
+Only normalized review body is approved model feature,Passed
+Every raw review accounted for exactly once,Passed
+Retained audit IDs match cleaned dataset,Passed
+Removed labels reconcile,Passed
+Final class counts reconcile,Passed
+train: all three sentiment classes,Passed
+train: no duplicate IDs or hashes,Passed
+validation: all three sentiment classes,Passed
+validation: no duplicate IDs or hashes,Passed
+test: all three sentiment classes,Passed
+test: no duplicate IDs or hashes,Passed
+Total partition rows match cleaned,Passed
+train: expected partition proportion,Passed
+validation: expected partition proportion,Passed
+test: expected partition proportion,Passed
+train/validation: no overlapping IDs or normalized text,Passed
+train/test: no overlapping IDs or normalized text,Passed
+validation/test: no overlapping IDs or normalized text,Passed
+Partition union equals retained reviews,Passed
+train/negative: stratified share within 2 percentage points,Passed
+train/neutral: stratified share within 2 percentage points,Passed
+train/positive: stratified share within 2 percentage points,Passed
+validation/negative: stratified share within 2 percentage points,Passed
+validation/neutral: stratified share within 2 percentage points,Passed
+validation/positive: stratified share within 2 percentage points,Passed
+test/negative: stratified share within 2 percentage points,Passed
+test/neutral: stratified share within 2 percentage points,Passed
+test/positive: stratified share within 2 percentage points,Passed
+train: stable assignment using seed 42,Passed
+validation: stable assignment using seed 42,Passed
+test: stable assignment using seed 42,Passed
+Saved cleaned parquet,Passed
+Saved train parquet,Passed
+Saved validation parquet,Passed
+Saved test parquet,Passed
+Saved split_manifest parquet,Passed
+Saved cleaning_audit parquet,Passed
+cleaned: persisted columns and rows match,Passed
+cleaned: persisted review IDs match,Passed
+cleaned: persisted text hashes match,Passed
+cleaned: persisted review text hashes valid,Passed
+train: persisted columns and rows match,Passed
+train: persisted review IDs match,Passed
+train: persisted text hashes match,Passed
+train: persisted review text hashes valid,Passed
+validation: persisted columns and rows match,Passed
+validation: persisted review IDs match,Passed
+validation: persisted text hashes match,Passed
+validation: persisted review text hashes valid,Passed
+test: persisted columns and rows match,Passed
+test: persisted review IDs match,Passed
+test: persisted text hashes match,Passed
+test: persisted review text hashes valid,Passed
+split_manifest: persisted columns and rows match,Passed
+split_manifest: persisted review IDs match,Passed
+split_manifest: persisted text hashes match,Passed
+cleaning_audit: persisted columns and rows match,Passed
+cleaning_audit: persisted review IDs match,Passed
+cleaning_audit: persisted text hashes match,Passed
+Raw CSV unchanged,Passed
+Report created: 17_day2_input_inventory.csv,Passed
+Report created: 19_cleaning_decision_counts.csv,Passed
+Report created: 20_cleaning_before_after.csv,Passed
+Report created: 21_normalization_operations.csv,Passed
+Report created: 22_duplicate_group_audit.csv,Passed
+Report created: 23_removed_rows_by_sentiment.csv,Passed
+Report created: 24_final_label_distribution.csv,Passed
+Report created: 25_text_length_comparison.csv,Passed
+Report created: 26_split_overview.csv,Passed
+Report created: 27_split_class_distribution.csv,Passed
+Report created: 28_split_overlap_validation.csv,Passed
+Report created: 29_metadata_quality.csv,Passed
+Report created: 30_processed_artifact_manifest.csv,Passed
+Report created: 31_preprocessing_module_tests.csv,Passed
+Report created: 32_class_balance_comparison.csv,Passed
+Configuration saved and preserved,Passed
+Raw file hash matches Day 1,Passed
+All six local Parquet hashes verified,Passed
+All module tests passed,Passed
+Reports contain no row-level review bodies,Passed
+Chart created: 06_cleaning_decisions.png,Passed
+Chart created: 07_sentiment_before_after.png,Passed
+Chart created: 08_text_length_comparison.png,Passed
+Chart created: 09_split_sizes.png,Passed
+Chart created: 10_stratified_class_distribution.png,Passed
+Chart created: 11_removed_reviews_by_sentiment.png,Passed

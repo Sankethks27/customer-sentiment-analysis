@@ -1,0 +1,5 @@
+stage,measure,observations,min,mean,median,p95,max
+raw_nonblank,characters,22641,9,308.6879113113378,301.0,500.0,508
+raw_nonblank,whitespace_words,22641,2,60.19667859193498,59.0,101.0,115
+cleaned_retained,characters,22634,9,308.29619157020414,301.0,500.0,508
+cleaned_retained,whitespace_words,22634,2,60.19943447910224,59.0,101.0,115

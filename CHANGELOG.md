@@ -7,3 +7,11 @@
 - Exported the data quality audit, label distribution and visualizations.
 - Planned leakage-safe text cleaning and stratified partitioning.
 <!-- /project5-day1 -->
+
+<!-- project5-day2 -->
+## Day 2 – Text Cleaning and Preprocessing (v0.2.0)
+- Added reusable deterministic normalization and tests.
+- Removed invalid, conflicting and duplicate text rows.
+- Added fixed stratified train/validation/test partitions and artifact validation.
+- Prepared modeling data and maintained the independent test reserve.
+<!-- /project5-day2 -->

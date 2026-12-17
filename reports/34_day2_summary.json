@@ -1,0 +1,208 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.2.0",
+    "day": 2,
+    "stage": "Text Cleaning and Preprocessing",
+    "status": "Completed",
+    "generated_at": "2026-12-17T07:30:11.877599+00:00",
+    "raw_source": {
+        "file": "data/raw/womens_clothing_reviews.csv",
+        "sha256": "bd93cc515747ad1f87b8bc863c9e40da758509e6db6506a96d06976e61e36ee0",
+        "rows": 23486
+    },
+    "cleaning": {
+        "raw_rows": 23486,
+        "cleaned_rows": 22634,
+        "removed_rows": 852,
+        "decision_counts": {
+            "retained": 22634,
+            "missing_review": 845,
+            "blank_review": 0,
+            "noninformative_after_cleaning": 0,
+            "conflicting_sentiment": 0,
+            "duplicate_same_sentiment": 7
+        },
+        "duplicate_audit": {
+            "normalized_nonempty_rows": 22641,
+            "normalized_unique_text_groups": 22634,
+            "normalized_duplicate_groups": 6,
+            "conflicting_sentiment_groups": 0,
+            "conflicting_sentiment_rows_removed": 0,
+            "same_sentiment_duplicate_rows_removed": 7,
+            "retained_rows": 22634
+        },
+        "cleaner_version": "1.0.0",
+        "module": "src/text_preprocessing.py",
+        "module_sha256": "0bdd5feef905cfa0b7c5744069e5717e062e5ea66c6e5f59fb016eb142a016bd"
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "split": {
+        "random_state": 42,
+        "stratified": true,
+        "expected_proportions": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15
+        },
+        "rows": {
+            "train": 15843,
+            "validation": 3395,
+            "test": 3396
+        },
+        "class_counts": {
+            "train": {
+                "negative": 1658,
+                "neutral": 1976,
+                "positive": 12209
+            },
+            "validation": {
+                "negative": 356,
+                "neutral": 423,
+                "positive": 2616
+            },
+            "test": {
+                "negative": 355,
+                "neutral": 424,
+                "positive": 2617
+            }
+        },
+        "test_reserved_until_day8": true,
+        "overlap_ids": 0,
+        "overlap_text_hashes": 0
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "artifacts": {
+        "data_files": [
+            {
+                "artifact": "cleaned",
+                "file": "data/processed/cleaned_reviews.parquet",
+                "rows": 22634,
+                "size_bytes": 5856054,
+                "sha256": "6619315c1a7f9cb3dda1b082069f0d36825c51563faf53fcce44f0bfef4714bd"
+            },
+            {
+                "artifact": "train",
+                "file": "data/processed/train.parquet",
+                "rows": 15843,
+                "size_bytes": 4114570,
+                "sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86"
+            },
+            {
+                "artifact": "validation",
+                "file": "data/processed/validation.parquet",
+                "rows": 3395,
+                "size_bytes": 896115,
+                "sha256": "440033fb34f0ac6949fe86bab018fc851fe450fe897240e94150d68f2d787763"
+            },
+            {
+                "artifact": "test",
+                "file": "data/processed/test.parquet",
+                "rows": 3396,
+                "size_bytes": 901752,
+                "sha256": "ff05e7cc5a76c46ef63ac386fd2a073b2d2f9668c5bb3ee981ff7ddd27dc1d86"
+            },
+            {
+                "artifact": "split_manifest",
+                "file": "data/processed/split_manifest.parquet",
+                "rows": 22634,
+                "size_bytes": 1655230,
+                "sha256": "3466702337fb8a984a19defd5c1ba823c7bffc5aa386d7930d741ab1d84574d0"
+            },
+            {
+                "artifact": "cleaning_audit",
+                "file": "data/interim/review_cleaning_audit.parquet",
+                "rows": 23486,
+                "size_bytes": 1719706,
+                "sha256": "23b3de0eb1c2096e06463ce55477511f34b00d00ad0e1df75d856d7e5da4083f"
+            }
+        ],
+        "reports_generated": 18,
+        "charts_generated": 6
+    },
+    "validation": {
+        "total_checks": 119,
+        "passed_checks": 119,
+        "failed_checks": 0
+    },
+    "vectorizer_fitted": false,
+    "model_trained": false,
+    "next_stage": "Day 3 \u2013 Exploratory Data Analysis"
+}

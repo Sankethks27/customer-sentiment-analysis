@@ -1,0 +1,8 @@
+metric,count
+raw_missing,845
+raw_whitespace_only,0
+empty_after_normalization,0
+nonempty_after_normalization,22641
+nonblank_text_modified,22605
+email_placeholder_rows,0
+url_placeholder_rows,0

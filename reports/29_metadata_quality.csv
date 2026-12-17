@@ -1,0 +1,13 @@
+column,missing,missing_pct,model_input
+review_id,0,0.0,False
+text_sha256,0,0.0,False
+rating,0,0.0,False
+clothing_id,0,0.0,False
+age,0,0.0,False
+recommended_ind,0,0.0,False
+positive_feedback_count,0,0.0,False
+division_name,13,0.05743571617919944,False
+department_name,13,0.05743571617919944,False
+class_name,13,0.05743571617919944,False
+text_char_count,0,0.0,False
+text_word_count,0,0.0,False

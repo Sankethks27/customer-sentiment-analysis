@@ -18,3 +18,16 @@ Original records: 23,486; columns: 11. Model input: review body only.
 See [dataset dictionary](docs/data_dictionary.md) and [project plan](docs/project_plan.md).
 Raw review text and trained artifacts remain local.
 <!-- /project5-day1 -->
+
+<!-- project5-day2 -->
+## Day 2 – Text Cleaning and Preprocessing
+- Preserved the raw dataset and verified its Day 1 fingerprint.
+- Created shared deterministic text normalization.
+- Retained 22,634 unique, consistent labeled reviews from 23,486 source rows.
+- Fixed stratified train/validation/test partitions: 15,843 / 3,395 / 3,396.
+- Verified no shared review IDs or exact normalized text hashes between partitions.
+- Exported 18 aggregate reports, six charts and local Parquet artifacts.
+- Next: training-only EDA. No vectorizer or model trained.
+
+[Text preprocessing guide](docs/text_preprocessing.md)
+<!-- /project5-day2 -->

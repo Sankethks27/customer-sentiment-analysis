@@ -1,0 +1,61 @@
+{
+    "cleaner_version": "1.0.0",
+    "module": "src/text_preprocessing.py",
+    "module_sha256": "0bdd5feef905cfa0b7c5744069e5717e062e5ea66c6e5f59fb016eb142a016bd",
+    "normalization": [
+        "Unicode NFKC",
+        "decode HTML entities",
+        "remove HTML tags",
+        "replace basic emails and URLs",
+        "normalize typographic quotes",
+        "casefold",
+        "normalize whitespace",
+        "exclude punctuation-only text"
+    ],
+    "keep": [
+        "negation",
+        "contractions",
+        "numbers",
+        "meaningful punctuation",
+        "emoji"
+    ],
+    "duplicate_policy": "Exclude all conflicting sentiment normalized text groups; retain lowest review_id for same-label duplicate groups",
+    "review_input": "review_text",
+    "target": "sentiment",
+    "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+    ],
+    "rating_mapping": {
+        "1": "negative",
+        "2": "negative",
+        "3": "neutral",
+        "4": "positive",
+        "5": "positive"
+    },
+    "metadata_columns": [
+        "review_id",
+        "text_sha256",
+        "rating",
+        "clothing_id",
+        "age",
+        "recommended_ind",
+        "positive_feedback_count",
+        "division_name",
+        "department_name",
+        "class_name",
+        "text_char_count",
+        "text_word_count",
+        "partition"
+    ],
+    "split": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15,
+        "seed": 42,
+        "stratified": true
+    },
+    "test_use": "reserved until Day 8",
+    "learned_preprocessing_fitted": false
+}

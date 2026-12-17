@@ -1,0 +1,7 @@
+status,count,percentage
+retained,22634,96.37230690624202
+missing_review,845,3.5978881035510515
+blank_review,0,0.0
+noninformative_after_cleaning,0,0.0
+conflicting_sentiment,0,0.0
+duplicate_same_sentiment,7,0.029804990206931788

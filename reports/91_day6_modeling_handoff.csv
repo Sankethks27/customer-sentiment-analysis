@@ -1,0 +1,14 @@
+item,value,purpose
+best_learned_experiment,multinomial_nb__bow_unigram_bigram,"Validation benchmark, not final model"
+best_learned_model,multinomial_nb,Classifier family to compare with advanced models
+best_representation,bow_unigram_bigram,Feature representation used by provisional baseline
+best_validation_macro_f1,0.6268162530417433,Primary comparison metric
+dummy_validation_macro_f1,0.29013475295291963,Majority-class reference
+best_classifier,models/baseline/multinomial_nb__bow_unigram_bigram.joblib,Local trained sparse-matrix classifier
+best_vectorizer,models/vectorizers/bow_unigram_bigram_vectorizer.joblib,Local fitted text vectorizer
+best_pipeline,models/baseline/best_baseline_pipeline.joblib,Local normalized-text baseline pipeline
+best_metadata,models/baseline/best_baseline_metadata.json,Local model details
+feature_handoff,reports/73_day5_feature_handoff.csv,Original four representation paths
+advanced_candidates,"LinearSVC, SGDClassifier; optional sparse-compatible alternatives",Day 6 experiments
+tuning_rule,Fresh vectorizer inside each training CV fold,Avoid leakage on Day 7
+test_policy,Reserved until Day 8,Never use test to select a model

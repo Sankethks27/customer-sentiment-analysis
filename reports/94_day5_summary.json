@@ -1,0 +1,924 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.5.0",
+    "day": 5,
+    "stage": "Baseline Classification Models",
+    "status": "Completed",
+    "generated_at": "2026-12-17T08:11:15.222391+00:00",
+    "scope": {
+        "fit_partition": "train",
+        "evaluation_partitions": [
+            "train",
+            "validation"
+        ],
+        "training_rows": 15843,
+        "validation_rows": 3395,
+        "test_loaded": false,
+        "test_reserved_until_day8": true,
+        "source_files": {
+            "train": {
+                "file": "data/processed/train.parquet",
+                "sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86"
+            },
+            "validation": {
+                "file": "data/processed/validation.parquet",
+                "sha256": "440033fb34f0ac6949fe86bab018fc851fe450fe897240e94150d68f2d787763"
+            }
+        }
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "label_mapping": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 2
+    },
+    "feature_summary": "reports/76_day4_summary.json",
+    "representations": {
+        "bow_unigram": {
+            "feature_count": 5652,
+            "ngram_range": [
+                1,
+                1
+            ],
+            "method": "count",
+            "train_shape": [
+                15843,
+                5652
+            ],
+            "validation_shape": [
+                3395,
+                5652
+            ],
+            "dtype": "int32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 99.12300190356984,
+                "validation": 98.8711796685342
+            },
+            "vectorizer": "models/vectorizers/bow_unigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_bow_unigram.npz",
+                "validation": "data/features/X_validation_bow_unigram.npz"
+            }
+        },
+        "bow_unigram_bigram": {
+            "feature_count": 20000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "method": "count",
+            "train_shape": [
+                15843,
+                20000
+            ],
+            "validation_shape": [
+                3395,
+                20000
+            ],
+            "dtype": "int32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 86.4477255289868,
+                "validation": 85.58509970226001
+            },
+            "vectorizer": "models/vectorizers/bow_unigram_bigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_bow_unigram_bigram.npz",
+                "validation": "data/features/X_validation_bow_unigram_bigram.npz"
+            }
+        },
+        "tfidf_unigram": {
+            "feature_count": 5652,
+            "ngram_range": [
+                1,
+                1
+            ],
+            "method": "tfidf",
+            "train_shape": [
+                15843,
+                5652
+            ],
+            "validation_shape": [
+                3395,
+                5652
+            ],
+            "dtype": "float32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 99.12300190356984,
+                "validation": 98.8711796685342
+            },
+            "vectorizer": "models/vectorizers/tfidf_unigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_tfidf_unigram.npz",
+                "validation": "data/features/X_validation_tfidf_unigram.npz"
+            }
+        },
+        "tfidf_unigram_bigram": {
+            "feature_count": 20000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "method": "tfidf",
+            "train_shape": [
+                15843,
+                20000
+            ],
+            "validation_shape": [
+                3395,
+                20000
+            ],
+            "dtype": "float32",
+            "zero_vectors": {
+                "train": 0,
+                "validation": 0
+            },
+            "retained_ngram_pct": {
+                "train": 86.4477255289868,
+                "validation": 85.58509970226001
+            },
+            "vectorizer": "models/vectorizers/tfidf_unigram_bigram_vectorizer.joblib",
+            "matrices": {
+                "train": "data/features/X_train_tfidf_unigram_bigram.npz",
+                "validation": "data/features/X_validation_tfidf_unigram_bigram.npz"
+            }
+        }
+    },
+    "experiment_count": 17,
+    "learned_experiment_count": 16,
+    "eligible_learned_count": 15,
+    "selection_metric": "validation_macro_f1",
+    "selection_rule": "highest macro-F1 among converged learned candidates; balanced accuracy, accuracy, experiment ID tie-break",
+    "dummy_baseline": {
+        "experiment": "dummy_majority",
+        "model": "dummy_majority",
+        "representation": "bow_unigram",
+        "feature_count": 5652,
+        "converged": true,
+        "train_metrics": {
+            "accuracy": 0.7706242504576154,
+            "balanced_accuracy": 0.3333333333333333,
+            "macro_precision": 0.25687475015253847,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.29015162317600646,
+            "weighted_f1": 0.6707936313872113
+        },
+        "validation_metrics": {
+            "accuracy": 0.7705449189985273,
+            "balanced_accuracy": 0.3333333333333333,
+            "macro_precision": 0.25684830633284245,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.29013475295291963,
+            "weighted_f1": 0.6706855791382956
+        },
+        "train_validation_macro_f1_gap": 1.687022308682895e-05,
+        "fit_seconds": 0.0012587999808602035
+    },
+    "best_baseline": {
+        "experiment": "multinomial_nb__bow_unigram_bigram",
+        "model": "multinomial_nb",
+        "representation": "bow_unigram_bigram",
+        "feature_count": 20000,
+        "converged": true,
+        "train_metrics": {
+            "accuracy": 0.8876475415009784,
+            "balanced_accuracy": 0.8674859831955556,
+            "macro_precision": 0.7826510650975526,
+            "macro_recall": 0.8674859831955556,
+            "macro_f1": 0.8168608758267603,
+            "weighted_f1": 0.8945885218819616
+        },
+        "validation_metrics": {
+            "accuracy": 0.8008836524300442,
+            "balanced_accuracy": 0.649216924904121,
+            "macro_precision": 0.6175649815551362,
+            "macro_recall": 0.649216924904121,
+            "macro_f1": 0.6268162530417433,
+            "weighted_f1": 0.8149573758351806
+        },
+        "train_validation_macro_f1_gap": 0.190044622785017,
+        "fit_seconds": 0.006343499990180135,
+        "beats_dummy_macro_f1": true,
+        "classifier": "models/baseline/multinomial_nb__bow_unigram_bigram.joblib",
+        "vectorizer": "models/vectorizers/bow_unigram_bigram_vectorizer.joblib",
+        "pipeline": "models/baseline/best_baseline_pipeline.joblib",
+        "metadata": "models/baseline/best_baseline_metadata.json",
+        "validation_confusion_matrix": [
+            [
+                184,
+                145,
+                27
+            ],
+            [
+                103,
+                233,
+                87
+            ],
+            [
+                59,
+                255,
+                2302
+            ]
+        ],
+        "validation_per_class": [
+            {
+                "sentiment": "negative",
+                "encoded_label": 0,
+                "precision": 0.5317919075144508,
+                "recall": 0.5168539325842697,
+                "f1": 0.5242165242165242,
+                "support": 356
+            },
+            {
+                "sentiment": "neutral",
+                "encoded_label": 1,
+                "precision": 0.36808846761453395,
+                "recall": 0.5508274231678487,
+                "f1": 0.4412878787878788,
+                "support": 423
+            },
+            {
+                "sentiment": "positive",
+                "encoded_label": 2,
+                "precision": 0.9528145695364238,
+                "recall": 0.8799694189602446,
+                "f1": 0.9149443561208267,
+                "support": 2616
+            }
+        ]
+    },
+    "leaderboard": [
+        {
+            "experiment": "multinomial_nb__bow_unigram_bigram",
+            "model": "multinomial_nb",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8876475415009784,
+                "balanced_accuracy": 0.8674859831955556,
+                "macro_precision": 0.7826510650975526,
+                "macro_recall": 0.8674859831955556,
+                "macro_f1": 0.8168608758267603,
+                "weighted_f1": 0.8945885218819616
+            },
+            "validation_metrics": {
+                "accuracy": 0.8008836524300442,
+                "balanced_accuracy": 0.649216924904121,
+                "macro_precision": 0.6175649815551362,
+                "macro_recall": 0.649216924904121,
+                "macro_f1": 0.6268162530417433,
+                "weighted_f1": 0.8149573758351806
+            },
+            "train_validation_macro_f1_gap": 0.190044622785017,
+            "fit_seconds": 0.006343499990180135
+        },
+        {
+            "experiment": "complement_nb__tfidf_unigram_bigram",
+            "model": "complement_nb",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9005870100359781,
+                "balanced_accuracy": 0.8100653202100743,
+                "macro_precision": 0.8132798596145999,
+                "macro_recall": 0.8100653202100743,
+                "macro_f1": 0.810942368588722,
+                "weighted_f1": 0.8995807462856031
+            },
+            "validation_metrics": {
+                "accuracy": 0.830338733431517,
+                "balanced_accuracy": 0.615865257730979,
+                "macro_precision": 0.6375051112808442,
+                "macro_recall": 0.615865257730979,
+                "macro_f1": 0.6257832971654641,
+                "weighted_f1": 0.8248506602961493
+            },
+            "train_validation_macro_f1_gap": 0.18515907142325794,
+            "fit_seconds": 0.01268109999364242
+        },
+        {
+            "experiment": "logistic_regression_balanced__tfidf_unigram_bigram",
+            "model": "logistic_regression_balanced",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9268446632582213,
+                "balanced_accuracy": 0.952657676600674,
+                "macro_precision": 0.8458701371295034,
+                "macro_recall": 0.952657676600674,
+                "macro_f1": 0.8900644110774416,
+                "weighted_f1": 0.9305723306209531
+            },
+            "validation_metrics": {
+                "accuracy": 0.7988217967599411,
+                "balanced_accuracy": 0.6490800811075426,
+                "macro_precision": 0.6092567191894797,
+                "macro_recall": 0.6490800811075426,
+                "macro_f1": 0.6243910198701427,
+                "weighted_f1": 0.8125054046397271
+            },
+            "train_validation_macro_f1_gap": 0.26567339120729894,
+            "fit_seconds": 1.0863062999560498
+        },
+        {
+            "experiment": "complement_nb__bow_unigram_bigram",
+            "model": "complement_nb",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8851858865113931,
+                "balanced_accuracy": 0.8506419571491092,
+                "macro_precision": 0.7683336768803587,
+                "macro_recall": 0.8506419571491092,
+                "macro_f1": 0.8033761806520036,
+                "weighted_f1": 0.8910520478373092
+            },
+            "validation_metrics": {
+                "accuracy": 0.8,
+                "balanced_accuracy": 0.6423905243535047,
+                "macro_precision": 0.6010029465234302,
+                "macro_recall": 0.6423905243535047,
+                "macro_f1": 0.6177816420629716,
+                "weighted_f1": 0.8126329474135697
+            },
+            "train_validation_macro_f1_gap": 0.18559453858903197,
+            "fit_seconds": 0.006238700007088482
+        },
+        {
+            "experiment": "logistic_regression_balanced__bow_unigram_bigram",
+            "model": "logistic_regression_balanced",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9988638515432683,
+                "balanced_accuracy": 0.9995085592595626,
+                "macro_precision": 0.9967532706334921,
+                "macro_recall": 0.9995085592595626,
+                "macro_f1": 0.99812669661484,
+                "weighted_f1": 0.9988648614355902
+            },
+            "validation_metrics": {
+                "accuracy": 0.8117820324005891,
+                "balanced_accuracy": 0.6192298260137284,
+                "macro_precision": 0.6105264042960113,
+                "macro_recall": 0.6192298260137284,
+                "macro_f1": 0.6147388404410921,
+                "weighted_f1": 0.8136647165242709
+            },
+            "train_validation_macro_f1_gap": 0.38338785617374793,
+            "fit_seconds": 4.014496900024824
+        },
+        {
+            "experiment": "complement_nb__bow_unigram",
+            "model": "complement_nb",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8466830776999306,
+                "balanced_accuracy": 0.769277806577248,
+                "macro_precision": 0.6979033660319193,
+                "macro_recall": 0.769277806577248,
+                "macro_f1": 0.7278004955216612,
+                "weighted_f1": 0.8550620262493094
+            },
+            "validation_metrics": {
+                "accuracy": 0.790279823269514,
+                "balanced_accuracy": 0.6317279282541692,
+                "macro_precision": 0.5879214669400324,
+                "macro_recall": 0.6317279282541692,
+                "macro_f1": 0.6054770094480424,
+                "weighted_f1": 0.8040816180203463
+            },
+            "train_validation_macro_f1_gap": 0.12232348607361876,
+            "fit_seconds": 0.0037853000103496015
+        },
+        {
+            "experiment": "logistic_regression__bow_unigram_bigram",
+            "model": "logistic_regression",
+            "representation": "bow_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9995581644890488,
+                "balanced_accuracy": 0.9988191632928475,
+                "macro_precision": 0.9996353426334202,
+                "macro_recall": 0.9988191632928475,
+                "macro_f1": 0.9992261549276212,
+                "weighted_f1": 0.9995578285252626
+            },
+            "validation_metrics": {
+                "accuracy": 0.8200294550810014,
+                "balanced_accuracy": 0.5897268639654268,
+                "macro_precision": 0.6241498391523258,
+                "macro_recall": 0.5897268639654268,
+                "macro_f1": 0.6048858524164534,
+                "weighted_f1": 0.8117695924932788
+            },
+            "train_validation_macro_f1_gap": 0.3943403025111678,
+            "fit_seconds": 3.4106361999874935
+        },
+        {
+            "experiment": "logistic_regression_balanced__tfidf_unigram",
+            "model": "logistic_regression_balanced",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8679543015842959,
+                "balanced_accuracy": 0.8647862943859569,
+                "macro_precision": 0.7469910108808037,
+                "macro_recall": 0.8647862943859569,
+                "macro_f1": 0.7919409586134428,
+                "weighted_f1": 0.8776735846045731
+            },
+            "validation_metrics": {
+                "accuracy": 0.7734904270986745,
+                "balanced_accuracy": 0.6386341687374483,
+                "macro_precision": 0.5828190081135391,
+                "macro_recall": 0.6386341687374483,
+                "macro_f1": 0.6014036445696375,
+                "weighted_f1": 0.7947488573427888
+            },
+            "train_validation_macro_f1_gap": 0.19053731404380536,
+            "fit_seconds": 0.5284711999702267
+        },
+        {
+            "experiment": "multinomial_nb__bow_unigram",
+            "model": "multinomial_nb",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8589913526478571,
+                "balanced_accuracy": 0.7581356167216878,
+                "macro_precision": 0.7314952940869196,
+                "macro_recall": 0.7581356167216878,
+                "macro_f1": 0.7420823905142199,
+                "weighted_f1": 0.8640185923215841
+            },
+            "validation_metrics": {
+                "accuracy": 0.7985272459499264,
+                "balanced_accuracy": 0.606768237113979,
+                "macro_precision": 0.5989239668484951,
+                "macro_recall": 0.606768237113979,
+                "macro_f1": 0.5995517412311627,
+                "weighted_f1": 0.806636875357212
+            },
+            "train_validation_macro_f1_gap": 0.14253064928305714,
+            "fit_seconds": 0.005983999988529831
+        },
+        {
+            "experiment": "logistic_regression_balanced__bow_unigram",
+            "model": "logistic_regression_balanced",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": false,
+            "train_metrics": {
+                "accuracy": 0.9349239411727577,
+                "balanced_accuracy": 0.9551542325334803,
+                "macro_precision": 0.856264702890072,
+                "macro_recall": 0.9551542325334803,
+                "macro_f1": 0.8986174974260553,
+                "weighted_f1": 0.9376550462957571
+            },
+            "validation_metrics": {
+                "accuracy": 0.7832106038291605,
+                "balanced_accuracy": 0.6144060847228101,
+                "macro_precision": 0.5781325843746971,
+                "macro_recall": 0.6144060847228101,
+                "macro_f1": 0.592510247213981,
+                "weighted_f1": 0.7965512852330808
+            },
+            "train_validation_macro_f1_gap": 0.3061072502120743,
+            "fit_seconds": 3.8510626000352204
+        },
+        {
+            "experiment": "complement_nb__tfidf_unigram",
+            "model": "complement_nb",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.861579246354857,
+                "balanced_accuracy": 0.7410472588486455,
+                "macro_precision": 0.7275323639920265,
+                "macro_recall": 0.7410472588486455,
+                "macro_f1": 0.7322495495599792,
+                "weighted_f1": 0.8615744462216143
+            },
+            "validation_metrics": {
+                "accuracy": 0.8017673048600884,
+                "balanced_accuracy": 0.5992451993892403,
+                "macro_precision": 0.5868192184964339,
+                "macro_recall": 0.5992451993892403,
+                "macro_f1": 0.5923769211463729,
+                "weighted_f1": 0.8039016073968303
+            },
+            "train_validation_macro_f1_gap": 0.13987262841360637,
+            "fit_seconds": 0.004087399982381612
+        },
+        {
+            "experiment": "logistic_regression__bow_unigram",
+            "model": "logistic_regression",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9508931389257085,
+                "balanced_accuracy": 0.8826235694145445,
+                "macro_precision": 0.926960480638282,
+                "macro_recall": 0.8826235694145445,
+                "macro_f1": 0.9030325024152325,
+                "weighted_f1": 0.9495174471856855
+            },
+            "validation_metrics": {
+                "accuracy": 0.8111929307805597,
+                "balanced_accuracy": 0.5773028545634243,
+                "macro_precision": 0.6106015466186568,
+                "macro_recall": 0.5773028545634243,
+                "macro_f1": 0.591904318887761,
+                "weighted_f1": 0.8036858273253686
+            },
+            "train_validation_macro_f1_gap": 0.3111281835274715,
+            "fit_seconds": 3.199640200007707
+        },
+        {
+            "experiment": "logistic_regression__tfidf_unigram",
+            "model": "logistic_regression",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.8746449536072713,
+                "balanced_accuracy": 0.6734109330111248,
+                "macro_precision": 0.8087213512228392,
+                "macro_recall": 0.6734109330111248,
+                "macro_f1": 0.7228356979775322,
+                "weighted_f1": 0.8612871209998836
+            },
+            "validation_metrics": {
+                "accuracy": 0.8229749631811487,
+                "balanced_accuracy": 0.5433971004914557,
+                "macro_precision": 0.6420971419516832,
+                "macro_recall": 0.5433971004914557,
+                "macro_f1": 0.5766745271076746,
+                "weighted_f1": 0.8001821640319717
+            },
+            "train_validation_macro_f1_gap": 0.14616117086985758,
+            "fit_seconds": 0.42186930001480505
+        },
+        {
+            "experiment": "logistic_regression__tfidf_unigram_bigram",
+            "model": "logistic_regression",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.9018493972101244,
+                "balanced_accuracy": 0.7360102054799876,
+                "macro_precision": 0.8904599624152333,
+                "macro_recall": 0.7360102054799876,
+                "macro_f1": 0.7942652070077819,
+                "weighted_f1": 0.8927349472190179
+            },
+            "validation_metrics": {
+                "accuracy": 0.8215022091310751,
+                "balanced_accuracy": 0.5322577494184063,
+                "macro_precision": 0.6471626200698394,
+                "macro_recall": 0.5322577494184063,
+                "macro_f1": 0.5682499676982263,
+                "weighted_f1": 0.7952896237867912
+            },
+            "train_validation_macro_f1_gap": 0.22601523930955558,
+            "fit_seconds": 0.6711685000336729
+        },
+        {
+            "experiment": "multinomial_nb__tfidf_unigram_bigram",
+            "model": "multinomial_nb",
+            "representation": "tfidf_unigram_bigram",
+            "feature_count": 20000,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.7925266679290538,
+                "balanced_accuracy": 0.399774262081038,
+                "macro_precision": 0.8406400362563415,
+                "macro_recall": 0.399774262081038,
+                "macro_f1": 0.41356693276959816,
+                "weighted_f1": 0.7204787304889169
+            },
+            "validation_metrics": {
+                "accuracy": 0.7758468335787924,
+                "balanced_accuracy": 0.3507669304318915,
+                "macro_precision": 0.5893862367637347,
+                "macro_recall": 0.3507669304318915,
+                "macro_f1": 0.32552735688117224,
+                "weighted_f1": 0.6860697491745757
+            },
+            "train_validation_macro_f1_gap": 0.08803957588842592,
+            "fit_seconds": 0.011292600014712662
+        },
+        {
+            "experiment": "multinomial_nb__tfidf_unigram",
+            "model": "multinomial_nb",
+            "representation": "tfidf_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.7821119737423468,
+                "balanced_accuracy": 0.3694454013007979,
+                "macro_precision": 0.814646284418992,
+                "macro_recall": 0.3694454013007979,
+                "macro_f1": 0.3594351380335976,
+                "weighted_f1": 0.6977459803832308
+            },
+            "validation_metrics": {
+                "accuracy": 0.7755522827687776,
+                "balanced_accuracy": 0.3489543212827937,
+                "macro_precision": 0.685974549914837,
+                "macro_recall": 0.3489543212827937,
+                "macro_f1": 0.3211254505849456,
+                "weighted_f1": 0.6827475028248986
+            },
+            "train_validation_macro_f1_gap": 0.038309687448651986,
+            "fit_seconds": 0.006388199981302023
+        },
+        {
+            "experiment": "dummy_majority",
+            "model": "dummy_majority",
+            "representation": "bow_unigram",
+            "feature_count": 5652,
+            "converged": true,
+            "train_metrics": {
+                "accuracy": 0.7706242504576154,
+                "balanced_accuracy": 0.3333333333333333,
+                "macro_precision": 0.25687475015253847,
+                "macro_recall": 0.3333333333333333,
+                "macro_f1": 0.29015162317600646,
+                "weighted_f1": 0.6707936313872113
+            },
+            "validation_metrics": {
+                "accuracy": 0.7705449189985273,
+                "balanced_accuracy": 0.3333333333333333,
+                "macro_precision": 0.25684830633284245,
+                "macro_recall": 0.3333333333333333,
+                "macro_f1": 0.29013475295291963,
+                "weighted_f1": 0.6706855791382956
+            },
+            "train_validation_macro_f1_gap": 1.687022308682895e-05,
+            "fit_seconds": 0.0012587999808602035
+        }
+    ],
+    "validation": {
+        "total_checks": 378,
+        "passed_checks": 378,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 18,
+        "charts_generated": 8,
+        "local_files": [
+            {
+                "file": "models/baseline/dummy_majority.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "dummy_majority",
+                "size_bytes": 440,
+                "sha256": "5e35583fd5c5b055699e3c52a39a1cc0fae0e6d06bf0642df1627d2fc097d030"
+            },
+            {
+                "file": "models/baseline/multinomial_nb__bow_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "multinomial_nb__bow_unigram",
+                "size_bytes": 49893,
+                "sha256": "01263dd0e11c434302067ab3fac48c84b994e52f78c7e907e7e06af9dffcc24a"
+            },
+            {
+                "file": "models/baseline/complement_nb__bow_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "complement_nb__bow_unigram",
+                "size_bytes": 65377,
+                "sha256": "e2939313ae63738cda8fb7159f83002e5d65e1679af89ff7a2f1da89017236c8"
+            },
+            {
+                "file": "models/baseline/logistic_regression__bow_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression__bow_unigram",
+                "size_bytes": 130483,
+                "sha256": "c3e3c32864fd0b3720d41ad66bcb7fa389f2a009ccdeeeb26493e5da316ba0e9"
+            },
+            {
+                "file": "models/baseline/logistic_regression_balanced__bow_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression_balanced__bow_unigram",
+                "size_bytes": 130509,
+                "sha256": "73733ae24b6189a5693790883593c690f379fcfbc0229f106f359ec797a67ec8"
+            },
+            {
+                "file": "models/baseline/multinomial_nb__bow_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "multinomial_nb__bow_unigram_bigram",
+                "size_bytes": 155281,
+                "sha256": "4ba0c7a46773e60fe1f80c31e2e683a29aefaa3cc83854c8ba4472945b0ab451"
+            },
+            {
+                "file": "models/baseline/complement_nb__bow_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "complement_nb__bow_unigram_bigram",
+                "size_bytes": 203226,
+                "sha256": "6187c240bafb522a0623bd6c0c2b1bddbd2fd973c72bec66722a96b1e61381a8"
+            },
+            {
+                "file": "models/baseline/logistic_regression__bow_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression__bow_unigram_bigram",
+                "size_bytes": 459409,
+                "sha256": "81441d2135a1f9a6382454f059975dc915f38998da3b013a17a500623ad1908c"
+            },
+            {
+                "file": "models/baseline/logistic_regression_balanced__bow_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression_balanced__bow_unigram_bigram",
+                "size_bytes": 459503,
+                "sha256": "d6fe8b7fe1d6abe4e692d48ed84b773ecff8bfb8107f0c3edddfba421477f875"
+            },
+            {
+                "file": "models/baseline/multinomial_nb__tfidf_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "multinomial_nb__tfidf_unigram",
+                "size_bytes": 164611,
+                "sha256": "84400cd71d2132c7d17f94184d830ab986d0ad5d82a4e34ee88904da887c28a9"
+            },
+            {
+                "file": "models/baseline/complement_nb__tfidf_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "complement_nb__tfidf_unigram",
+                "size_bytes": 209556,
+                "sha256": "309692ad6581b57443024f8fef6e8a405ba3bf9425d9cfe10cf62c5bbddc167c"
+            },
+            {
+                "file": "models/baseline/logistic_regression__tfidf_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression__tfidf_unigram",
+                "size_bytes": 63948,
+                "sha256": "2a0b4f6e13cbf3c952a549d72634542c7d6569297e8b04a10f1287a070d46139"
+            },
+            {
+                "file": "models/baseline/logistic_regression_balanced__tfidf_unigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression_balanced__tfidf_unigram",
+                "size_bytes": 63977,
+                "sha256": "11c82c5cc652ee31ae98d15fb1e41c2e5000cd0a9185292f60fc0819401be216"
+            },
+            {
+                "file": "models/baseline/multinomial_nb__tfidf_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "multinomial_nb__tfidf_unigram_bigram",
+                "size_bytes": 609631,
+                "sha256": "0e0a13d8f51d5837649300539b6010a31ac89c8dd90bd946162bb721fa34bf92"
+            },
+            {
+                "file": "models/baseline/complement_nb__tfidf_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "complement_nb__tfidf_unigram_bigram",
+                "size_bytes": 755183,
+                "sha256": "78ea8ae557b500743b09bb0ce7578cc04bc077796740f07bc4562c1972e230e9"
+            },
+            {
+                "file": "models/baseline/logistic_regression__tfidf_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression__tfidf_unigram_bigram",
+                "size_bytes": 223841,
+                "sha256": "36b3fec308619227dec232797f925961cd4e205411b162ea7c77c39048f280c0"
+            },
+            {
+                "file": "models/baseline/logistic_regression_balanced__tfidf_unigram_bigram.joblib",
+                "kind": "baseline_classifier",
+                "experiment": "logistic_regression_balanced__tfidf_unigram_bigram",
+                "size_bytes": 223703,
+                "sha256": "c2c62903a9098b619fa34bce942dba95c4ca4aaf44d7311c1d8d5cff4d39ecb8"
+            },
+            {
+                "file": "models/baseline/best_baseline_pipeline.joblib",
+                "kind": "best_baseline_normalized_text_pipeline",
+                "experiment": "multinomial_nb__bow_unigram_bigram",
+                "size_bytes": 339324,
+                "sha256": "dbdd5a8d067f79ff4ee048c98518b55c4af95066acf709c8a4f0b3df416da009"
+            },
+            {
+                "file": "models/baseline/best_baseline_metadata.json",
+                "kind": "best_baseline_metadata",
+                "experiment": "multinomial_nb__bow_unigram_bigram",
+                "size_bytes": 1088,
+                "sha256": "c215029e681f67b25d60a44ca133f37a53e44e98b0de0ecf0ef5819e4f9b2506"
+            }
+        ],
+        "documentation": "docs/day5_baseline_models.md",
+        "modeling_handoff": "reports/91_day6_modeling_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0"
+    },
+    "python_version": "3.14.3",
+    "model_trained": true,
+    "final_model_selected": false,
+    "next_stage": "Day 6 \u2013 Advanced Machine Learning Models"
+}

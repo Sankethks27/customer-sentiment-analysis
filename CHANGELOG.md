@@ -27,3 +27,9 @@
 - Added four sparse representations, fixed label encoding, vocabulary coverage and persistence checks.
 - Prepared training/validation artifacts; no test access or model training.
 <!-- /project5-day4 -->
+
+<!-- project5-day5 -->
+## Day 5 – Baseline Classification Models (v0.5.0)
+- Compared Naive Bayes and Logistic Regression across four text feature representations, with a majority benchmark.
+- Exported validation metrics, comparison charts, artifact inventory and provisional baseline models.
+<!-- /project5-day5 -->

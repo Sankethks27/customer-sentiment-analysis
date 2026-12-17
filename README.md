@@ -49,3 +49,12 @@ Raw review text and trained artifacts remain local.
 - Generated 18 reports, 6 charts and local reusable artifacts.
 - [Feature engineering documentation](docs/day4_feature_engineering.md)
 <!-- /project5-day4 -->
+
+<!-- project5-day5 -->
+## Day 5 – Baseline Classification Models
+- Compared 17 experiments (16 learned baselines and one dummy benchmark) on the fixed validation split.
+- Best eligible learned baseline: `multinomial_nb__bow_unigram_bigram`; validation macro-F1 0.6268, accuracy 0.8009.
+- Majority benchmark validation macro-F1: 0.2901; beats dummy: True.
+- Test set remains reserved.
+- [Baseline modeling results](docs/day5_baseline_models.md)
+<!-- /project5-day5 -->

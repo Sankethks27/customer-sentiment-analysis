@@ -1,0 +1,4 @@
+experiment,partition,sentiment,encoded_label,precision,recall,f1,support
+multinomial_nb__bow_unigram_bigram,validation,negative,0,0.5317919075144508,0.5168539325842697,0.5242165242165242,356
+multinomial_nb__bow_unigram_bigram,validation,neutral,1,0.36808846761453395,0.5508274231678487,0.4412878787878788,423
+multinomial_nb__bow_unigram_bigram,validation,positive,2,0.9528145695364238,0.8799694189602446,0.9149443561208267,2616

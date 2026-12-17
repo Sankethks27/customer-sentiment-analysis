@@ -1,0 +1,7 @@
+limitation,scope
+"Rating-derived proxy labels, not independently annotated emotions",model and deployment
+Historical women's apparel reviews; domain and temporal shift,model and deployment
+Neutral and mixed sentiment can be hard to distinguish,model and deployment
+Model decision scores are not calibrated probabilities,model and deployment
+No formal fairness or external-market evaluation,model and deployment
+Rare vocabulary terms may contain personal information; review before public distribution,model and deployment

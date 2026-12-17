@@ -1,0 +1,4 @@
+actual_sentiment,support,correct,incorrect,error_pct
+negative,355,210,145,40.84507042253521
+neutral,424,163,261,61.556603773584904
+positive,2617,2427,190,7.260221627818113

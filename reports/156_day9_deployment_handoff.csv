@@ -1,0 +1,12 @@
+item,value
+model_file,models/final/final_sentiment_pipeline.joblib
+model_sha256,bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b
+metadata,reports/155_final_deployment_metadata.json
+inference_module,src/sentiment_inference.py
+normalizer,src/text_preprocessing.py
+predict_api,"load_sentiment_model(path, expected_sha256); predict_sentiment(model, raw_text, top_n=10)"
+score_type,uncalibrated decision score — not confidence
+test_macro_f1,0.632964749081656
+test_accuracy,0.8244994110718492
+cloud_status,Not deployed; Day 9
+publish_policy,"Review vocabulary for identifying information; keep raw data, audit, other model files ignored"

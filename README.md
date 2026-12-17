@@ -75,3 +75,11 @@ Raw review text and trained artifacts remain local.
 - Independent test remains untouched.
 - [Hyperparameter tuning results](docs/day7_hyperparameter_tuning.md)
 <!-- /project5-day7 -->
+
+<!-- project5-day8 -->
+## Day 8 – Final Model Evaluation
+- Locked model: `sgd_hinge_balanced__tfidf_unigram_bigram`.
+- Independent test (3,396 reviews): accuracy 0.8245, macro-F1 0.6330, balanced accuracy 0.6345.
+- Deployment artifact is byte-identical to evaluated train-only model; no post-test refit. Decision scores are not probabilities.
+- [Final evaluation](docs/day8_final_evaluation.md) | [Model card](docs/model_card.md)
+<!-- /project5-day8 -->

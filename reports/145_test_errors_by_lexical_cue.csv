@@ -1,0 +1,7 @@
+cue,present,rows,incorrect,error_pct,reportable_rate
+negation,False,1495,191,12.775919732441471,True
+negation,True,1901,405,21.304576538663863,True
+exclamation,False,2150,479,22.27906976744186,True
+exclamation,True,1246,117,9.390048154093098,True
+question_mark,False,3315,582,17.556561085972852,True
+question_mark,True,81,14,17.28395061728395,True

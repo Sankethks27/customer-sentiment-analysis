@@ -1,0 +1,4 @@
+example,invented_review,predicted_sentiment,active_features,negative_decision_score,neutral_decision_score,positive_decision_score,score_type,intercept
+1,"I love this beautiful dress, it fits perfectly!",positive,15,-3.3386361598968506,-3.209362268447876,3.26471209526062,uncalibrated_decision_score,0.2655385136604309
+2,The dress is okay but a little large.,positive,15,-1.3710391521453857,-0.2940608263015747,0.5096271634101868,uncalibrated_decision_score,0.2655385136604309
+3,"Not comfortable, poor fabric and disappointing quality.",negative,9,0.9975824952125549,-0.8480230569839478,-1.237779140472412,uncalibrated_decision_score,-0.5331769585609436

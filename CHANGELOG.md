@@ -45,3 +45,9 @@
 - Performed training-only stratified pipeline grid search and external validation comparison.
 - Locked evaluation candidate and prepared Day 8 independent test handoff.
 <!-- /project5-day7 -->
+
+<!-- project5-day8 -->
+## Day 8 – Final Evaluation and Explainability (v0.8.0)
+- Evaluated locked model on independent test and analyzed aggregate errors and linear coefficients.
+- Copied exact evaluated deployment artifact, added inference helper, model card and metadata.
+<!-- /project5-day8 -->

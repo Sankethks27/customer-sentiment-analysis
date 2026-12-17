@@ -1,0 +1,268 @@
+{
+    "project": "Customer Sentiment Analysis",
+    "project_version": "0.8.0",
+    "day": 8,
+    "stage": "Final Model Evaluation and Explainability",
+    "status": "Completed",
+    "generated_at": "2026-12-17T09:18:33.231008+00:00",
+    "scope": {
+        "fit_partition": "train",
+        "training_rows": 15843,
+        "validation_rows": 3395,
+        "test_rows": 3396,
+        "test_loaded": true,
+        "test_evaluated": true,
+        "selection_locked_before_test": true,
+        "post_test_refit": false,
+        "source_files": {
+            "train": {
+                "file": "data/processed/train.parquet",
+                "sha256": "3dad829659130245adde462a990c28e908ec0ea1466684779b0817e4d4f3bd86"
+            },
+            "validation": {
+                "file": "data/processed/validation.parquet",
+                "sha256": "440033fb34f0ac6949fe86bab018fc851fe450fe897240e94150d68f2d787763"
+            },
+            "test": {
+                "file": "data/processed/test.parquet",
+                "sha256": "ff05e7cc5a76c46ef63ac386fd2a073b2d2f9668c5bb3ee981ff7ddd27dc1d86"
+            }
+        }
+    },
+    "schema": {
+        "feature_columns": [
+            "review_text"
+        ],
+        "target_column": "sentiment",
+        "label_order": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "metadata_columns": [
+            "review_id",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ],
+        "processed_columns": [
+            "review_id",
+            "review_text",
+            "sentiment",
+            "text_sha256",
+            "rating",
+            "clothing_id",
+            "age",
+            "recommended_ind",
+            "positive_feedback_count",
+            "division_name",
+            "department_name",
+            "class_name",
+            "text_char_count",
+            "text_word_count",
+            "partition"
+        ]
+    },
+    "modeling_plan": {
+        "task": "three-class text classification",
+        "text_column": "Review Text",
+        "label_source": "Rating",
+        "rating_mapping": {
+            "1": "negative",
+            "2": "negative",
+            "3": "neutral",
+            "4": "positive",
+            "5": "positive"
+        },
+        "class_labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "rating_is_predictor": false,
+        "recommended_ind_is_predictor": false,
+        "title_is_predictor": false,
+        "split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "test": 0.15,
+            "random_state": 42,
+            "stratified": true,
+            "duplicates_resolved_before_split": true,
+            "test_reserved_until_day8": true
+        },
+        "selection_metric": "macro_f1",
+        "secondary_metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "class_precision_recall_f1"
+        ],
+        "preprocessing": "deterministic text normalization; fit vectorizers and learned preprocessing on training only",
+        "limitations": "rating-derived proxy labels, apparel domain, no time or customer identifiers for temporal/customer split"
+    },
+    "label_mapping": {
+        "negative": 0,
+        "neutral": 1,
+        "positive": 2
+    },
+    "final_model": {
+        "selected_candidate": "day6_reference",
+        "source_experiment": "sgd_hinge_balanced__tfidf_unigram_bigram",
+        "model_family": "SGDClassifier",
+        "vectorizer_type": "TfidfVectorizer",
+        "ngram_range": [
+            1,
+            2
+        ],
+        "feature_count": 20000,
+        "model_version": "1.0.0",
+        "pipeline": "models/final/final_sentiment_pipeline.joblib",
+        "pipeline_sha256": "bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b",
+        "identical_to_evaluated_artifact": true,
+        "metadata": "reports/155_final_deployment_metadata.json",
+        "inference_module": "src/sentiment_inference.py",
+        "normalizer": "src/text_preprocessing.py",
+        "score_type": "uncalibrated_decision_score",
+        "probability_calibrated": false
+    },
+    "performance": {
+        "train": {
+            "accuracy": 0.9462854257400745,
+            "balanced_accuracy": 0.9217904766862154,
+            "macro_precision": 0.8863219860481424,
+            "macro_recall": 0.9217904766862154,
+            "macro_f1": 0.9031977325136094,
+            "weighted_f1": 0.9471221237546759
+        },
+        "validation": {
+            "accuracy": 0.8241531664212076,
+            "balanced_accuracy": 0.6357443551146986,
+            "macro_precision": 0.6285297793056103,
+            "macro_recall": 0.6357443551146986,
+            "macro_f1": 0.6320444048995558,
+            "weighted_f1": 0.8255210492152473
+        },
+        "test": {
+            "accuracy": 0.8244994110718492,
+            "balanced_accuracy": 0.6344603472535392,
+            "macro_precision": 0.6321451890218805,
+            "macro_recall": 0.6344603472535392,
+            "macro_f1": 0.632964749081656,
+            "weighted_f1": 0.823256489136952
+        },
+        "majority_reference_test": {
+            "accuracy": 0.7706124852767963,
+            "balanced_accuracy": 0.3333333333333333,
+            "macro_precision": 0.2568708284255988,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.29014912134819004,
+            "weighted_f1": 0.6707776065090224
+        },
+        "test_confusion_matrix": [
+            [
+                210,
+                93,
+                52
+            ],
+            [
+                114,
+                163,
+                147
+            ],
+            [
+                52,
+                138,
+                2427
+            ]
+        ],
+        "test_per_class": [
+            {
+                "sentiment": "negative",
+                "encoded_label": 0,
+                "precision": 0.5585106382978723,
+                "recall": 0.5915492957746479,
+                "f1": 0.5745554035567716,
+                "support": 355
+            },
+            {
+                "sentiment": "neutral",
+                "encoded_label": 1,
+                "precision": 0.4137055837563452,
+                "recall": 0.38443396226415094,
+                "f1": 0.39853300733496333,
+                "support": 424
+            },
+            {
+                "sentiment": "positive",
+                "encoded_label": 2,
+                "precision": 0.9242193450114242,
+                "recall": 0.9273977837218189,
+                "f1": 0.9258058363532329,
+                "support": 2617
+            }
+        ]
+    },
+    "explainability": {
+        "method": "linear coefficients and additive per-feature contributions",
+        "min_global_training_document_support": 20,
+        "synthetic_examples": 3
+    },
+    "validation": {
+        "total_checks": 133,
+        "passed_checks": 133,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 26,
+        "charts_generated": 10,
+        "local_files": [
+            {
+                "file": "models/final/final_sentiment_pipeline.joblib",
+                "kind": "evaluated_deployment_pipeline",
+                "size_bytes": 881477,
+                "sha256": "bfac7274bdcd8945f66f4d8595f16b3e5c79530be63b03a033912c0639d86c8b"
+            },
+            {
+                "file": "models/final/final_sentiment_metadata.json",
+                "kind": "deployment_metadata",
+                "size_bytes": 5730,
+                "sha256": "0ac6fc35f84076a66888c54739655ff2bcb9527d165e9630863e89e686b11d4f"
+            },
+            {
+                "file": "data/evaluation/day8_test_predictions.npz",
+                "kind": "local_test_prediction_audit",
+                "size_bytes": 44939,
+                "sha256": "0d2166f66d31464a035b885dc4a81d491d6a88a28bfcac8137779337de63718e"
+            }
+        ],
+        "inference_module": "src/sentiment_inference.py",
+        "documentation": [
+            "docs/day8_final_evaluation.md",
+            "docs/model_card.md"
+        ],
+        "deployment_metadata": "reports/155_final_deployment_metadata.json",
+        "deployment_handoff": "reports/156_day9_deployment_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0"
+    },
+    "python_version": "3.14.3",
+    "final_model_selected": true,
+    "test_evaluated": true,
+    "deployment_artifact_ready": true,
+    "cloud_deployed": false,
+    "next_stage": "Day 9 \u2013 Streamlit Application and Cloud Deployment"
+}

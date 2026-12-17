@@ -1,0 +1,134 @@
+check,status
+Day 2 completed with all checks passing,Passed
+Day 7 completed with all checks passing,Passed
+Day 7 locked train-only candidate before test,Passed
+Day 2 and Day 7 preserved original test reservation,Passed
+Original text-only schema and labels,Passed
+Original environment Python,Passed
+Original numpy version,Passed
+Original pandas version,Passed
+Original scipy version,Passed
+Original scikit-learn version,Passed
+Original joblib version,Passed
+Selected model completed fitting,Passed
+Day 7 selected model matches expected pipeline path,Passed
+Locked artifact hash and size: models/tuned/selected_day7_pipeline.joblib,Passed
+Locked artifact hash and size: models/tuned/selected_day7_metadata.json,Passed
+Locked pipeline SHA agrees with summary,Passed
+Metadata agrees with locked selection,Passed
+Frozen deterministic cleaner unchanged,Passed
+train: exactly one frozen artifact and expected path,Passed
+train: hash and file size unchanged,Passed
+train: Day 7 source agrees,Passed
+validation: exactly one frozen artifact and expected path,Passed
+validation: hash and file size unchanged,Passed
+validation: Day 7 source agrees,Passed
+test: exactly one frozen artifact and expected path,Passed
+test: hash and file size unchanged,Passed
+Expected fitted pipeline steps,Passed
+Model class order and feature dimension,Passed
+Actual locked classifier supports multiclass linear explanation,Passed
+Selected artifact model and vectorizer types,Passed
+train: frozen row count and schema,Passed
+train: correct exclusively assigned partition,Passed
+train: unique row IDs and text hashes,Passed
+train: normalized review text nonblank and hashes match,Passed
+train: rating-derived sentiment labels correct,Passed
+train: class counts equal Day 2,Passed
+validation: frozen row count and schema,Passed
+validation: correct exclusively assigned partition,Passed
+validation: unique row IDs and text hashes,Passed
+validation: normalized review text nonblank and hashes match,Passed
+validation: rating-derived sentiment labels correct,Passed
+validation: class counts equal Day 2,Passed
+test: frozen row count and schema,Passed
+test: correct exclusively assigned partition,Passed
+test: unique row IDs and text hashes,Passed
+test: normalized review text nonblank and hashes match,Passed
+test: rating-derived sentiment labels correct,Passed
+test: class counts equal Day 2,Passed
+train/validation: disjoint original IDs and normalized texts,Passed
+train/test: disjoint original IDs and normalized texts,Passed
+validation/test: disjoint original IDs and normalized texts,Passed
+train: sparse finite features aligned,Passed
+train: valid aligned predictions and decision scores,Passed
+train: decision argmax matches class prediction,Passed
+train: finite bounded classification metrics,Passed
+train: exact Day 7 metric replay,Passed
+validation: sparse finite features aligned,Passed
+validation: valid aligned predictions and decision scores,Passed
+validation: decision argmax matches class prediction,Passed
+validation: finite bounded classification metrics,Passed
+validation: exact Day 7 metric replay,Passed
+Pipeline predicts same as separate steps on training sample,Passed
+test: sparse finite features aligned,Passed
+test: valid aligned predictions and decision scores,Passed
+test: decision argmax matches class prediction,Passed
+test: finite bounded classification metrics,Passed
+Test per-class support and macro-F1 reconcile,Passed
+Test confusion matrix reconciles,Passed
+Normalized confusion matrix rows sum to one,Passed
+Class errors account for all incorrect predictions,Passed
+word_count_range: grouped totals correct,Passed
+department: grouped totals correct,Passed
+Each cue accounts for all test records,Passed
+Decision score gaps finite and nonnegative,Passed
+Coefficient and feature dimensions consistent,Passed
+Global reported terms meet training support threshold,Passed
+Model decision score additive identity,Passed
+Deployment artifact byte identity with evaluated pipeline,Passed
+Local test prediction audit round-trip,Passed
+Inference source created,Passed
+Loaded inference source from project,Passed
+Deployment reload reproduces selected validation predictions,Passed
+Example 1: raw input yields valid inferred class,Passed
+Example 1: additive score reconstruction,Passed
+Example 2: raw input yields valid inferred class,Passed
+Example 2: additive score reconstruction,Passed
+Example 3: raw input yields valid inferred class,Passed
+Example 3: additive score reconstruction,Passed
+Inference edge case empty,Passed
+Inference edge case whitespace,Passed
+Inference edge case html_only,Passed
+Inference edge case invalid_type,Passed
+Inference edge case too_long,Passed
+Inference edge case out_of_vocabulary,Passed
+Inference edge case valid_review,Passed
+Incorrect model SHA-256 rejected,Passed
+10 distinct charts generated,Passed
+All charts nonempty,Passed
+Deployment metadata exact public/local match,Passed
+Report saved: 135_day8_input_inventory.csv,Passed
+Report saved: 136_final_split_distribution.csv,Passed
+Report saved: 137_final_model_performance.csv,Passed
+Report saved: 138_final_test_per_class_metrics.csv,Passed
+Report saved: 139_final_test_confusion_matrix.csv,Passed
+Report saved: 140_final_test_normalized_confusion_matrix.csv,Passed
+Report saved: 141_test_prediction_distribution.csv,Passed
+Report saved: 142_test_errors_by_sentiment.csv,Passed
+Report saved: 143_test_errors_by_review_length.csv,Passed
+Report saved: 144_test_errors_by_department.csv,Passed
+Report saved: 145_test_errors_by_lexical_cue.csv,Passed
+Report saved: 146_test_decision_score_gap_summary.csv,Passed
+Report saved: 147_final_feature_coverage.csv,Passed
+Report saved: 148_global_positive_coefficients.csv,Passed
+Report saved: 149_global_negative_coefficients.csv,Passed
+Report saved: 150_invented_prediction_examples.csv,Passed
+Report saved: 151_local_feature_contributions.csv,Passed
+Report saved: 152_inference_edge_case_validation.csv,Passed
+Report saved: 153_final_model_artifact_inventory.csv,Passed
+Report saved: 154_deployment_environment_versions.csv,Passed
+Report saved: 156_day9_deployment_handoff.csv,Passed
+Report saved: 157_day8_chart_manifest.csv,Passed
+Report saved: 158_final_model_limitations.csv,Passed
+Reports contain no actual review text or row-level identifiers,Passed
+Public deployment metadata exists,Passed
+Locked Day 7 pipeline remains unchanged,Passed
+Deployment copied exact evaluated artifact,Passed
+All original source files unchanged,Passed
+Original cleaner unchanged,Passed
+Inference module hash matches metadata,Passed
+All new artifact hashes match,Passed
+All charts hashes match,Passed
+Test evaluation used one locked artifact without fit,Passed
+Test evaluation accounts for all original test rows,Passed

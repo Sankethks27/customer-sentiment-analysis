@@ -1,0 +1,4 @@
+partition,rows,features,zero_vectors,zero_pct,mean_active_features
+train,15843,20000,0,0.0,87.2493845862526
+validation,3395,20000,0,0.0,86.02268041237113
+test,3396,20000,0,0.0,85.98822143698469

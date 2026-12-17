@@ -1,0 +1,223 @@
+check,status
+Day 1 summary exists,Passed
+Day 1 completed,Passed
+Day 1 recorded validations all passed,Passed
+Day 2 summary exists,Passed
+Day 2 completed,Passed
+Day 2 recorded validations all passed,Passed
+Day 3 summary exists,Passed
+Day 3 completed,Passed
+Day 3 recorded validations all passed,Passed
+Day 4 summary exists,Passed
+Day 4 completed,Passed
+Day 4 recorded validations all passed,Passed
+Day 5 summary exists,Passed
+Day 5 completed,Passed
+Day 5 recorded validations all passed,Passed
+Day 6 summary exists,Passed
+Day 6 completed,Passed
+Day 6 recorded validations all passed,Passed
+Day 7 summary exists,Passed
+Day 7 completed,Passed
+Day 7 recorded validations all passed,Passed
+Day 8 summary exists,Passed
+Day 8 completed,Passed
+Day 8 recorded validations all passed,Passed
+Day 9 summary exists,Passed
+Day 9 completed,Passed
+Day 9 recorded validations all passed,Passed
+Dataset source and Day 2 raw fingerprint match,Passed
+Cleaning accounting reconciles,Passed
+No cross-split ID or normalized text hash overlap,Passed
+Review body is the sole predictor,Passed
+Rating-derived proxy labels and predictor exclusion,Passed
+Local source fingerprint unchanged: data/raw/womens_clothing_reviews.csv,Passed
+Local source fingerprint unchanged: data/processed/cleaned_reviews.parquet,Passed
+Local source fingerprint unchanged: data/processed/train.parquet,Passed
+Local source fingerprint unchanged: data/processed/validation.parquet,Passed
+Local source fingerprint unchanged: data/processed/test.parquet,Passed
+Local source fingerprint unchanged: data/processed/split_manifest.parquet,Passed
+Local source fingerprint unchanged: data/interim/review_cleaning_audit.parquet,Passed
+train class counts reconcile,Passed
+validation class counts reconcile,Passed
+test class counts reconcile,Passed
+EDA was restricted to training,Passed
+Day 4 training-only fitting and test held back,Passed
+Day 5 training-only fitting and test held back,Passed
+Day 6 training-only fitting and test held back,Passed
+Day 7 training-only fitting and test held back,Passed
+Day 7 selection locked before test,Passed
+"Day 8 test evaluated, no post-test refit",Passed
+train evaluation support agrees,Passed
+validation evaluation support agrees,Passed
+test evaluation support agrees,Passed
+Day 7 locked artifact equals Day 8 final artifact,Passed
+Final evaluation matches Day 7 validation,Passed
+Selection metric is validation macro-F1,Passed
+train metrics match Day 8 metadata,Passed
+validation metrics match Day 8 metadata,Passed
+test metrics match Day 8 metadata,Passed
+Day 9 independent test metrics match Day 8,Passed
+Majority benchmark agrees across evaluation records,Passed
+Confusion matrix matches metadata,Passed
+Confusion matrix counts equal held-out support,Passed
+All six independent test metrics recompute from confusion matrix,Passed
+negative per-class metrics reconcile,Passed
+neutral per-class metrics reconcile,Passed
+positive per-class metrics reconcile,Passed
+Per-class records agree with metadata,Passed
+Recorded Day 9 cloud deployment completed,Passed
+Approved route is valid,Passed
+App release metadata matches Day 9,Passed
+Expected release file allowlist and page names,Passed
+Cloud record fingerprints match app and evaluated model,Passed
+Uncalibrated signed decision scores only,Passed
+Release file integrity: app/app.py,Passed
+Release file integrity: app/assets/dashboard.json,Passed
+Release file integrity: app/requirements.txt,Passed
+Release file integrity: .streamlit/config.toml,Passed
+Release file integrity: src/text_preprocessing.py,Passed
+Release file integrity: src/sentiment_inference.py,Passed
+Release file integrity: models/final/final_sentiment_pipeline.joblib,Passed
+Model and inference source fingerprints align,Passed
+Original local release approval is present,Passed
+Local approval matches exact release and route,Passed
+Actual HTTPS Streamlit root URL recorded,Passed
+Recorded verification timestamp is timezone-aware,Passed
+Recorded screenshot is a valid PNG,Passed
+Same Python interpreter version as Day 9,Passed
+App requirements exactly match Day 9 environment,Passed
+Root pins include all exact app dependencies,Passed
+Installed numpy equals pinned version,Passed
+Installed pandas equals pinned version,Passed
+Installed scipy equals pinned version,Passed
+Installed matplotlib equals pinned version,Passed
+Installed seaborn equals pinned version,Passed
+Installed plotly equals pinned version,Passed
+Installed scikit-learn equals pinned version,Passed
+Installed joblib equals pinned version,Passed
+Installed pyarrow equals pinned version,Passed
+Installed threadpoolctl equals pinned version,Passed
+Installed ipython equals pinned version,Passed
+Installed ipykernel equals pinned version,Passed
+Installed streamlit equals pinned version,Passed
+Day 8 model-library versions preserved,Passed
+Day 1 notebook exists,Passed
+Day 1 notebook has Markdown and code,Passed
+Day 2 notebook exists,Passed
+Day 2 notebook has Markdown and code,Passed
+Day 3 notebook exists,Passed
+Day 3 notebook has Markdown and code,Passed
+Day 4 notebook exists,Passed
+Day 4 notebook has Markdown and code,Passed
+Day 5 notebook exists,Passed
+Day 5 notebook has Markdown and code,Passed
+Day 6 notebook exists,Passed
+Day 6 notebook has Markdown and code,Passed
+Day 7 notebook exists,Passed
+Day 7 notebook has Markdown and code,Passed
+Day 8 notebook exists,Passed
+Day 8 notebook has Markdown and code,Passed
+Day 9 notebook exists,Passed
+Day 9 notebook has Markdown and code,Passed
+Day 10 notebook exists,Passed
+Day 10 notebook has Markdown and code,Passed
+Reports 01 through 180 each exist exactly once,Passed
+All prior analysis charts and any recorded screenshot exist,Passed
+All six prior page-render tests passed,Passed
+All four prior interaction tests passed,Passed
+Day 9 validation CSV reconciles,Passed
+Dashboard model identity matches deployment,Passed
+Dashboard performance matches independent test,Passed
+Inside original Git working tree,Passed
+Seven deployment files are tracked as appropriate,Passed
+No disallowed tracked/index paths (found 0),Passed
+Git ignore protects .venv/example.py,Passed
+Git ignore protects data/raw/example.csv,Passed
+Git ignore protects data/deployment_audit/release_approval.json,Passed
+Git ignore protects data/deployment_audit/vocabulary_review.csv,Passed
+Git ignore protects models/tuned/temporary.joblib,Passed
+Git ignore protects .streamlit/secrets.toml,Passed
+Git ignore protects .env,Passed
+Day 9 screenshot and cloud evidence committed,Passed
+Final chart saved: 65_final_validation_model_progress.png,Passed
+Final chart saved: 66_final_test_benchmark.png,Passed
+Final chart saved: 67_final_test_confusion_matrix.png,Passed
+Final chart saved: 68_final_test_class_performance.png,Passed
+Original source is the expected Kaggle dataset,Passed
+Historical README available before first final rewrite,Passed
+Documentation exists: README.md,Passed
+No generic replacement placeholders in README.md,Passed
+Documentation exists: CHANGELOG.md,Passed
+No generic replacement placeholders in CHANGELOG.md,Passed
+Documentation exists: docs/project_journey.md,Passed
+No generic replacement placeholders in docs/project_journey.md,Passed
+Documentation exists: docs/model_card.md,Passed
+No generic replacement placeholders in docs/model_card.md,Passed
+Documentation exists: docs/executive_summary.md,Passed
+No generic replacement placeholders in docs/executive_summary.md,Passed
+Documentation exists: docs/reproducibility.md,Passed
+No generic replacement placeholders in docs/reproducibility.md,Passed
+Documentation exists: docs/project_completion.md,Passed
+No generic replacement placeholders in docs/project_completion.md,Passed
+Documentation exists: docs/release_notes.md,Passed
+No generic replacement placeholders in docs/release_notes.md,Passed
+Documentation exists: docs/portfolio_entry.md,Passed
+No generic replacement placeholders in docs/portfolio_entry.md,Passed
+README link resolves: docs/model_card.md,Passed
+README link resolves: docs/executive_summary.md,Passed
+README link resolves: images/66_final_test_benchmark.png,Passed
+README link resolves: images/65_final_validation_model_progress.png,Passed
+README link resolves: images/67_final_test_confusion_matrix.png,Passed
+README link resolves: images/68_final_test_class_performance.png,Passed
+README link resolves: reports/179_day9_cloud_deployment.json,Passed
+README link resolves: requirements.txt,Passed
+README link resolves: app/requirements.txt,Passed
+README link resolves: docs/reproducibility.md,Passed
+README link resolves: notebooks/01_data_understanding.ipynb,Passed
+README link resolves: notebooks/02_text_cleaning_preprocessing.ipynb,Passed
+README link resolves: notebooks/03_exploratory_data_analysis.ipynb,Passed
+README link resolves: notebooks/04_feature_engineering.ipynb,Passed
+README link resolves: notebooks/05_baseline_classification_models.ipynb,Passed
+README link resolves: notebooks/06_advanced_machine_learning_models.ipynb,Passed
+README link resolves: notebooks/07_hyperparameter_tuning.ipynb,Passed
+README link resolves: notebooks/08_final_model_evaluation.ipynb,Passed
+README link resolves: notebooks/09_application_deployment.ipynb,Passed
+README link resolves: notebooks/10_project_completion.ipynb,Passed
+README link resolves: docs/project_journey.md,Passed
+README link resolves: docs/data_dictionary.md,Passed
+README link resolves: docs/text_preprocessing.md,Passed
+README link resolves: docs/day3_eda_findings.md,Passed
+README link resolves: docs/day4_feature_engineering.md,Passed
+README link resolves: docs/day5_baseline_models.md,Passed
+README link resolves: docs/day6_advanced_models.md,Passed
+README link resolves: docs/day7_hyperparameter_tuning.md,Passed
+README link resolves: docs/day8_final_evaluation.md,Passed
+README link resolves: docs/model_card.md,Passed
+README link resolves: docs/executive_summary.md,Passed
+README link resolves: docs/day9_application_deployment.md,Passed
+README link resolves: docs/project_completion.md,Passed
+README link resolves: docs/release_notes.md,Passed
+README includes actual test metrics,Passed
+README links actual public URL only when approved,Passed
+Day 10 report 181 exists,Passed
+Day 10 report 182 exists,Passed
+Day 10 report 183 exists,Passed
+Day 10 report 184 exists,Passed
+Day 10 report 185 exists,Passed
+Day 10 report 186 exists,Passed
+Day 10 report 187 exists,Passed
+Day 10 report 188 exists,Passed
+Day 10 report 189 exists,Passed
+Day 10 report 190 exists,Passed
+Day 10 report 191 exists,Passed
+Day 10 report 192 exists,Passed
+Day 10 report 193 exists,Passed
+Day 10 report 194 exists,Passed
+Day 10 report 195 exists,Passed
+Day 10 report 196 exists,Passed
+Day 10 report 197 exists,Passed
+Day 10 report 198 exists,Passed
+Deployment manifest still identical after documentation work,Passed
+Final report counts and chart counts reconcile,Passed
+No failed checks before completion,Passed

@@ -1,0 +1,11 @@
+check,result,status
+Disallowed tracked/index paths,0,Passed
+Final model tracked in public route only,True,Passed
+Local approval retained outside Git,Confirmed,Passed
+Ignored: .venv/example.py,Yes,Passed
+Ignored: data/raw/example.csv,Yes,Passed
+Ignored: data/deployment_audit/release_approval.json,Yes,Passed
+Ignored: data/deployment_audit/vocabulary_review.csv,Yes,Passed
+Ignored: models/tuned/temporary.joblib,Yes,Passed
+Ignored: .streamlit/secrets.toml,Yes,Passed
+Ignored: .env,Yes,Passed

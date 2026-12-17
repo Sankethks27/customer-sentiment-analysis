@@ -1,0 +1,9 @@
+risk,implication,recommendation
+Rating-derived labels,Not independently annotated customer sentiment or actual emotions.,Collect and validate human-labeled examples.
+Class imbalance and neutral/mixed reviews,Minority sentiment performance is substantially lower than positive.,Use human review for ambiguous feedback; track class-level recall and macro-F1.
+Domain and temporal shift,"Historical clothing reviews may not represent other products, languages or dates.",Evaluate new representative data before broader use.
+Uncalibrated decision scores,Scores are not probabilities or reliable confidence percentages.,Only introduce calibration using separate appropriate evaluation data.
+Training–validation gap,Training macro-F1 exceeds validation macro-F1; generalization limits remain.,"Regularization, data expansion and leakage-safe future model comparison."
+Sensitive learned terms or submitted text,Normalization and pattern screening do not guarantee full de-identification.,Review before release; avoid confidential text; restrict or remove if needed.
+Fairness and external validation,No formal fairness or external-market validation.,Audit errors and subgroup performance on suitable authorized data.
+Artifact trust and environment changes,Joblib deserialization executes code; version changes can break compatibility.,"Use trusted hashes, pinned dependencies and new validation before updates."

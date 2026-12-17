@@ -1,0 +1,6 @@
+step,rows
+Raw reviews,23486
+Missing reviews removed,845
+Same-label duplicates removed,7
+Other rows removed,0
+Cleaned reviews,22634

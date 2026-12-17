@@ -1,0 +1,15 @@
+package,recorded,installed,app_requirement,status
+Python,3.14.3,3.14.3,True,Verified
+numpy,2.5.5,2.5.5,True,Verified
+pandas,3.1.2,3.1.2,True,Verified
+scipy,1.18.1,1.18.1,True,Verified
+matplotlib,3.11.2,3.11.2,False,Verified
+seaborn,0.13.2,0.13.2,False,Verified
+plotly,7.2.0,7.2.0,False,Verified
+scikit-learn,1.10.0,1.10.0,True,Verified
+joblib,1.6.0,1.6.0,True,Verified
+pyarrow,26.0.1,26.0.1,True,Verified
+threadpoolctl,3.8.0,3.8.0,True,Verified
+ipython,9.19.1,9.19.1,False,Verified
+ipykernel,7.4.0,7.4.0,False,Verified
+streamlit,1.68.0,1.68.0,True,Verified

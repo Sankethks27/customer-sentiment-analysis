@@ -1,0 +1,11 @@
+item,status,action
+Nine previous days validated,Passed,None
+Independent test records reconciled,Passed,None
+Exact approved model/application hashes,Passed,None
+Recorded manual cloud verification,Passed (recorded),Recheck app manually if needed
+Complete dependency and Git index checks,Passed,None
+Final documentation and charts generated,Passed,Review rendered outputs
+Review staged changes and sensitive content,Manual pending,Inspect git diff and output before publishing
+Day 10 Git commit and push,Manual pending,Commit and push main
+GitHub v1.0.0 release and tag,Manual pending,Tag the final commit and publish release
+GitHub About section and portfolio links,Manual pending,"Update description, website and topics; verify links"

@@ -1,0 +1,10 @@
+day,stage,status,passed_checks,total_checks,reports_generated,charts_generated,summary_file
+1,Project setup and data understanding,Completed,41,41,16,5,reports/16_day1_summary.json
+2,Text cleaning and preprocessing,Completed,119,119,18,6,reports/34_day2_summary.json
+3,Exploratory data analysis,Completed,71,71,24,12,reports/58_day3_summary.json
+4,Feature engineering,Completed,158,158,18,6,reports/76_day4_summary.json
+5,Baseline classification,Completed,378,378,18,8,reports/94_day5_summary.json
+6,Advanced ML models,Completed,621,621,20,8,reports/114_day6_summary.json
+7,Hyperparameter tuning,Completed,497,497,20,8,reports/134_day7_summary.json
+8,Final evaluation and explainability,Completed,133,133,26,10,reports/160_day8_summary.json
+9,Streamlit application and cloud deployment,Completed,93,93,20,0,reports/180_day9_summary.json

@@ -1,0 +1,11 @@
+day,stage,file,markdown_cells,code_cells
+1,Project setup and data understanding,notebooks/01_data_understanding.ipynb,5,19
+2,Text cleaning and preprocessing,notebooks/02_text_cleaning_preprocessing.ipynb,6,22
+3,Exploratory data analysis,notebooks/03_exploratory_data_analysis.ipynb,5,23
+4,Feature engineering,notebooks/04_feature_engineering.ipynb,5,21
+5,Baseline classification,notebooks/05_baseline_classification_models.ipynb,5,22
+6,Advanced ML models,notebooks/06_advanced_machine_learning_models.ipynb,5,22
+7,Hyperparameter tuning,notebooks/07_hyperparameter_tuning.ipynb,5,23
+8,Final evaluation and explainability,notebooks/08_final_model_evaluation.ipynb,6,23
+9,Streamlit application and cloud deployment,notebooks/09_application_deployment.ipynb,4,21
+10,Project completion and documentation,notebooks/10_project_completion.ipynb,6,19

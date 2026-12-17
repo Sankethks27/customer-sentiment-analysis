@@ -1,0 +1,14 @@
+check,evidence,status
+Local page: Overview,Day 9 AppTest record,Passed
+Local page: Predict sentiment,Day 9 AppTest record,Passed
+Local page: Explainability,Day 9 AppTest record,Passed
+Local page: Dataset insights,Day 9 AppTest record,Passed
+Local page: Model performance,Day 9 AppTest record,Passed
+Local page: About,Day 9 AppTest record,Passed
+Local interaction: valid_review,Day 9 AppTest record,Passed
+Local interaction: empty_review,Day 9 AppTest record,Passed
+Local interaction: out_of_vocabulary,Day 9 AppTest record,Passed
+Local interaction: explain_example,Day 9 AppTest record,Passed
+All six cloud pages,Day 9 manual cloud record,Recorded as passed
+Predictions and edge cases,Day 9 manual cloud record,Recorded as passed
+Intended visibility,Day 9 manual cloud record,Recorded as passed
